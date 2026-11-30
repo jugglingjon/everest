@@ -1,0 +1,62 @@
+.peak-label {
+  pointer-events: none;
+  transform: translateY(-14px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  white-space: nowrap;
+  transition: opacity 0.3s;
+
+  &__name {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 14px;
+    color: var(--ink);
+    text-shadow:
+      0 0 3px var(--label-halo, rgb(255 255 255 / 0.9)),
+      0 0 8px var(--label-halo, rgb(255 255 255 / 0.7));
+  }
+
+  &__alt {
+    font-size: 11px;
+    font-variant-numeric: tabular-nums;
+    color: var(--ink-muted);
+    text-shadow: 0 0 3px var(--label-halo, rgb(255 255 255 / 0.9));
+  }
+
+  &::after {
+    content: '';
+    width: 1px;
+    height: 10px;
+    margin-top: 2px;
+    background: var(--ink);
+    opacity: 0.6;
+  }
+
+  &--major .peak-label__name {
+    font-size: 17px;
+  }
+}
+
+body[data-style='twilight'] {
+  --label-halo: rgb(10 14 28 / 0.9);
+}
+
+.labels-hidden .peak-label {
+  opacity: 0;
+}
+
+@media (max-width: 640px) {
+  .peak-label__name {
+    font-size: 12px;
+  }
+
+  .peak-label--major .peak-label__name {
+    font-size: 14px;
+  }
+
+  .peak-label:not(.peak-label--major) .peak-label__alt {
+    display: none;
+  }
+}

@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Everest 1996</title>
+    <meta
+      name="description"
+      content="An interactive 3D account of the May 1996 Everest disaster: the route, the camps, the teams and the people."
+    />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M2 28 13 8l5 8 3-4 9 16z' fill='%23e8eef5' stroke='%231b2433' stroke-width='1.5' stroke-linejoin='round'/%3E%3C/svg%3E" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Fraunces:opsz,wght@9..144,500;9..144,600&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body data-style="relief">
+    <div class="app">
+      <div class="viewport" id="viewport" aria-label="3D view of Mount Everest" role="img"></div>
+
+      <header class="masthead">
+        <h1 class="masthead__title">Everest <span>1996</span></h1>
+        <p class="masthead__subtitle">The May 1996 disaster on the South Col route</p>
+      </header>
+
+      <div class="compass" id="compass" aria-hidden="true">
+        <div class="compass__needle"><span>N</span></div>
+      </div>
+
+      <details class="panel settings" id="settings" open>
+        <summary class="panel__title">View settings</summary>
+        <div class="settings__body">
+
+        <fieldset class="field">
+          <legend class="field__label">Map style</legend>
+          <div class="segmented" id="style-options"></div>
+        </fieldset>
+
+        <label class="field">
+          <span class="field__label">
+            Vertical exaggeration <output id="exag-value">1.15×</output>
+          </span>
+          <input type="range" id="exag" min="1" max="1.6" step="0.05" value="1.15" />
+        </label>
+
+        <label class="toggle">
+          <input type="checkbox" id="toggle-contours" checked />
+          <span>Contour lines (100 m)</span>
+        </label>
+        <label class="toggle">
+          <input type="checkbox" id="toggle-deathzone" checked />
+          <span>Death zone (above 8,000 m)</span>
+        </label>
+        <label class="toggle">
+          <input type="checkbox" id="toggle-labels" checked />
+          <span>Peak labels</span>
+        </label>
+
+        <button type="button" class="button" id="reset-view">Reset view</button>
+        </div>
+      </details>
+
+      <p class="hint" id="hint">Drag to rotate · Scroll or pinch to zoom · Right-drag or two fingers to pan</p>
+
+      <footer class="credits">
+        <span class="credits__long">
+          Terrain: Copernicus GLO-30 DEM © DLR e.V. 2010–2014 and © Airbus Defence and Space GmbH 2014–2018, provided under
+          COPERNICUS by the European Union and ESA. Summit heights calibrated to published surveys.
+        </span>
+        <span class="credits__short">Terrain: Copernicus GLO-30 DEM © DLR / Airbus, provided under COPERNICUS by the EU and ESA</span>
+      </footer>
+
+      <div class="loader" id="loader" role="status" aria-live="polite">
+        <div class="loader__inner">
+          <div class="loader__peak" aria-hidden="true"></div>
+          <p class="loader__text" id="loader-text">Loading terrain…</p>
+        </div>
+      </div>
+    </div>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

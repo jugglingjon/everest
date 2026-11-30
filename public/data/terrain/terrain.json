@@ -1,0 +1,73 @@
+{
+  "source": "Copernicus GLO-30 DEM",
+  "attribution": "© DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018, provided under COPERNICUS by the European Union and ESA",
+  "tiles": [
+    "Copernicus_DSM_COG_10_N27_00_E086_00_DEM",
+    "Copernicus_DSM_COG_10_N28_00_E086_00_DEM"
+  ],
+  "bbox": {
+    "latMin": 27.929963687868167,
+    "latMax": 28.060036312131828,
+    "lonMin": 86.8,
+    "lonMax": 86.99
+  },
+  "centre": {
+    "lat": 27.994999999999997,
+    "lon": 86.895
+  },
+  "metresPerDegree": {
+    "lat": 110819.38472964593,
+    "lon": 98366.37488802872
+  },
+  "cols": 1024,
+  "rows": 790,
+  "spacing": 18.269414690836005,
+  "width": 18689.611228725233,
+  "depth": 14414.568191069608,
+  "minElevation": 4754.9296875,
+  "maxElevation": 8849,
+  "calibration": {
+    "method": "Gaussian summit correction to published heights",
+    "radius": 700,
+    "fadeBelowPeak": 700,
+    "points": [
+      {
+        "name": "Everest",
+        "demPeak": 8738.1,
+        "published": 8849,
+        "correction": 110.9
+      },
+      {
+        "name": "Lhotse",
+        "demPeak": 8417.3,
+        "published": 8516,
+        "correction": 98.7
+      },
+      {
+        "name": "Nuptse",
+        "demPeak": 7797.6,
+        "published": 7861,
+        "correction": 63.4
+      },
+      {
+        "name": "Pumori",
+        "demPeak": 7108.1,
+        "published": 7161,
+        "correction": 52.9
+      },
+      {
+        "name": "Changtse",
+        "demPeak": 7487.5,
+        "published": 7543,
+        "correction": 55.5
+      }
+    ]
+  },
+  "encoding": {
+    "type": "uint16",
+    "base": 4600,
+    "scale": 10,
+    "byteOrder": "little-endian",
+    "layout": "row-major, north to south, west to east"
+  }
+}

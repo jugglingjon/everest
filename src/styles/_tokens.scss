@@ -1,0 +1,62 @@
+// Design tokens. Team colours are defined now so every later module shares them.
+:root {
+  --team-ac: #2f6fde; // Adventure Consultants
+  --team-mm: #e8772e; // Mountain Madness
+  --team-other: #7a8594; // Other expeditions / key figures
+
+  --font-ui: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-display: 'Fraunces', Georgia, 'Times New Roman', serif;
+
+  --radius-s: 6px;
+  --radius-m: 10px;
+  --radius-l: 14px;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --gutter: 16px;
+
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+// Per map-style themes: backdrop behind the diorama + UI chrome.
+@mixin theme-light {
+  --ink: #1b2433;
+  --ink-muted: #5b6676;
+  --panel-bg: rgb(255 255 255 / 0.78);
+  --panel-border: rgb(27 36 51 / 0.1);
+  --panel-shadow: 0 8px 30px rgb(27 36 51 / 0.12);
+  --control-bg: rgb(27 36 51 / 0.06);
+  --control-bg-active: #1b2433;
+  --control-ink-active: #fff;
+  --accent: #b5482b;
+}
+
+@mixin theme-dark {
+  --ink: #e8eef7;
+  --ink-muted: #9aa7bb;
+  --panel-bg: rgb(16 22 38 / 0.72);
+  --panel-border: rgb(232 238 247 / 0.1);
+  --panel-shadow: 0 8px 30px rgb(0 0 0 / 0.35);
+  --control-bg: rgb(232 238 247 / 0.08);
+  --control-bg-active: #e8eef7;
+  --control-ink-active: #101626;
+  --accent: #7fd4ff;
+}
+
+body[data-style='relief'] {
+  @include theme-light;
+  --backdrop: radial-gradient(120% 90% at 50% 35%, #f6f0e4 0%, #e9dfcc 55%, #d6c7ad 100%);
+}
+
+body[data-style='alpine'] {
+  @include theme-light;
+  --backdrop: linear-gradient(180deg, #7fa9d6 0%, #b9d2ea 45%, #e7eef5 100%);
+  --accent: #2f6fde;
+}
+
+body[data-style='twilight'] {
+  @include theme-dark;
+  --backdrop: radial-gradient(120% 90% at 50% 30%, #2a3558 0%, #151c33 55%, #0a0e1c 100%);
+}
