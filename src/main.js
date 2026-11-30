@@ -18,10 +18,9 @@ import { createClimberMarkers } from './scene/climberMarkers.js';
 import { initSettingsPanel } from './ui/settings.js';
 import { initReadout } from './ui/readout.js';
 import { initInfoCard } from './ui/infoCard.js';
-import { initTimeline } from './ui/timeline.js';
+import { initTimeline, TIME_START } from './ui/timeline.js';
 
 const BASE = import.meta.env.BASE_URL;
-const START_TIME = Date.parse('1996-05-10T10:30+05:45');
 
 const viewport = document.getElementById('viewport');
 const loader = document.getElementById('loader');
@@ -118,7 +117,7 @@ async function init() {
     route: saved.route ?? true,
     weather: saved.weather ?? true,
   });
-  const clock = createClock(START_TIME);
+  const clock = createClock(TIME_START); // the story starts at the beginning: 6 May, Base Camp
 
   let needsRender = true;
   let overlaysDirty = true; // labels + markers need re-layout
@@ -356,7 +355,7 @@ async function init() {
     const moved = rig.controls.update(delta);
     if (moved) rig.keepAboveGround();
     if (weather.active) {
-      weather.tick(delta, rig.controls.getTarget(lookTarget), rig.controls.distance);
+      weather.tick(delta, rig.controls.getTarget(lookTarget), rig.controls.distance, camera);
       needsRender = true; // snow and clouds are animated
     }
     if (moved || needsRender) {

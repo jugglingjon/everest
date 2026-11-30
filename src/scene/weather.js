@@ -15,7 +15,7 @@ export function createWeather(scene, geo, { lowPower = false, summit, pixelRatio
   let time = 0;
 
   // --- Snow --------------------------------------------------------------------
-  const COUNT = lowPower ? 2200 : 6000;
+  const COUNT = lowPower ? 3500 : 9000;
   const seeds = new Float32Array(COUNT * 3);
   const sizes = new Float32Array(COUNT);
   for (let i = 0; i < COUNT; i++) {
@@ -178,8 +178,13 @@ export function createWeather(scene, geo, { lowPower = false, summit, pixelRatio
     get active() {
       return intensity > 0.01;
     },
-    /** Advance animation and keep the snow box around the camera target. */
-    tick(dt, target, distance) {
+    /**
+     * Advance animation and keep the snow box around the camera target.
+     * The box is sized from the visible width of the view at the target's
+     * depth (field of view × aspect ratio), so snow fills the whole screen at
+     * any zoom level and on wide screens.
+     */
+    tick(dt, target, distance, camera) {
       if (intensity <= 0.01) {
         fog.near = 1e8;
         fog.far = 2e8;
@@ -187,7 +192,8 @@ export function createWeather(scene, geo, { lowPower = false, summit, pixelRatio
       }
       if (!reducedMotion) time += dt;
       snowMat.uniforms.uTime.value = time;
-      snowMat.uniforms.uScale.value = THREE.MathUtils.clamp(distance * 0.45, 500, 14000);
+      const halfWidth = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) * Math.max(1, camera.aspect);
+      snowMat.uniforms.uScale.value = Math.max(400, distance * halfWidth * 1.3);
       snow.position.copy(target);
       placeClouds();
       // Whiteout: fog closes in around the point of interest as the storm builds.
