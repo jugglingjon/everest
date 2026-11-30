@@ -27,6 +27,9 @@ export function createWeather(scene, geo, { lowPower = false, summit, pixelRatio
   const snowGeo = new THREE.BufferGeometry();
   snowGeo.setAttribute('position', new THREE.BufferAttribute(seeds, 3));
   snowGeo.setAttribute('aSize', new THREE.BufferAttribute(sizes, 1));
+  // Wind in box units per second (from the west, gusting slightly downward).
+  const WIND = new THREE.Vector3(0.11, -0.045, 0.035);
+  const BOX = new THREE.Vector3(1, 0.6, 1); // box proportions (it is flatter than wide)
   const snowMat = new THREE.ShaderMaterial({
     transparent: true,
     depthWrite: false,
@@ -35,36 +38,58 @@ export function createWeather(scene, geo, { lowPower = false, summit, pixelRatio
       uIntensity: { value: 0 },
       uScale: { value: 3000 },
       uPx: { value: pixelRatio },
-      uWind: { value: new THREE.Vector3(0.11, -0.045, 0.035) }, // box units per second, from the west
+      uResolution: { value: new THREE.Vector2(1, 1) },
+      uWind: { value: WIND.clone() },
+      // Direction the flakes actually travel in world space, for streak alignment.
+      uWindDir: { value: WIND.clone().multiply(BOX).normalize() },
       uColor: { value: new THREE.Color('#f4f7fb') },
-      uAngle: { value: 0.45 },
     },
     vertexShader: /* glsl */ `
       uniform float uTime, uScale, uIntensity, uPx;
-      uniform vec3 uWind;
+      uniform vec2 uResolution;
+      uniform vec3 uWind, uWindDir;
       attribute float aSize;
       varying float vAlpha;
+      varying float vAngle;
+      varying float vStretch;
       void main() {
         vec3 p = position * 2.0 - 1.0;
         p = mod(p + uWind * uTime + 1.0, 2.0) - 1.0;
         p.x += 0.03 * sin(uTime * 1.7 + position.y * 40.0);
         p.y += 0.03 * cos(uTime * 1.3 + position.z * 30.0);
-        vec4 mv = modelViewMatrix * vec4(p * vec3(uScale, uScale * 0.6, uScale), 1.0);
-        gl_Position = projectionMatrix * mv;
-        gl_PointSize = aSize * uPx * mix(4.0, 9.0, uIntensity);
+        vec3 world = p * vec3(uScale, uScale * 0.6, uScale);
+        vec4 clip0 = projectionMatrix * modelViewMatrix * vec4(world, 1.0);
+        gl_Position = clip0;
+
+        // Project a short step along the wind to find the streak's on-screen
+        // direction and length: long streaks when the wind crosses the view,
+        // round flakes when it blows towards or away from the camera.
+        vec4 clip1 = projectionMatrix * modelViewMatrix * vec4(world + uWindDir * uScale * 0.03, 1.0);
+        float size = aSize * uPx * mix(4.0, 9.0, uIntensity);
+        vAngle = 0.0;
+        vStretch = 1.0;
+        if (clip0.w > 0.0 && clip1.w > 0.0) {
+          vec2 d = (clip1.xy / clip1.w - clip0.xy / clip0.w) * uResolution * 0.5;
+          vAngle = atan(d.y, d.x);
+          vStretch = clamp(length(d) / (size * 0.4), 1.0, 3.5);
+        }
+        // Grow the sprite a little as it stretches so streaks keep their length.
+        gl_PointSize = size * mix(1.0, 1.6, (vStretch - 1.0) / 2.5);
         float edge = 1.0 - smoothstep(0.7, 1.0, max(length(p.xz), abs(p.y)));
         vAlpha = uIntensity * edge;
       }`,
     fragmentShader: /* glsl */ `
       uniform vec3 uColor;
-      uniform float uAngle;
       varying float vAlpha;
+      varying float vAngle;
+      varying float vStretch;
       void main() {
         vec2 c = gl_PointCoord - 0.5;
-        float s = sin(uAngle);
-        float co = cos(uAngle);
-        vec2 r = vec2(co * c.x - s * c.y, s * c.x + co * c.y);
-        float d = length(r * vec2(1.0, 3.2)); // streak along the wind
+        c.y = -c.y; // point coords run downwards; screen space runs upwards
+        float s = sin(vAngle);
+        float co = cos(vAngle);
+        vec2 r = vec2(co * c.x + s * c.y, -s * c.x + co * c.y); // rotate into the wind's frame
+        float d = length(r * vec2(1.0, vStretch));
         float a = smoothstep(0.5, 0.08, d) * vAlpha;
         if (a < 0.01) discard;
         gl_FragColor = vec4(uColor, a * 0.85);
@@ -145,8 +170,9 @@ export function createWeather(scene, geo, { lowPower = false, summit, pixelRatio
       placeClouds();
     },
     /** Flake size follows the renderer's pixel ratio and shrinks on small screens. */
-    setViewport(width, ratio) {
+    setViewport(width, height, ratio) {
       snowMat.uniforms.uPx.value = ratio * THREE.MathUtils.clamp(width / 1200, 0.5, 1);
+      snowMat.uniforms.uResolution.value.set(width * ratio, height * ratio);
     },
     /** True while effects need continuous rendering. */
     get active() {

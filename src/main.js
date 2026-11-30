@@ -326,7 +326,7 @@ async function init() {
     labelRenderer.setSize(w, h);
     routeLine.setResolution(w, h);
     paths.setResolution(w, h);
-    weather.setViewport(w, renderer.getPixelRatio());
+    weather.setViewport(w, h, renderer.getPixelRatio());
     camera.aspect = w / h;
     camera.updateProjectionMatrix();
     needsRender = true;
