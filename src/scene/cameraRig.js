@@ -36,6 +36,7 @@ export function createCameraRig(camera, domElement, geo) {
   controls.truckSpeed = 1.6;
 
   let exaggeration = 1;
+  let lastFlyDistance = null;
   const setBoundary = () => {
     controls.setBoundary(
       new THREE.Box3(
@@ -86,9 +87,19 @@ export function createCameraRig(camera, domElement, geo) {
      * `isBlocked(from, to)` is the picker's line-of-sight test.
      * Instant when the user prefers reduced motion.
      */
+    /**
+     * Shift the view so the look-at point appears higher on screen (0 = centre,
+     * 0.5 = halfway to the top). Used on phones when a card covers the bottom.
+     */
+    setScreenShift(fraction) {
+      const d = lastFlyDistance ?? controls.distance;
+      const half = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) * d;
+      controls.setFocalOffset(0, fraction * half, 0, true);
+    },
     flyTo(target, distance = 3500, isBlocked = null) {
       // Narrow (portrait) screens stand further back to keep some context.
       distance *= THREE.MathUtils.clamp(1.4 / camera.aspect, 1, 1.9);
+      lastFlyDistance = distance;
       const pos = controls.getPosition(new THREE.Vector3());
       const cur = controls.getTarget(new THREE.Vector3());
       const offset = pos.sub(cur);

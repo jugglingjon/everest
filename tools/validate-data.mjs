@@ -11,8 +11,8 @@ import { fileURLToPath } from 'node:url';
 const DATA = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', 'public', 'data');
 const load = async (name) => JSON.parse(await readFile(path.join(DATA, `${name}.json`), 'utf8'));
 
-const [teams, climbers, sources, chapters, events, landmarks, route] = await Promise.all(
-  ['teams', 'climbers', 'sources', 'chapters', 'events', 'landmarks', 'route'].map(load),
+const [teams, climbers, sources, chapters, events, landmarks, route, tracks] = await Promise.all(
+  ['teams', 'climbers', 'sources', 'chapters', 'events', 'landmarks', 'route', 'tracks'].map(load),
 );
 
 const errors = [];
@@ -88,6 +88,39 @@ for (const l of landmarks) {
 
 for (const p of route.points) if (p.waypoint && !placeIds.has(p.waypoint)) errors.push(`route: unknown waypoint "${p.waypoint}"`);
 
+const waypointIds = new Set(route.points.filter((p) => p.waypoint).map((p) => p.waypoint));
+const CONFS = new Set(['documented', 'estimated', 'reconstructed']);
+const tracked = new Set();
+for (const tr of tracks.tracks) {
+  const w = `track ${tr.climber}`;
+  if (!climberIds.has(tr.climber)) errors.push(`${w}: unknown climber`);
+  if (tracked.has(tr.climber)) errors.push(`${w}: duplicate track`);
+  tracked.add(tr.climber);
+  let prev = -Infinity;
+  tr.keyframes.forEach((k, i) => {
+    const kw = `${w} keyframe ${i}`;
+    checkTime(kw, k.t);
+    const t = Date.parse(k.t);
+    if (t < prev) errors.push(`${kw}: time goes backwards (${k.t})`);
+    prev = t;
+    const kinds = [k.at != null, k.between != null, k.lat != null].filter(Boolean).length;
+    if (kinds !== 1) errors.push(`${kw}: needs exactly one of at / between / lat+lon`);
+    if (k.at != null && !placeIds.has(k.at)) errors.push(`${kw}: unknown place "${k.at}"`);
+    if (k.between) {
+      for (const b of k.between) if (!waypointIds.has(b)) errors.push(`${kw}: "${b}" is not a route waypoint`);
+      if (!(k.f >= 0 && k.f <= 1)) errors.push(`${kw}: f must be between 0 and 1`);
+    }
+    if (k.lat != null && (typeof k.lat !== 'number' || typeof k.lon !== 'number')) errors.push(`${kw}: bad lat/lon`);
+    if (!CONFS.has(k.conf)) errors.push(`${kw}: conf must be documented, estimated or reconstructed`);
+    if (k.status && !['died', 'evacuated'].includes(k.status)) errors.push(`${kw}: unknown status "${k.status}"`);
+    if (k.status && i !== tr.keyframes.length - 1) errors.push(`${kw}: a status keyframe must be the last one`);
+  });
+  const c = climbers.find((x) => x.id === tr.climber);
+  const last = tr.keyframes.at(-1);
+  if (c && c.fate === 'died' && last?.status !== 'died') warnings.push(`${w}: climber died but track has no "died" keyframe`);
+  if (c && c.fate !== 'died' && last?.status === 'died') errors.push(`${w}: track says died but climber fate is "${c.fate}"`);
+}
+
 for (const w of warnings) console.log(`  note  ${w}`);
 if (errors.length) {
   for (const e of errors) console.error(`  ERROR ${e}`);
@@ -95,5 +128,5 @@ if (errors.length) {
   process.exit(1);
 }
 console.log(
-  `\nData OK: ${teams.length} teams, ${climbers.length} people, ${events.length} events, ${chapters.length} chapters, ${landmarks.length} places, ${sources.length} sources.`,
+  `\nData OK: ${teams.length} teams, ${climbers.length} people, ${events.length} events, ${chapters.length} chapters, ${landmarks.length} places, ${sources.length} sources, ${tracks.tracks.length} tracks.`,
 );

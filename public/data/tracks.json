@@ -1,0 +1,645 @@
+{
+  "note": "Keyframes per climber. Times are Nepal time and mostly approximate. \"at\" is a place id; \"between\" + \"f\" is a fraction of the route between two waypoints; lat/lon is a free point. conf: documented (time and place from a source), estimated (interpolated by us), reconstructed (position inferred from descriptions). Movement between two route positions follows the route.",
+  "tracks": [
+    {
+      "climber": "rob-hall",
+      "keyframes": [
+        {"t": "1996-05-06T04:30+05:45", "at": "base-camp", "conf": "estimated"},
+        {"t": "1996-05-06T11:00+05:45", "at": "camp-1", "conf": "estimated"},
+        {"t": "1996-05-07T07:00+05:45", "at": "camp-1", "conf": "estimated"},
+        {"t": "1996-05-07T12:00+05:45", "at": "camp-2", "conf": "estimated"},
+        {"t": "1996-05-08T06:00+05:45", "at": "camp-2", "conf": "estimated"},
+        {"t": "1996-05-08T13:00+05:45", "at": "camp-3", "conf": "estimated"},
+        {"t": "1996-05-09T07:30+05:45", "at": "camp-3", "conf": "estimated"},
+        {"t": "1996-05-09T15:00+05:45", "at": "camp-4", "conf": "documented"},
+        {"t": "1996-05-09T23:30+05:45", "at": "camp-4", "conf": "documented"},
+        {"t": "1996-05-10T06:00+05:45", "at": "balcony", "conf": "estimated"},
+        {"t": "1996-05-10T07:30+05:45", "at": "balcony", "conf": "documented"},
+        {"t": "1996-05-10T12:30+05:45", "at": "south-summit", "conf": "estimated"},
+        {"t": "1996-05-10T14:00+05:45", "at": "hillary-step", "conf": "documented"},
+        {"t": "1996-05-10T14:30+05:45", "at": "summit", "conf": "documented"},
+        {"t": "1996-05-10T15:10+05:45", "between": ["hillary-step", "summit"], "f": 0.5, "conf": "estimated"},
+        {"t": "1996-05-10T16:00+05:45", "at": "summit", "conf": "documented"},
+        {"t": "1996-05-10T16:30+05:45", "between": ["hillary-step", "summit"], "f": 0.3, "conf": "estimated"},
+        {"t": "1996-05-10T17:45+05:45", "between": ["hillary-step", "summit"], "f": 0.2, "conf": "documented"},
+        {"t": "1996-05-11T04:43+05:45", "at": "south-summit", "conf": "documented"},
+        {"t": "1996-05-11T18:20+05:45", "at": "south-summit", "conf": "documented"},
+        {"t": "1996-05-11T18:30+05:45", "at": "south-summit", "conf": "documented", "status": "died", "timeKnown": false, "note": "Died near the South Summit in the hours after his last radio call on the evening of 11 May."}
+      ]
+    },
+    {
+      "climber": "andy-harris",
+      "keyframes": [
+        {"t": "1996-05-06T04:30+05:45", "at": "base-camp", "conf": "estimated"},
+        {"t": "1996-05-06T11:00+05:45", "at": "camp-1", "conf": "estimated"},
+        {"t": "1996-05-07T07:00+05:45", "at": "camp-1", "conf": "estimated"},
+        {"t": "1996-05-07T12:00+05:45", "at": "camp-2", "conf": "estimated"},
+        {"t": "1996-05-08T06:00+05:45", "at": "camp-2", "conf": "estimated"},
+        {"t": "1996-05-08T13:00+05:45", "at": "camp-3", "conf": "estimated"},
+        {"t": "1996-05-09T07:30+05:45", "at": "camp-3", "conf": "estimated"},
+        {"t": "1996-05-09T15:00+05:45", "at": "camp-4", "conf": "documented"},
+        {"t": "1996-05-09T23:30+05:45", "at": "camp-4", "conf": "documented"},
+        {"t": "1996-05-10T05:00+05:45", "at": "balcony", "conf": "estimated"},
+        {"t": "1996-05-10T11:00+05:45", "at": "south-summit", "conf": "documented"},
+        {"t": "1996-05-10T13:10+05:45", "at": "summit", "conf": "documented"},
+        {"t": "1996-05-10T13:20+05:45", "at": "summit", "conf": "estimated"},
+        {"t": "1996-05-10T14:45+05:45", "at": "hillary-step", "conf": "documented"},
+        {"t": "1996-05-10T15:30+05:45", "at": "south-summit", "conf": "estimated"},
+        {"t": "1996-05-10T17:30+05:45", "at": "south-summit", "conf": "documented"},
+        {"t": "1996-05-10T18:30+05:45", "between": ["hillary-step", "summit"], "f": 0.15, "conf": "reconstructed"},
+        {"t": "1996-05-10T22:00+05:45", "between": ["south-summit", "hillary-step"], "f": 0.5, "conf": "reconstructed", "status": "died", "timeKnown": false, "note": "Disappeared near the South Summit during the night of 10–11 May; his body has never been found."}
+      ]
+    },
+    {
+      "climber": "mike-groom",
+      "keyframes": [
+        {"t": "1996-05-06T04:30+05:45", "at": "base-camp", "conf": "estimated"},
+        {"t": "1996-05-06T11:00+05:45", "at": "camp-1", "conf": "estimated"},
+        {"t": "1996-05-07T07:00+05:45", "at": "camp-1", "conf": "estimated"},
+        {"t": "1996-05-07T12:00+05:45", "at": "camp-2", "conf": "estimated"},
+        {"t": "1996-05-08T06:00+05:45", "at": "camp-2", "conf": "estimated"},
+        {"t": "1996-05-08T13:00+05:45", "at": "camp-3", "conf": "estimated"},
+        {"t": "1996-05-09T07:30+05:45", "at": "camp-3", "conf": "estimated"},
+        {"t": "1996-05-09T15:00+05:45", "at": "camp-4", "conf": "documented"},
+        {"t": "1996-05-09T23:30+05:45", "at": "camp-4", "conf": "documented"},
+        {"t": "1996-05-10T05:00+05:45", "at": "balcony", "conf": "estimated"},
+        {"t": "1996-05-10T11:00+05:45", "at": "south-summit", "conf": "estimated"},
+        {"t": "1996-05-10T14:30+05:45", "at": "summit", "conf": "documented"},
+        {"t": "1996-05-10T14:40+05:45", "at": "summit", "conf": "estimated"},
+        {"t": "1996-05-10T15:45+05:45", "at": "hillary-step", "conf": "documented"},
+        {"t": "1996-05-10T17:30+05:45", "at": "balcony", "conf": "documented"},
+        {"t": "1996-05-10T19:00+05:45", "between": ["camp-4", "balcony"], "f": 0.15, "conf": "reconstructed"},
+        {"t": "1996-05-10T19:30+05:45", "at": "south-col-huddle", "conf": "reconstructed"},
+        {"t": "1996-05-11T00:00+05:45", "at": "camp-4", "conf": "documented"},
+        {"t": "1996-05-12T08:00+05:45", "at": "camp-4", "conf": "estimated"},
+        {"t": "1996-05-12T14:00+05:45", "at": "camp-2", "conf": "estimated"},
+        {"t": "1996-05-12T15:00+05:45", "at": "camp-2", "conf": "estimated"}
+      ]
+    },
+    {
+      "climber": "doug-hansen",
+      "keyframes": [
+        {"t": "1996-05-06T04:30+05:45", "at": "base-camp", "conf": "estimated"},
+        {"t": "1996-05-06T11:00+05:45", "at": "camp-1", "conf": "estimated"},
+        {"t": "1996-05-07T07:00+05:45", "at": "camp-1", "conf": "estimated"},
+        {"t": "1996-05-07T12:00+05:45", "at": "camp-2", "conf": "estimated"},
+        {"t": "1996-05-08T06:00+05:45", "at": "camp-2", "conf": "estimated"},
+        {"t": "1996-05-08T13:00+05:45", "at": "camp-3", "conf": "estimated"},
+        {"t": "1996-05-09T07:30+05:45", "at": "camp-3", "conf": "estimated"},
+        {"t": "1996-05-09T15:00+05:45", "at": "camp-4", "conf": "documented"},
+        {"t": "1996-05-09T23:30+05:45", "at": "camp-4", "conf": "documented"},
+        {"t": "1996-05-10T06:00+05:45", "at": "balcony", "conf": "estimated"},
+        {"t": "1996-05-10T13:00+05:45", "at": "south-summit", "conf": "estimated"},
+        {"t": "1996-05-10T15:00+05:45", "between": ["hillary-step", "summit"], "f": 0.5, "conf": "documented"},
+        {"t": "1996-05-10T16:00+05:45", "at": "summit", "conf": "documented"},
+        {"t": "1996-05-10T16:30+05:45", "between": ["hillary-step", "summit"], "f": 0.3, "conf": "estimated"},
+        {"t": "1996-05-10T17:45+05:45", "between": ["hillary-step", "summit"], "f": 0.2, "conf": "documented"},
+        {"t": "1996-05-11T04:43+05:45", "between": ["south-summit", "hillary-step"], "f": 0.6, "conf": "reconstructed", "status": "died", "timeKnown": false, "note": "Hall radioed at 4:43 a.m. on 11 May that Hansen was gone. His body has never been found."}
+      ]
+    },
+    {
+      "climber": "yasuko-namba",
+      "keyframes": [
+        {"t": "1996-05-06T04:30+05:45", "at": "base-camp", "conf": "estimated"},
+        {"t": "1996-05-06T11:00+05:45", "at": "camp-1", "conf": "estimated"},
+        {"t": "1996-05-07T07:00+05:45", "at": "camp-1", "conf": "estimated"},
+        {"t": "1996-05-07T12:00+05:45", "at": "camp-2", "conf": "estimated"},
+        {"t": "1996-05-08T06:00+05:45", "at": "camp-2", "conf": "estimated"},
+        {"t": "1996-05-08T13:00+05:45", "at": "camp-3", "conf": "estimated"},
+        {"t": "1996-05-09T07:30+05:45", "at": "camp-3", "conf": "estimated"},
+        {"t": "1996-05-09T15:00+05:45", "at": "camp-4", "conf": "documented"},
+        {"t": "1996-05-09T23:30+05:45", "at": "camp-4", "conf": "documented"},
+        {"t": "1996-05-10T05:30+05:45", "at": "balcony", "conf": "estimated"},
+        {"t": "1996-05-10T11:30+05:45", "at": "south-summit", "conf": "estimated"},
+        {"t": "1996-05-10T14:30+05:45", "at": "summit", "conf": "documented"},
+        {"t": "1996-05-10T14:40+05:45", "at": "summit", "conf": "estimated"},
+        {"t": "1996-05-10T16:15+05:45", "at": "south-summit", "conf": "estimated"},
+        {"t": "1996-05-10T17:30+05:45", "at": "balcony", "conf": "documented"},
+        {"t": "1996-05-10T19:00+05:45", "between": ["camp-4", "balcony"], "f": 0.15, "conf": "reconstructed"},
+        {"t": "1996-05-10T19:30+05:45", "at": "south-col-huddle", "conf": "reconstructed"},
+        {"t": "1996-05-11T07:00+05:45", "at": "south-col-huddle", "conf": "documented"},
+        {"t": "1996-05-11T07:05+05:45", "at": "south-col-huddle", "conf": "reconstructed", "status": "died", "timeKnown": false, "note": "Found near death at dawn on 11 May and judged beyond help; she died on the South Col."}
+      ]
+    },
+    {
+      "climber": "beck-weathers",
+      "keyframes": [
+        {"t": "1996-05-06T04:30+05:45", "at": "base-camp", "conf": "estimated"},
+        {"t": "1996-05-06T11:00+05:45", "at": "camp-1", "conf": "estimated"},
+        {"t": "1996-05-07T07:00+05:45", "at": "camp-1", "conf": "estimated"},
+        {"t": "1996-05-07T12:00+05:45", "at": "camp-2", "conf": "estimated"},
+        {"t": "1996-05-08T06:00+05:45", "at": "camp-2", "conf": "estimated"},
+        {"t": "1996-05-08T13:00+05:45", "at": "camp-3", "conf": "estimated"},
+        {"t": "1996-05-09T07:30+05:45", "at": "camp-3", "conf": "estimated"},
+        {"t": "1996-05-09T15:00+05:45", "at": "camp-4", "conf": "documented"},
+        {"t": "1996-05-09T23:30+05:45", "at": "camp-4", "conf": "documented"},
+        {"t": "1996-05-10T05:30+05:45", "at": "balcony", "conf": "documented"},
+        {"t": "1996-05-10T17:30+05:45", "at": "balcony", "conf": "documented"},
+        {"t": "1996-05-10T19:00+05:45", "between": ["camp-4", "balcony"], "f": 0.15, "conf": "reconstructed"},
+        {"t": "1996-05-10T19:30+05:45", "at": "south-col-huddle", "conf": "reconstructed"},
+        {"t": "1996-05-11T07:00+05:45", "at": "south-col-huddle", "conf": "documented"},
+        {"t": "1996-05-11T16:00+05:45", "at": "south-col-huddle", "conf": "reconstructed"},
+        {"t": "1996-05-11T16:30+05:45", "at": "camp-4", "conf": "documented"},
+        {"t": "1996-05-12T08:00+05:45", "at": "camp-4", "conf": "documented"},
+        {"t": "1996-05-12T16:00+05:45", "at": "camp-2", "conf": "estimated"},
+        {"t": "1996-05-13T07:00+05:45", "at": "camp-2", "conf": "estimated"},
+        {"t": "1996-05-13T08:30+05:45", "at": "helicopter-landing", "conf": "estimated"},
+        {"t": "1996-05-13T09:00+05:45", "at": "helicopter-landing", "conf": "documented", "status": "evacuated", "note": "Flown out by helicopter on 13 May."}
+      ]
+    },
+    {
+      "climber": "jon-krakauer",
+      "keyframes": [
+        {"t": "1996-05-06T04:30+05:45", "at": "base-camp", "conf": "estimated"},
+        {"t": "1996-05-06T11:00+05:45", "at": "camp-1", "conf": "estimated"},
+        {"t": "1996-05-07T07:00+05:45", "at": "camp-1", "conf": "estimated"},
+        {"t": "1996-05-07T12:00+05:45", "at": "camp-2", "conf": "estimated"},
+        {"t": "1996-05-08T06:00+05:45", "at": "camp-2", "conf": "estimated"},
+        {"t": "1996-05-08T13:00+05:45", "at": "camp-3", "conf": "estimated"},
+        {"t": "1996-05-09T07:30+05:45", "at": "camp-3", "conf": "estimated"},
+        {"t": "1996-05-09T15:00+05:45", "at": "camp-4", "conf": "documented"},
+        {"t": "1996-05-09T23:30+05:45", "at": "camp-4", "conf": "documented"},
+        {"t": "1996-05-10T04:00+05:45", "between": ["camp-4", "balcony"], "f": 0.8, "conf": "estimated"},
+        {"t": "1996-05-10T05:30+05:45", "at": "balcony", "conf": "documented"},
+        {"t": "1996-05-10T11:00+05:45", "at": "south-summit", "conf": "documented"},
+        {"t": "1996-05-10T13:12+05:45", "at": "summit", "conf": "documented"},
+        {"t": "1996-05-10T13:17+05:45", "at": "summit", "conf": "estimated"},
+        {"t": "1996-05-10T14:45+05:45", "at": "hillary-step", "conf": "documented"},
+        {"t": "1996-05-10T15:45+05:45", "between": ["south-summit", "hillary-step"], "f": 0.6, "conf": "documented"},
+        {"t": "1996-05-10T16:15+05:45", "at": "south-summit", "conf": "estimated"},
+        {"t": "1996-05-10T17:00+05:45", "at": "balcony", "conf": "documented"},
+        {"t": "1996-05-10T18:45+05:45", "at": "camp-4", "conf": "documented"},
+        {"t": "1996-05-12T08:00+05:45", "at": "camp-4", "conf": "estimated"},
+        {"t": "1996-05-12T14:00+05:45", "at": "camp-2", "conf": "estimated"}
+      ]
+    },
+    {
+      "climber": "frank-fischbeck",
+      "keyframes": [
+        {"t": "1996-05-06T04:30+05:45", "at": "base-camp", "conf": "estimated"},
+        {"t": "1996-05-06T11:00+05:45", "at": "camp-1", "conf": "estimated"},
+        {"t": "1996-05-07T07:00+05:45", "at": "camp-1", "conf": "estimated"},
+        {"t": "1996-05-07T12:00+05:45", "at": "camp-2", "conf": "estimated"},
+        {"t": "1996-05-08T06:00+05:45", "at": "camp-2", "conf": "estimated"},
+        {"t": "1996-05-08T13:00+05:45", "at": "camp-3", "conf": "estimated"},
+        {"t": "1996-05-09T07:30+05:45", "at": "camp-3", "conf": "estimated"},
+        {"t": "1996-05-09T15:00+05:45", "at": "camp-4", "conf": "documented"},
+        {"t": "1996-05-09T23:30+05:45", "at": "camp-4", "conf": "documented"},
+        {"t": "1996-05-10T03:00+05:45", "between": ["camp-4", "balcony"], "f": 0.35, "conf": "reconstructed"},
+        {"t": "1996-05-10T04:00+05:45", "at": "camp-4", "conf": "estimated"},
+        {"t": "1996-05-12T08:00+05:45", "at": "camp-4", "conf": "estimated"},
+        {"t": "1996-05-12T14:00+05:45", "at": "camp-2", "conf": "estimated"}
+      ]
+    },
+    {
+      "climber": "lou-kasischke",
+      "keyframes": [
+        {"t": "1996-05-06T04:30+05:45", "at": "base-camp", "conf": "estimated"},
+        {"t": "1996-05-06T11:00+05:45", "at": "camp-1", "conf": "estimated"},
+        {"t": "1996-05-07T07:00+05:45", "at": "camp-1", "conf": "estimated"},
+        {"t": "1996-05-07T12:00+05:45", "at": "camp-2", "conf": "estimated"},
+        {"t": "1996-05-08T06:00+05:45", "at": "camp-2", "conf": "estimated"},
+        {"t": "1996-05-08T13:00+05:45", "at": "camp-3", "conf": "estimated"},
+        {"t": "1996-05-09T07:30+05:45", "at": "camp-3", "conf": "estimated"},
+        {"t": "1996-05-09T15:00+05:45", "at": "camp-4", "conf": "documented"},
+        {"t": "1996-05-09T23:30+05:45", "at": "camp-4", "conf": "documented"},
+        {"t": "1996-05-10T05:30+05:45", "at": "balcony", "conf": "estimated"},
+        {"t": "1996-05-10T11:40+05:45", "between": ["balcony", "south-summit"], "f": 0.85, "conf": "documented"},
+        {"t": "1996-05-10T14:00+05:45", "at": "balcony", "conf": "documented"},
+        {"t": "1996-05-10T18:00+05:45", "at": "camp-4", "conf": "documented"},
+        {"t": "1996-05-12T08:00+05:45", "at": "camp-4", "conf": "estimated"},
+        {"t": "1996-05-12T14:00+05:45", "at": "camp-2", "conf": "estimated"}
+      ]
+    },
+    {
+      "climber": "john-taske",
+      "keyframes": [
+        {"t": "1996-05-06T04:30+05:45", "at": "base-camp", "conf": "estimated"},
+        {"t": "1996-05-06T11:00+05:45", "at": "camp-1", "conf": "estimated"},
+        {"t": "1996-05-07T07:00+05:45", "at": "camp-1", "conf": "estimated"},
+        {"t": "1996-05-07T12:00+05:45", "at": "camp-2", "conf": "estimated"},
+        {"t": "1996-05-08T06:00+05:45", "at": "camp-2", "conf": "estimated"},
+        {"t": "1996-05-08T13:00+05:45", "at": "camp-3", "conf": "estimated"},
+        {"t": "1996-05-09T07:30+05:45", "at": "camp-3", "conf": "estimated"},
+        {"t": "1996-05-09T15:00+05:45", "at": "camp-4", "conf": "documented"},
+        {"t": "1996-05-09T23:30+05:45", "at": "camp-4", "conf": "documented"},
+        {"t": "1996-05-10T05:30+05:45", "at": "balcony", "conf": "estimated"},
+        {"t": "1996-05-10T11:40+05:45", "between": ["balcony", "south-summit"], "f": 0.85, "conf": "documented"},
+        {"t": "1996-05-10T14:00+05:45", "at": "balcony", "conf": "documented"},
+        {"t": "1996-05-10T18:00+05:45", "at": "camp-4", "conf": "documented"},
+        {"t": "1996-05-12T08:00+05:45", "at": "camp-4", "conf": "estimated"},
+        {"t": "1996-05-12T14:00+05:45", "at": "camp-2", "conf": "estimated"}
+      ]
+    },
+    {
+      "climber": "stuart-hutchison",
+      "keyframes": [
+        {"t": "1996-05-06T04:30+05:45", "at": "base-camp", "conf": "estimated"},
+        {"t": "1996-05-06T11:00+05:45", "at": "camp-1", "conf": "estimated"},
+        {"t": "1996-05-07T07:00+05:45", "at": "camp-1", "conf": "estimated"},
+        {"t": "1996-05-07T12:00+05:45", "at": "camp-2", "conf": "estimated"},
+        {"t": "1996-05-08T06:00+05:45", "at": "camp-2", "conf": "estimated"},
+        {"t": "1996-05-08T13:00+05:45", "at": "camp-3", "conf": "estimated"},
+        {"t": "1996-05-09T07:30+05:45", "at": "camp-3", "conf": "estimated"},
+        {"t": "1996-05-09T15:00+05:45", "at": "camp-4", "conf": "documented"},
+        {"t": "1996-05-09T23:30+05:45", "at": "camp-4", "conf": "documented"},
+        {"t": "1996-05-10T05:30+05:45", "at": "balcony", "conf": "estimated"},
+        {"t": "1996-05-10T11:40+05:45", "between": ["balcony", "south-summit"], "f": 0.85, "conf": "documented"},
+        {"t": "1996-05-10T14:00+05:45", "at": "balcony", "conf": "documented"},
+        {"t": "1996-05-10T18:00+05:45", "at": "camp-4", "conf": "documented"},
+        {"t": "1996-05-11T06:45+05:45", "at": "camp-4", "conf": "estimated"},
+        {"t": "1996-05-11T07:00+05:45", "at": "south-col-huddle", "conf": "documented"},
+        {"t": "1996-05-11T07:45+05:45", "at": "camp-4", "conf": "estimated"},
+        {"t": "1996-05-12T08:00+05:45", "at": "camp-4", "conf": "estimated"},
+        {"t": "1996-05-12T14:00+05:45", "at": "camp-2", "conf": "estimated"}
+      ]
+    },
+    {
+      "climber": "ang-dorje",
+      "keyframes": [
+        {"t": "1996-05-06T04:30+05:45", "at": "base-camp", "conf": "estimated"},
+        {"t": "1996-05-06T11:00+05:45", "at": "camp-1", "conf": "estimated"},
+        {"t": "1996-05-07T07:00+05:45", "at": "camp-1", "conf": "estimated"},
+        {"t": "1996-05-07T12:00+05:45", "at": "camp-2", "conf": "estimated"},
+        {"t": "1996-05-08T06:00+05:45", "at": "camp-2", "conf": "estimated"},
+        {"t": "1996-05-08T13:00+05:45", "at": "camp-3", "conf": "estimated"},
+        {"t": "1996-05-09T07:30+05:45", "at": "camp-3", "conf": "estimated"},
+        {"t": "1996-05-09T15:00+05:45", "at": "camp-4", "conf": "documented"},
+        {"t": "1996-05-09T23:30+05:45", "at": "camp-4", "conf": "documented"},
+        {"t": "1996-05-10T05:00+05:45", "at": "balcony", "conf": "estimated"},
+        {"t": "1996-05-10T11:00+05:45", "at": "south-summit", "conf": "documented"},
+        {"t": "1996-05-10T13:30+05:45", "at": "summit", "conf": "estimated"},
+        {"t": "1996-05-10T15:00+05:45", "between": ["hillary-step", "summit"], "f": 0.5, "conf": "documented"},
+        {"t": "1996-05-10T16:15+05:45", "at": "south-summit", "conf": "estimated"},
+        {"t": "1996-05-10T17:30+05:45", "at": "balcony", "conf": "estimated"},
+        {"t": "1996-05-10T19:30+05:45", "at": "camp-4", "conf": "estimated"},
+        {"t": "1996-05-11T09:30+05:45", "at": "camp-4", "conf": "documented"},
+        {"t": "1996-05-11T13:00+05:45", "between": ["balcony", "south-summit"], "f": 0.35, "conf": "estimated"},
+        {"t": "1996-05-11T16:00+05:45", "at": "camp-4", "conf": "documented"},
+        {"t": "1996-05-12T08:00+05:45", "at": "camp-4", "conf": "estimated"},
+        {"t": "1996-05-12T14:00+05:45", "at": "camp-2", "conf": "estimated"}
+      ]
+    },
+    {
+      "climber": "scott-fischer",
+      "keyframes": [
+        {"t": "1996-05-06T04:30+05:45", "at": "base-camp", "conf": "estimated"},
+        {"t": "1996-05-06T10:00+05:45", "at": "camp-1", "conf": "estimated"},
+        {"t": "1996-05-06T14:00+05:45", "at": "camp-2", "conf": "estimated"},
+        {"t": "1996-05-06T16:00+05:45", "at": "camp-1", "conf": "estimated"},
+        {"t": "1996-05-06T19:00+05:45", "at": "base-camp", "conf": "documented"},
+        {"t": "1996-05-07T05:00+05:45", "at": "base-camp", "conf": "estimated"},
+        {"t": "1996-05-07T10:00+05:45", "at": "camp-1", "conf": "documented"},
+        {"t": "1996-05-07T15:00+05:45", "at": "camp-2", "conf": "documented"},
+        {"t": "1996-05-08T06:00+05:45", "at": "camp-2", "conf": "estimated"},
+        {"t": "1996-05-08T14:00+05:45", "at": "camp-3", "conf": "estimated"},
+        {"t": "1996-05-09T07:30+05:45", "at": "camp-3", "conf": "estimated"},
+        {"t": "1996-05-09T15:30+05:45", "at": "camp-4", "conf": "estimated"},
+        {"t": "1996-05-10T00:00+05:45", "at": "camp-4", "conf": "documented"},
+        {"t": "1996-05-10T07:00+05:45", "at": "balcony", "conf": "estimated"},
+        {"t": "1996-05-10T13:30+05:45", "at": "south-summit", "conf": "estimated"},
+        {"t": "1996-05-10T14:45+05:45", "at": "hillary-step", "conf": "documented"},
+        {"t": "1996-05-10T15:45+05:45", "at": "summit", "conf": "documented"},
+        {"t": "1996-05-10T15:55+05:45", "at": "summit", "conf": "estimated"},
+        {"t": "1996-05-10T17:45+05:45", "between": ["balcony", "south-summit"], "f": 0.9, "conf": "documented"},
+        {"t": "1996-05-10T18:30+05:45", "between": ["balcony", "south-summit"], "f": 0.1, "conf": "estimated"},
+        {"t": "1996-05-10T19:30+05:45", "at": "fischer-gau-site", "conf": "estimated"},
+        {"t": "1996-05-11T19:05+05:45", "at": "fischer-gau-site", "conf": "estimated", "status": "died", "timeKnown": false, "note": "Sherpas found him barely breathing on 11 May; Boukreev found him dead at about 7 p.m."}
+      ]
+    },
+    {
+      "climber": "anatoli-boukreev",
+      "keyframes": [
+        {"t": "1996-05-06T04:30+05:45", "at": "base-camp", "conf": "estimated"},
+        {"t": "1996-05-06T10:00+05:45", "at": "camp-1", "conf": "estimated"},
+        {"t": "1996-05-06T14:00+05:45", "at": "camp-2", "conf": "estimated"},
+        {"t": "1996-05-08T06:00+05:45", "at": "camp-2", "conf": "estimated"},
+        {"t": "1996-05-08T13:00+05:45", "at": "camp-3", "conf": "estimated"},
+        {"t": "1996-05-09T07:30+05:45", "at": "camp-3", "conf": "estimated"},
+        {"t": "1996-05-09T15:00+05:45", "at": "camp-4", "conf": "documented"},
+        {"t": "1996-05-10T00:00+05:45", "at": "camp-4", "conf": "documented"},
+        {"t": "1996-05-10T04:30+05:45", "at": "balcony", "conf": "estimated"},
+        {"t": "1996-05-10T09:30+05:45", "at": "south-summit", "conf": "estimated"},
+        {"t": "1996-05-10T11:45+05:45", "at": "hillary-step", "conf": "documented"},
+        {"t": "1996-05-10T13:07+05:45", "at": "summit", "conf": "documented"},
+        {"t": "1996-05-10T14:30+05:45", "at": "summit", "conf": "documented"},
+        {"t": "1996-05-10T14:45+05:45", "at": "hillary-step", "conf": "documented"},
+        {"t": "1996-05-10T17:00+05:45", "at": "camp-4", "conf": "documented"},
+        {"t": "1996-05-11T00:15+05:45", "at": "camp-4", "conf": "documented"},
+        {"t": "1996-05-11T01:00+05:45", "lat": 27.9736, "lon": 86.9335, "conf": "reconstructed"},
+        {"t": "1996-05-11T02:00+05:45", "at": "camp-4", "conf": "documented"},
+        {"t": "1996-05-11T02:30+05:45", "at": "south-col-huddle", "conf": "documented"},
+        {"t": "1996-05-11T03:00+05:45", "at": "camp-4", "conf": "documented"},
+        {"t": "1996-05-11T03:40+05:45", "at": "south-col-huddle", "conf": "documented"},
+        {"t": "1996-05-11T04:45+05:45", "at": "camp-4", "conf": "documented"},
+        {"t": "1996-05-11T17:00+05:45", "at": "camp-4", "conf": "documented"},
+        {"t": "1996-05-11T19:05+05:45", "at": "fischer-gau-site", "conf": "documented"},
+        {"t": "1996-05-11T19:30+05:45", "at": "fischer-gau-site", "conf": "estimated"},
+        {"t": "1996-05-11T21:00+05:45", "at": "camp-4", "conf": "estimated"}
+      ]
+    },
+    {
+      "climber": "neal-beidleman",
+      "keyframes": [
+        {"t": "1996-05-06T04:30+05:45", "at": "base-camp", "conf": "estimated"},
+        {"t": "1996-05-06T10:00+05:45", "at": "camp-1", "conf": "estimated"},
+        {"t": "1996-05-06T14:00+05:45", "at": "camp-2", "conf": "estimated"},
+        {"t": "1996-05-08T06:00+05:45", "at": "camp-2", "conf": "estimated"},
+        {"t": "1996-05-08T13:00+05:45", "at": "camp-3", "conf": "estimated"},
+        {"t": "1996-05-09T07:30+05:45", "at": "camp-3", "conf": "estimated"},
+        {"t": "1996-05-09T15:00+05:45", "at": "camp-4", "conf": "documented"},
+        {"t": "1996-05-10T00:00+05:45", "at": "camp-4", "conf": "documented"},
+        {"t": "1996-05-10T05:30+05:45", "at": "balcony", "conf": "documented"},
+        {"t": "1996-05-10T09:58+05:45", "at": "south-summit", "conf": "documented"},
+        {"t": "1996-05-10T11:45+05:45", "at": "hillary-step", "conf": "documented"},
+        {"t": "1996-05-10T13:25+05:45", "at": "summit", "conf": "documented"},
+        {"t": "1996-05-10T15:10+05:45", "at": "summit", "conf": "documented"},
+        {"t": "1996-05-10T16:15+05:45", "at": "south-summit", "conf": "documented"},
+        {"t": "1996-05-10T17:30+05:45", "at": "balcony", "conf": "documented"},
+        {"t": "1996-05-10T19:00+05:45", "between": ["camp-4", "balcony"], "f": 0.15, "conf": "reconstructed"},
+        {"t": "1996-05-10T19:30+05:45", "at": "south-col-huddle", "conf": "reconstructed"},
+        {"t": "1996-05-11T00:00+05:45", "at": "camp-4", "conf": "documented"}
+      ]
+    },
+    {
+      "climber": "martin-adams",
+      "keyframes": [
+        {"t": "1996-05-06T04:30+05:45", "at": "base-camp", "conf": "estimated"},
+        {"t": "1996-05-06T10:00+05:45", "at": "camp-1", "conf": "estimated"},
+        {"t": "1996-05-06T14:00+05:45", "at": "camp-2", "conf": "estimated"},
+        {"t": "1996-05-08T06:00+05:45", "at": "camp-2", "conf": "estimated"},
+        {"t": "1996-05-08T13:00+05:45", "at": "camp-3", "conf": "estimated"},
+        {"t": "1996-05-09T07:30+05:45", "at": "camp-3", "conf": "estimated"},
+        {"t": "1996-05-09T15:00+05:45", "at": "camp-4", "conf": "documented"},
+        {"t": "1996-05-10T00:00+05:45", "at": "camp-4", "conf": "documented"},
+        {"t": "1996-05-10T05:30+05:45", "at": "balcony", "conf": "estimated"},
+        {"t": "1996-05-10T10:30+05:45", "at": "south-summit", "conf": "documented"},
+        {"t": "1996-05-10T13:25+05:45", "at": "summit", "conf": "documented"},
+        {"t": "1996-05-10T13:40+05:45", "at": "summit", "conf": "estimated"},
+        {"t": "1996-05-10T14:45+05:45", "at": "hillary-step", "conf": "documented"},
+        {"t": "1996-05-10T16:30+05:45", "at": "balcony", "conf": "estimated"},
+        {"t": "1996-05-10T19:00+05:45", "at": "camp-4", "conf": "estimated"}
+      ]
+    },
+    {
+      "climber": "charlotte-fox",
+      "keyframes": [
+        {"t": "1996-05-06T04:30+05:45", "at": "base-camp", "conf": "estimated"},
+        {"t": "1996-05-06T10:00+05:45", "at": "camp-1", "conf": "estimated"},
+        {"t": "1996-05-06T14:00+05:45", "at": "camp-2", "conf": "estimated"},
+        {"t": "1996-05-08T06:00+05:45", "at": "camp-2", "conf": "estimated"},
+        {"t": "1996-05-08T13:00+05:45", "at": "camp-3", "conf": "estimated"},
+        {"t": "1996-05-09T07:30+05:45", "at": "camp-3", "conf": "estimated"},
+        {"t": "1996-05-09T15:00+05:45", "at": "camp-4", "conf": "documented"},
+        {"t": "1996-05-10T00:00+05:45", "at": "camp-4", "conf": "documented"},
+        {"t": "1996-05-10T05:30+05:45", "at": "balcony", "conf": "estimated"},
+        {"t": "1996-05-10T11:00+05:45", "at": "south-summit", "conf": "estimated"},
+        {"t": "1996-05-10T14:20+05:45", "at": "summit", "conf": "documented"},
+        {"t": "1996-05-10T15:10+05:45", "at": "summit", "conf": "documented"},
+        {"t": "1996-05-10T16:15+05:45", "at": "south-summit", "conf": "documented"},
+        {"t": "1996-05-10T17:30+05:45", "at": "balcony", "conf": "documented"},
+        {"t": "1996-05-10T19:00+05:45", "between": ["camp-4", "balcony"], "f": 0.15, "conf": "reconstructed"},
+        {"t": "1996-05-10T19:30+05:45", "at": "south-col-huddle", "conf": "reconstructed"},
+        {"t": "1996-05-11T02:30+05:45", "at": "south-col-huddle", "conf": "documented"},
+        {"t": "1996-05-11T03:00+05:45", "at": "camp-4", "conf": "documented"}
+      ]
+    },
+    {
+      "climber": "tim-madsen",
+      "keyframes": [
+        {"t": "1996-05-06T04:30+05:45", "at": "base-camp", "conf": "estimated"},
+        {"t": "1996-05-06T10:00+05:45", "at": "camp-1", "conf": "estimated"},
+        {"t": "1996-05-06T14:00+05:45", "at": "camp-2", "conf": "estimated"},
+        {"t": "1996-05-08T06:00+05:45", "at": "camp-2", "conf": "estimated"},
+        {"t": "1996-05-08T13:00+05:45", "at": "camp-3", "conf": "estimated"},
+        {"t": "1996-05-09T07:30+05:45", "at": "camp-3", "conf": "estimated"},
+        {"t": "1996-05-09T15:00+05:45", "at": "camp-4", "conf": "documented"},
+        {"t": "1996-05-10T00:00+05:45", "at": "camp-4", "conf": "documented"},
+        {"t": "1996-05-10T05:30+05:45", "at": "balcony", "conf": "estimated"},
+        {"t": "1996-05-10T11:00+05:45", "at": "south-summit", "conf": "estimated"},
+        {"t": "1996-05-10T14:20+05:45", "at": "summit", "conf": "documented"},
+        {"t": "1996-05-10T15:10+05:45", "at": "summit", "conf": "documented"},
+        {"t": "1996-05-10T16:15+05:45", "at": "south-summit", "conf": "documented"},
+        {"t": "1996-05-10T17:30+05:45", "at": "balcony", "conf": "documented"},
+        {"t": "1996-05-10T19:00+05:45", "between": ["camp-4", "balcony"], "f": 0.15, "conf": "reconstructed"},
+        {"t": "1996-05-10T19:30+05:45", "at": "south-col-huddle", "conf": "reconstructed"},
+        {"t": "1996-05-11T04:00+05:45", "at": "south-col-huddle", "conf": "documented"},
+        {"t": "1996-05-11T04:45+05:45", "at": "camp-4", "conf": "documented"}
+      ]
+    },
+    {
+      "climber": "sandy-hill-pittman",
+      "keyframes": [
+        {"t": "1996-05-06T04:30+05:45", "at": "base-camp", "conf": "estimated"},
+        {"t": "1996-05-06T10:00+05:45", "at": "camp-1", "conf": "estimated"},
+        {"t": "1996-05-06T14:00+05:45", "at": "camp-2", "conf": "estimated"},
+        {"t": "1996-05-08T06:00+05:45", "at": "camp-2", "conf": "estimated"},
+        {"t": "1996-05-08T13:00+05:45", "at": "camp-3", "conf": "estimated"},
+        {"t": "1996-05-09T07:30+05:45", "at": "camp-3", "conf": "estimated"},
+        {"t": "1996-05-09T15:00+05:45", "at": "camp-4", "conf": "documented"},
+        {"t": "1996-05-10T00:00+05:45", "at": "camp-4", "conf": "documented"},
+        {"t": "1996-05-10T04:00+05:45", "between": ["camp-4", "balcony"], "f": 0.6, "conf": "documented"},
+        {"t": "1996-05-10T06:00+05:45", "at": "balcony", "conf": "estimated"},
+        {"t": "1996-05-10T11:30+05:45", "at": "south-summit", "conf": "estimated"},
+        {"t": "1996-05-10T14:30+05:45", "at": "summit", "conf": "documented"},
+        {"t": "1996-05-10T15:10+05:45", "at": "summit", "conf": "documented"},
+        {"t": "1996-05-10T16:15+05:45", "at": "south-summit", "conf": "documented"},
+        {"t": "1996-05-10T17:30+05:45", "at": "balcony", "conf": "documented"},
+        {"t": "1996-05-10T19:00+05:45", "between": ["camp-4", "balcony"], "f": 0.15, "conf": "reconstructed"},
+        {"t": "1996-05-10T19:30+05:45", "at": "south-col-huddle", "conf": "reconstructed"},
+        {"t": "1996-05-11T04:00+05:45", "at": "south-col-huddle", "conf": "documented"},
+        {"t": "1996-05-11T04:45+05:45", "at": "camp-4", "conf": "documented"}
+      ]
+    },
+    {
+      "climber": "lene-gammelgaard",
+      "keyframes": [
+        {"t": "1996-05-06T04:30+05:45", "at": "base-camp", "conf": "estimated"},
+        {"t": "1996-05-06T10:00+05:45", "at": "camp-1", "conf": "estimated"},
+        {"t": "1996-05-06T14:00+05:45", "at": "camp-2", "conf": "estimated"},
+        {"t": "1996-05-08T06:00+05:45", "at": "camp-2", "conf": "estimated"},
+        {"t": "1996-05-08T13:00+05:45", "at": "camp-3", "conf": "estimated"},
+        {"t": "1996-05-09T07:30+05:45", "at": "camp-3", "conf": "estimated"},
+        {"t": "1996-05-09T15:00+05:45", "at": "camp-4", "conf": "documented"},
+        {"t": "1996-05-10T00:00+05:45", "at": "camp-4", "conf": "documented"},
+        {"t": "1996-05-10T05:30+05:45", "at": "balcony", "conf": "estimated"},
+        {"t": "1996-05-10T11:00+05:45", "at": "south-summit", "conf": "estimated"},
+        {"t": "1996-05-10T14:30+05:45", "at": "summit", "conf": "documented"},
+        {"t": "1996-05-10T15:10+05:45", "at": "summit", "conf": "documented"},
+        {"t": "1996-05-10T16:15+05:45", "at": "south-summit", "conf": "documented"},
+        {"t": "1996-05-10T17:30+05:45", "at": "balcony", "conf": "documented"},
+        {"t": "1996-05-10T19:00+05:45", "between": ["camp-4", "balcony"], "f": 0.15, "conf": "reconstructed"},
+        {"t": "1996-05-10T19:30+05:45", "at": "south-col-huddle", "conf": "reconstructed"},
+        {"t": "1996-05-11T00:00+05:45", "at": "camp-4", "conf": "documented"},
+        {"t": "1996-05-11T08:00+05:45", "at": "camp-4", "conf": "documented"},
+        {"t": "1996-05-11T15:00+05:45", "at": "camp-2", "conf": "estimated"}
+      ]
+    },
+    {
+      "climber": "klev-schoening",
+      "keyframes": [
+        {"t": "1996-05-06T04:30+05:45", "at": "base-camp", "conf": "estimated"},
+        {"t": "1996-05-06T10:00+05:45", "at": "camp-1", "conf": "estimated"},
+        {"t": "1996-05-06T14:00+05:45", "at": "camp-2", "conf": "estimated"},
+        {"t": "1996-05-08T06:00+05:45", "at": "camp-2", "conf": "estimated"},
+        {"t": "1996-05-08T13:00+05:45", "at": "camp-3", "conf": "estimated"},
+        {"t": "1996-05-09T07:30+05:45", "at": "camp-3", "conf": "estimated"},
+        {"t": "1996-05-09T15:00+05:45", "at": "camp-4", "conf": "documented"},
+        {"t": "1996-05-10T00:00+05:45", "at": "camp-4", "conf": "documented"},
+        {"t": "1996-05-10T05:30+05:45", "at": "balcony", "conf": "estimated"},
+        {"t": "1996-05-10T11:00+05:45", "at": "south-summit", "conf": "estimated"},
+        {"t": "1996-05-10T13:40+05:45", "at": "summit", "conf": "documented"},
+        {"t": "1996-05-10T14:00+05:45", "at": "summit", "conf": "estimated"},
+        {"t": "1996-05-10T15:00+05:45", "at": "south-summit", "conf": "estimated"},
+        {"t": "1996-05-10T17:30+05:45", "at": "balcony", "conf": "documented"},
+        {"t": "1996-05-10T19:00+05:45", "between": ["camp-4", "balcony"], "f": 0.15, "conf": "reconstructed"},
+        {"t": "1996-05-10T19:30+05:45", "at": "south-col-huddle", "conf": "reconstructed"},
+        {"t": "1996-05-11T00:00+05:45", "at": "camp-4", "conf": "documented"}
+      ]
+    },
+    {
+      "climber": "lopsang-jangbu",
+      "keyframes": [
+        {"t": "1996-05-06T04:30+05:45", "at": "base-camp", "conf": "estimated"},
+        {"t": "1996-05-06T10:00+05:45", "at": "camp-1", "conf": "estimated"},
+        {"t": "1996-05-06T14:00+05:45", "at": "camp-2", "conf": "estimated"},
+        {"t": "1996-05-08T06:00+05:45", "at": "camp-2", "conf": "estimated"},
+        {"t": "1996-05-08T13:00+05:45", "at": "camp-3", "conf": "estimated"},
+        {"t": "1996-05-09T07:30+05:45", "at": "camp-3", "conf": "estimated"},
+        {"t": "1996-05-09T15:00+05:45", "at": "camp-4", "conf": "documented"},
+        {"t": "1996-05-10T00:00+05:45", "at": "camp-4", "conf": "documented"},
+        {"t": "1996-05-10T04:00+05:45", "between": ["camp-4", "balcony"], "f": 0.6, "conf": "documented"},
+        {"t": "1996-05-10T06:00+05:45", "at": "balcony", "conf": "estimated"},
+        {"t": "1996-05-10T11:30+05:45", "at": "south-summit", "conf": "estimated"},
+        {"t": "1996-05-10T14:30+05:45", "at": "summit", "conf": "documented"},
+        {"t": "1996-05-10T15:55+05:45", "at": "summit", "conf": "estimated"},
+        {"t": "1996-05-10T17:45+05:45", "between": ["balcony", "south-summit"], "f": 0.9, "conf": "documented"},
+        {"t": "1996-05-10T18:30+05:45", "between": ["balcony", "south-summit"], "f": 0.1, "conf": "estimated"},
+        {"t": "1996-05-10T19:30+05:45", "at": "fischer-gau-site", "conf": "estimated"},
+        {"t": "1996-05-10T20:00+05:45", "at": "fischer-gau-site", "conf": "documented"},
+        {"t": "1996-05-11T00:00+05:45", "at": "camp-4", "conf": "documented"}
+      ]
+    },
+    {
+      "climber": "dale-kruse",
+      "keyframes": [
+        {"t": "1996-05-06T04:30+05:45", "at": "base-camp", "conf": "estimated"},
+        {"t": "1996-05-06T10:00+05:45", "at": "camp-1", "conf": "documented"},
+        {"t": "1996-05-06T16:00+05:45", "at": "camp-1", "conf": "estimated"},
+        {"t": "1996-05-06T19:00+05:45", "at": "base-camp", "conf": "documented"},
+        {"t": "1996-05-13T12:00+05:45", "at": "base-camp", "conf": "estimated"}
+      ]
+    },
+    {
+      "climber": "pete-schoening",
+      "keyframes": [
+        {"t": "1996-05-06T04:30+05:45", "at": "base-camp", "conf": "documented"},
+        {"t": "1996-05-13T12:00+05:45", "at": "base-camp", "conf": "estimated"}
+      ]
+    },
+    {
+      "climber": "makalu-gau",
+      "keyframes": [
+        {"t": "1996-05-06T04:30+05:45", "at": "base-camp", "conf": "estimated"},
+        {"t": "1996-05-06T10:00+05:45", "at": "camp-1", "conf": "estimated"},
+        {"t": "1996-05-06T14:00+05:45", "at": "camp-2", "conf": "estimated"},
+        {"t": "1996-05-08T06:00+05:45", "at": "camp-2", "conf": "estimated"},
+        {"t": "1996-05-08T13:00+05:45", "at": "camp-3", "conf": "estimated"},
+        {"t": "1996-05-09T07:30+05:45", "at": "camp-3", "conf": "estimated"},
+        {"t": "1996-05-09T15:00+05:45", "at": "camp-4", "conf": "documented"},
+        {"t": "1996-05-10T00:00+05:45", "at": "camp-4", "conf": "documented"},
+        {"t": "1996-05-10T06:00+05:45", "at": "balcony", "conf": "estimated"},
+        {"t": "1996-05-10T13:00+05:45", "at": "south-summit", "conf": "estimated"},
+        {"t": "1996-05-10T15:30+05:45", "at": "summit", "conf": "estimated"},
+        {"t": "1996-05-10T16:00+05:45", "at": "summit", "conf": "estimated"},
+        {"t": "1996-05-10T18:00+05:45", "between": ["balcony", "south-summit"], "f": 0.3, "conf": "estimated"},
+        {"t": "1996-05-10T20:00+05:45", "at": "fischer-gau-site", "conf": "documented"},
+        {"t": "1996-05-11T15:00+05:45", "at": "fischer-gau-site", "conf": "estimated"},
+        {"t": "1996-05-11T16:00+05:45", "at": "camp-4", "conf": "documented"},
+        {"t": "1996-05-12T08:00+05:45", "at": "camp-4", "conf": "estimated"},
+        {"t": "1996-05-12T16:00+05:45", "at": "camp-2", "conf": "estimated"},
+        {"t": "1996-05-13T07:00+05:45", "at": "camp-2", "conf": "estimated"},
+        {"t": "1996-05-13T08:00+05:45", "at": "helicopter-landing", "conf": "estimated"},
+        {"t": "1996-05-13T08:15+05:45", "at": "helicopter-landing", "conf": "documented", "status": "evacuated", "note": "Flown out first by helicopter on 13 May."}
+      ]
+    },
+    {
+      "climber": "chen-yu-nan",
+      "keyframes": [
+        {"t": "1996-05-09T08:00+05:45", "at": "camp-3", "conf": "estimated"},
+        {"t": "1996-05-09T09:00+05:45", "at": "camp-3", "conf": "documented"},
+        {"t": "1996-05-09T14:00+05:45", "between": ["lhotse-face", "camp-3"], "f": 0.5, "conf": "reconstructed", "status": "died", "timeKnown": false, "note": "Died on 9 May on the Lhotse Face while being helped down after his fall."}
+      ]
+    },
+    {
+      "climber": "david-breashears",
+      "keyframes": [
+        {"t": "1996-05-09T08:00+05:45", "at": "camp-2", "conf": "estimated"},
+        {"t": "1996-05-09T11:30+05:45", "between": ["lhotse-face", "camp-3"], "f": 0.5, "conf": "estimated"},
+        {"t": "1996-05-09T17:00+05:45", "at": "camp-2", "conf": "estimated"},
+        {"t": "1996-05-13T12:00+05:45", "at": "camp-2", "conf": "estimated"}
+      ]
+    },
+    {
+      "climber": "ed-viesturs",
+      "keyframes": [
+        {"t": "1996-05-09T08:00+05:45", "at": "camp-2", "conf": "estimated"},
+        {"t": "1996-05-09T11:30+05:45", "between": ["lhotse-face", "camp-3"], "f": 0.5, "conf": "estimated"},
+        {"t": "1996-05-09T17:00+05:45", "at": "camp-2", "conf": "estimated"},
+        {"t": "1996-05-13T12:00+05:45", "at": "camp-2", "conf": "estimated"}
+      ]
+    },
+    {
+      "climber": "madan-khatri-chhetri",
+      "keyframes": [
+        {"t": "1996-05-13T07:45+05:45", "at": "helicopter-landing", "conf": "documented"},
+        {"t": "1996-05-13T09:00+05:45", "at": "helicopter-landing", "conf": "documented", "status": "evacuated", "note": "Flew Gau and Weathers out."}
+      ]
+    },
+    {
+      "climber": "tsewang-samanla",
+      "keyframes": [
+        {"t": "1996-05-10T12:00+05:45", "at": "itbp-site", "conf": "reconstructed"},
+        {"t": "1996-05-10T15:45+05:45", "at": "itbp-site", "conf": "reconstructed"},
+        {"t": "1996-05-11T06:00+05:45", "at": "itbp-site", "conf": "reconstructed", "status": "died", "timeKnown": false, "note": "Died on the Northeast Ridge in the storm; the exact time and place are not known."}
+      ]
+    },
+    {
+      "climber": "dorje-morup",
+      "keyframes": [
+        {"t": "1996-05-10T12:00+05:45", "at": "itbp-site", "conf": "reconstructed"},
+        {"t": "1996-05-10T15:45+05:45", "at": "itbp-site", "conf": "reconstructed"},
+        {"t": "1996-05-11T06:00+05:45", "at": "itbp-site", "conf": "reconstructed", "status": "died", "timeKnown": false, "note": "Died on the Northeast Ridge in the storm; the exact time and place are not known."}
+      ]
+    },
+    {
+      "climber": "tsewang-paljor",
+      "keyframes": [
+        {"t": "1996-05-10T12:00+05:45", "at": "itbp-site", "conf": "reconstructed"},
+        {"t": "1996-05-10T15:45+05:45", "at": "itbp-site", "conf": "reconstructed"},
+        {"t": "1996-05-11T06:00+05:45", "at": "itbp-site", "conf": "reconstructed", "status": "died", "timeKnown": false, "note": "Died on the Northeast Ridge in the storm; the exact time and place are not known."}
+      ]
+    },
+    {
+      "climber": "helen-wilton",
+      "keyframes": [
+        {"t": "1996-05-06T04:30+05:45", "at": "base-camp", "conf": "documented"},
+        {"t": "1996-05-13T12:00+05:45", "at": "base-camp", "conf": "documented"}
+      ]
+    },
+    {
+      "climber": "ingrid-hunt",
+      "keyframes": [
+        {"t": "1996-05-06T04:30+05:45", "at": "base-camp", "conf": "documented"},
+        {"t": "1996-05-13T12:00+05:45", "at": "base-camp", "conf": "documented"}
+      ]
+    },
+    {
+      "climber": "guy-cotter",
+      "keyframes": [
+        {"t": "1996-05-06T04:30+05:45", "at": "base-camp", "conf": "documented"},
+        {"t": "1996-05-13T12:00+05:45", "at": "base-camp", "conf": "documented"}
+      ]
+    }
+  ]
+}

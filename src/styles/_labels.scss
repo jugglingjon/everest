@@ -1,10 +1,10 @@
 // Map labels anchored in 3D (see src/scene/mapLabels.js).
-.labels-layer {
+:root {
   --label-halo: rgb(255 255 255 / 0.92);
   --label-bg: rgb(255 255 255 / 0.9);
 }
 
-body[data-style='twilight'] .labels-layer {
+body[data-style='twilight'] {
   --label-halo: rgb(10 14 28 / 0.92);
   --label-bg: rgb(16 22 38 / 0.88);
 }

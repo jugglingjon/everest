@@ -188,17 +188,17 @@
 @media (max-width: 640px) {
   .settings {
     top: auto;
-    bottom: calc(var(--gutter) + 28px);
+    bottom: var(--stack-bottom);
     left: var(--gutter);
     right: var(--gutter);
     width: auto;
-    max-height: 60%;
-    padding: var(--space-3) var(--space-4);
+    max-height: 55%;
+    padding: var(--space-2) var(--space-4);
   }
 
   .compass {
     top: auto;
     right: var(--gutter);
-    bottom: calc(var(--gutter) + 28px + 56px);
+    bottom: calc(var(--stack-bottom) + 52px);
   }
 }

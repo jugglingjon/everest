@@ -1,0 +1,190 @@
+// Info card for places, climbers and events (grows into the side panel in phase 5).
+.info-card {
+  position: absolute;
+  left: var(--gutter);
+  bottom: calc(var(--stack-bottom) + 46px);
+  width: 340px;
+  max-height: calc(100% - var(--stack-bottom) - 150px);
+  overflow: auto;
+  padding: var(--space-4) var(--space-4) var(--space-3);
+
+  &[hidden] {
+    display: none;
+  }
+
+  &__close {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    width: 28px;
+    height: 28px;
+    border: 0;
+    border-radius: 50%;
+    background: var(--control-bg);
+    font-size: 18px;
+    line-height: 1;
+    cursor: pointer;
+
+    &:hover {
+      background: var(--control-bg-active);
+      color: var(--control-ink-active);
+    }
+  }
+
+  &__kicker {
+    margin: 0 36px var(--space-1) 0;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    color: var(--ink-muted);
+  }
+
+  &__title {
+    margin: 0 36px 2px 0;
+    font-family: var(--font-display);
+    font-size: 21px;
+    font-weight: 600;
+    line-height: 1.2;
+  }
+
+  &__alt {
+    margin: 0 0 var(--space-2);
+    font-size: 13px;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    color: var(--accent);
+  }
+
+  &__facts {
+    margin: 0 0 var(--space-2);
+    font-size: 12px;
+    color: var(--ink-muted);
+  }
+
+  &__outcome {
+    margin: 0 0 var(--space-2);
+    font-size: 12px;
+    font-weight: 600;
+
+    &.is-died {
+      color: #b23a22;
+    }
+  }
+
+  &__now {
+    margin: 0 0 var(--space-2);
+    padding: 6px 8px;
+    border-radius: var(--radius-s);
+    background: var(--control-bg);
+    font-size: 12px;
+    font-variant-numeric: tabular-nums;
+  }
+
+  &__body {
+    margin: 0 0 var(--space-2);
+    font-size: 13px;
+  }
+
+  &__people {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    margin: 0 0 var(--space-2);
+  }
+
+  &__differ {
+    margin: 0 0 var(--space-2);
+    padding: 6px 8px;
+    border-left: 3px solid var(--accent);
+    background: var(--control-bg);
+    font-size: 12px;
+  }
+
+  &__meta {
+    margin: 0;
+    padding: var(--space-2) 0 0;
+    border-top: 1px solid var(--panel-border);
+    list-style: none;
+    display: grid;
+    gap: var(--space-1);
+    font-size: 11px;
+    color: var(--ink-muted);
+  }
+
+  &__sources {
+    margin: 0;
+    padding-top: var(--space-2);
+    border-top: 1px solid var(--panel-border);
+    font-size: 11px;
+    color: var(--ink-muted);
+  }
+}
+
+body[data-style='twilight'] .info-card__outcome.is-died {
+  color: #ff8a7a;
+}
+
+// Team-coloured shape used in chips (circle / diamond / square).
+@mixin team-shape($size: 9px) {
+  width: $size;
+  height: $size;
+  flex: none;
+  background: var(--team);
+
+  .team-chip--circle &,
+  .person-chip--circle & {
+    border-radius: 50%;
+  }
+
+  .team-chip--diamond &,
+  .person-chip--diamond & {
+    transform: rotate(45deg) scale(0.85);
+  }
+
+  .team-chip--square &,
+  .person-chip--square & {
+    border-radius: 2px;
+  }
+}
+
+.team-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--ink);
+
+  &__shape {
+    @include team-shape;
+  }
+}
+
+.person-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 8px;
+  border: 1px solid var(--panel-border);
+  border-radius: 999px;
+  background: var(--control-bg);
+  font-size: 12px;
+  cursor: pointer;
+
+  &:hover,
+  &:focus-visible {
+    border-color: var(--team);
+  }
+
+  &__shape {
+    @include team-shape(8px);
+  }
+}
+
+@media (max-width: 640px) {
+  .info-card {
+    left: var(--gutter);
+    right: var(--gutter);
+    width: auto;
+    bottom: calc(var(--stack-bottom) + 52px);
+    max-height: 40%;
+  }
+}

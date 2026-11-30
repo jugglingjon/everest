@@ -21,7 +21,17 @@ See [PLAN.md](PLAN.md) for the full development plan.
 - The elevation readout under the cursor, a metres/feet toggle and a route toggle.
 - Authoring mode (`?author=1`): click the terrain to capture coordinates or trace a polyline as JSON.
 
-**Next:** Phase 3 (climber tracks data) and Phase 4 (paths and timeline).
+**Phase 3 (climber movements data): draft done.** `public/data/tracks.json` has keyframes for 35 people. Each keyframe gives a time (Nepal time) and a position: a camp or landmark, a fraction of the way between two route waypoints, or a free lat/lon. It also gives a confidence level: *documented*, *estimated* or *reconstructed*. Times between documented points are interpolated.
+
+**Phase 4 (paths and timeline): done.**
+- Climber paths are drawn in team colours and revealed as time passes. Solid lines mean climbing, dashed mean descending, and dotted mean a reconstructed position. Paths more than 18 hours old fade.
+- Between route positions, climbers follow the route rather than cutting through the mountain.
+- Markers use team shapes (AC circle, MM diamond, other square). Markers that overlap on screen merge into a count badge per team. A climber who has died is shown with a hollow memorial ring.
+- The timeline has play/pause and speed. Its warped time axis gives summit night most of the width. It shows day labels, event ticks and a caption for the latest event.
+- Clicking a climber focuses on them: their path is highlighted, a faint preview shows their whole route, and a card gives their bio and where they are at the current time.
+- Clicking an event tick or the caption opens the event, with the people involved and any "where accounts differ" notes.
+
+**Next:** Phase 5 (3D event hotspots and the full info panel), then Phase 6 (team menus).
 
 ## Develop
 
@@ -55,13 +65,16 @@ src/main.js             bootstraps renderer, scene, state and UI
 src/geo.js              terrain loading, lat/lon ↔ scene coordinates, elevation sampling
 src/mapStyles.js        map style presets (terrain palette, lighting)
 src/units.js            metres / feet formatting
-src/scene/              terrain mesh + shader, lights, camera rig, route, map labels, picking (BVH)
-src/ui/                 settings, elevation readout, place card
+src/time.js             Nepal-time formatting
+src/tracks.js           keyframes → time-stamped paths along the route
+src/scene/              terrain, lights, camera rig, route, map labels, picking (BVH),
+                        climber paths, climber markers
+src/ui/                 settings, elevation readout, info card, timeline
 src/author/             authoring mode (?author=1)
 src/styles/             SCSS (tokens, layout, panels, labels, readout, place card)
 public/data/            terrain grid + content data:
   teams.json, climbers.json, events.json, chapters.json,
-  landmarks.json, route.json, peaks.json, sources.json
+  landmarks.json, route.json, peaks.json, sources.json, tracks.json
 research/fact-sheet.md  Phase 0 research summary for review
 tools/build-terrain.mjs DEM download + processing
 tools/validate-data.mjs checks references between the data files

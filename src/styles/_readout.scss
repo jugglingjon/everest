@@ -2,7 +2,7 @@
 .readout {
   position: absolute;
   left: var(--gutter);
-  bottom: calc(var(--gutter) + 22px);
+  bottom: var(--stack-bottom);
   display: flex;
   align-items: baseline;
   gap: var(--space-2);
@@ -54,7 +54,7 @@ body[data-style='twilight'] .readout.is-deathzone .readout__alt {
 
 @media (max-width: 640px) {
   .readout {
-    bottom: calc(var(--gutter) + 28px + 56px);
+    bottom: calc(var(--stack-bottom) + 52px);
     max-width: calc(100% - 2 * var(--gutter) - 56px);
     flex-wrap: wrap;
     row-gap: 0;

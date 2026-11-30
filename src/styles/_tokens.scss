@@ -18,6 +18,19 @@
   --gutter: 16px;
 
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+
+  // Bottom UI stack: credits line, then the timeline, then floating panels above it.
+  --credits-h: 18px;
+  --timeline-h: 76px;
+  --stack-bottom: calc(var(--gutter) + var(--credits-h) + var(--timeline-h) + 10px);
+}
+
+@media (max-width: 640px) {
+  :root {
+    --gutter: 10px;
+    --timeline-h: 84px;
+    --stack-bottom: calc(var(--gutter) + var(--credits-h) + var(--timeline-h) + 8px);
+  }
 }
 
 // Per map-style themes: backdrop behind the diorama + UI chrome.

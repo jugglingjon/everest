@@ -37,3 +37,21 @@ export function saveSettings(settings) {
     /* storage unavailable (private mode, blocked) — ignore */
   }
 }
+
+/** The story clock (ms). Separate from settings: it changes every frame while playing. */
+export function createClock(initial) {
+  let time = initial;
+  const listeners = new Set();
+  return {
+    get: () => time,
+    set(t) {
+      if (!Number.isFinite(t) || t === time) return;
+      time = t;
+      for (const fn of listeners) fn(time);
+    },
+    subscribe(fn) {
+      listeners.add(fn);
+      return () => listeners.delete(fn);
+    },
+  };
+}

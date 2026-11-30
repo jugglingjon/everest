@@ -3,18 +3,23 @@ import * as THREE from 'three';
 import { CSS2DRenderer } from 'three/addons/renderers/CSS2DRenderer.js';
 import { loadTerrain, createGeo } from './geo.js';
 import { MAP_STYLES, DEFAULT_STYLE } from './mapStyles.js';
-import { createStore, loadSavedSettings, saveSettings } from './state.js';
+import { createStore, createClock, loadSavedSettings, saveSettings } from './state.js';
 import { createTerrain } from './scene/terrain.js';
 import { createEnvironment } from './scene/environment.js';
 import { createCameraRig } from './scene/cameraRig.js';
 import { createMapLabels } from './scene/mapLabels.js';
 import { createPicker } from './scene/picking.js';
 import { buildRoute, createRouteLine } from './scene/route.js';
+import { buildTracks } from './tracks.js';
+import { createPaths } from './scene/paths.js';
+import { createClimberMarkers } from './scene/climberMarkers.js';
 import { initSettingsPanel } from './ui/settings.js';
 import { initReadout } from './ui/readout.js';
-import { initPlaceCard } from './ui/placeCard.js';
+import { initInfoCard } from './ui/infoCard.js';
+import { initTimeline } from './ui/timeline.js';
 
 const BASE = import.meta.env.BASE_URL;
+const START_TIME = Date.parse('1996-05-10T10:30+05:45');
 
 const viewport = document.getElementById('viewport');
 const loader = document.getElementById('loader');
@@ -43,13 +48,9 @@ async function init() {
     return;
   }
 
-  const [{ meta, heights }, peaks, landmarks, routeData, sources] = await Promise.all([
-    loadTerrain(BASE),
-    getJson('peaks.json'),
-    getJson('landmarks.json'),
-    getJson('route.json'),
-    getJson('sources.json'),
-  ]);
+  const files = ['peaks', 'landmarks', 'route', 'sources', 'teams', 'climbers', 'events', 'chapters', 'tracks'];
+  const [{ meta, heights }, ...loaded] = await Promise.all([loadTerrain(BASE), ...files.map((f) => getJson(`${f}.json`))]);
+  const data = Object.fromEntries(files.map((f, i) => [f, loaded[i]]));
   loaderText.textContent = 'Building the mountain…';
   await new Promise((r) => requestAnimationFrame(r)); // let the message paint
 
@@ -81,29 +82,26 @@ async function init() {
   const rig = createCameraRig(camera, renderer.domElement, geo);
   const picker = createPicker(terrain.surface, camera, renderer.domElement);
 
-  // Route lives inside the diorama group so vertical exaggeration applies to it.
-  const route = buildRoute(geo, routeData);
+  // Route and climber paths live inside the diorama group so vertical
+  // exaggeration applies to them.
+  const route = buildRoute(geo, data.route);
   const routeLine = createRouteLine(geo, route);
   terrain.group.add(routeLine.group);
 
-  let store;
-  const placeCard = initPlaceCard({ sources, getUnits: () => store.get().units, onClose: () => {} });
-  const labels = createMapLabels(
+  const trackSet = buildTracks({
     geo,
-    { peaks, landmarks },
-    {
-      onSelect(place) {
-        const anchor = labels.anchorOf(place.id);
-        if (anchor) rig.flyTo(anchor, place.type === 'camp' ? 3200 : 4200, picker.isBlocked);
-        placeCard.show(place);
-      },
-    },
-  );
-  scene.add(labels.group);
+    route,
+    landmarks: data.landmarks,
+    tracksData: data.tracks,
+    climbers: data.climbers,
+    teams: data.teams,
+  });
+  const paths = createPaths(geo, trackSet);
+  terrain.group.add(paths.group);
 
   // --- State -----------------------------------------------------------------
   const saved = loadSavedSettings();
-  store = createStore({
+  const store = createStore({
     style: MAP_STYLES[saved.style] ? saved.style : DEFAULT_STYLE,
     exaggeration: typeof saved.exaggeration === 'number' ? saved.exaggeration : 1.15,
     units: saved.units === 'ft' ? 'ft' : 'm',
@@ -112,9 +110,85 @@ async function init() {
     labels: saved.labels ?? true,
     route: saved.route ?? true,
   });
+  const clock = createClock(START_TIME);
 
   let needsRender = true;
-  let labelsDirty = true;
+  let overlaysDirty = true; // labels + markers need re-layout
+
+  // --- Selection (climber / place / event) -----------------------------------
+  let focusId = null;
+  const phone = window.matchMedia('(max-width: 640px)');
+  // On phones the card covers the lower half, so frame targets higher up.
+  const frameForCard = () => rig.setScreenShift(phone.matches ? 0.62 : 0);
+  const setFocus = (id) => {
+    focusId = id;
+    paths.setFocus(id);
+    markers.setFocus(id);
+    overlaysDirty = true;
+    needsRender = true;
+  };
+  const scenePoint = (lat, lon, lift = 40) => {
+    const { x, z } = geo.toLocal(lat, lon);
+    return new THREE.Vector3(x, (geo.elevationAt(x, z) - geo.baseElevation + lift) * store.get().exaggeration, z);
+  };
+  const placeById = Object.fromEntries(data.landmarks.map((l) => [l.id, l]));
+
+  const selectClimber = (id) => {
+    setFocus(id);
+    info.showClimber(id);
+    const p = markers.worldPositionOf(id);
+    if (p) {
+      rig.flyTo(p, 2600, picker.isBlocked);
+      frameForCard();
+    }
+  };
+  const selectPlace = (place) => {
+    setFocus(null);
+    info.showPlace(place);
+    const anchor = labels.anchorOf(place.id) ?? scenePoint(place.lat, place.lon);
+    const d = place.type === 'camp' ? 3200 : 4200;
+    rig.flyTo(anchor, d, picker.isBlocked);
+    frameForCard();
+  };
+  const selectEvent = (event) => {
+    setFocus(null);
+    clock.set(Date.parse(event.time));
+    info.showEvent(event);
+    const place = placeById[event.place];
+    if (place) {
+      rig.flyTo(scenePoint(place.lat, place.lon), 3600, picker.isBlocked);
+      frameForCard();
+    }
+  };
+
+  const labels = createMapLabels(geo, { peaks: data.peaks, landmarks: data.landmarks }, { onSelect: selectPlace });
+  scene.add(labels.group);
+
+  const markers = createClimberMarkers(geo, trackSet, {
+    overlay: document.getElementById('cluster-layer'),
+    onSelect: selectClimber,
+    onClusterSelect: (center) => {
+      const d = camera.position.distanceTo(center);
+      rig.flyTo(center, Math.max(700, Math.min(2500, d * 0.35)), picker.isBlocked);
+    },
+  });
+  scene.add(markers.group);
+
+  const info = initInfoCard({
+    data,
+    geo,
+    getUnits: () => store.get().units,
+    getTime: () => clock.get(),
+    trackSet,
+    markers,
+    onClose: () => {
+      setFocus(null);
+      rig.setScreenShift(0);
+    },
+    onSelectClimber: selectClimber,
+    onSelectEvent: selectEvent,
+  });
+
   const readout = initReadout({ picker, geo, domElement: renderer.domElement, getUnits: () => store.get().units });
 
   const applyState = (s, prev = {}) => {
@@ -130,12 +204,13 @@ async function init() {
     if (s.exaggeration !== prev.exaggeration) {
       terrain.setExaggeration(s.exaggeration);
       labels.setExaggeration(s.exaggeration);
+      markers.setExaggeration(s.exaggeration);
       rig.setExaggeration(s.exaggeration);
     }
     if (s.units !== prev.units) {
       labels.setUnits(s.units);
       readout.render();
-      placeCard.render();
+      info.render();
     }
     terrain.terrainMaterial.uniforms.uContoursEnabled.value = s.contours ? 1 : 0;
     terrain.terrainMaterial.uniforms.uDeathEnabled.value = s.deathZone ? 1 : 0;
@@ -143,12 +218,23 @@ async function init() {
     viewport.classList.toggle('labels-hidden', !s.labels);
     saveSettings(s);
     needsRender = true;
-    labelsDirty = true;
+    overlaysDirty = true;
   };
   applyState(store.get());
   store.subscribe(applyState);
 
   initSettingsPanel(store, { onReset: () => rig.reset() });
+
+  // --- Time ------------------------------------------------------------------
+  const timeline = initTimeline({ clock, events: data.events, onEventSelect: selectEvent });
+  const onTime = (t) => {
+    paths.update(t);
+    info.refreshTime();
+    overlaysDirty = true;
+    needsRender = true;
+  };
+  clock.subscribe(onTime);
+  onTime(clock.get());
 
   // --- Resize ----------------------------------------------------------------
   const resize = () => {
@@ -156,17 +242,18 @@ async function init() {
     renderer.setSize(w, h);
     labelRenderer.setSize(w, h);
     routeLine.setResolution(w, h);
+    paths.setResolution(w, h);
     camera.aspect = w / h;
     camera.updateProjectionMatrix();
     needsRender = true;
-    labelsDirty = true;
+    overlaysDirty = true;
   };
   resize();
   rig.reset(false); // after the first resize so the framing knows the aspect ratio
   new ResizeObserver(resize).observe(viewport);
 
   // UI panels that labels should not sit underneath.
-  const obstacleEls = ['.masthead', '#settings', '#compass', '#place-card'].map((q) => document.querySelector(q));
+  const obstacleEls = ['.masthead', '#settings', '#compass', '#info-card', '#timeline'].map((q) => document.querySelector(q));
   const uiObstacles = () =>
     obstacleEls
       .filter((el) => el && !el.hidden && el.offsetParent !== null)
@@ -180,13 +267,17 @@ async function init() {
   renderer.setAnimationLoop((now) => {
     const delta = Math.min(0.1, (now - last) / 1000);
     last = now;
+    timeline.tick(delta);
     const moved = rig.controls.update(delta);
     if (moved) rig.keepAboveGround();
     if (moved || needsRender) {
       renderer.render(scene, camera);
-      if (moved || labelsDirty) {
-        labels.update(camera, picker, viewport.clientWidth, viewport.clientHeight, uiObstacles());
-        labelsDirty = false;
+      if (moved || overlaysDirty) {
+        const w = viewport.clientWidth;
+        const h = viewport.clientHeight;
+        labels.update(camera, picker, w, h, uiObstacles());
+        markers.update(clock.get(), camera, picker, w, h);
+        overlaysDirty = false;
       }
       labelRenderer.render(scene, camera);
       compassNeedle.style.transform = `rotate(${rig.azimuth()}rad)`;
@@ -200,12 +291,13 @@ async function init() {
     rig.controls.removeEventListener('controlstart', hideHint);
   };
   rig.controls.addEventListener('controlstart', hideHint);
+  clock.subscribe(() => hint.classList.add('is-hidden'));
 
   requestAnimationFrame(() => loader.classList.add('is-done'));
 
   // Build the picking BVH after first paint, then enable occlusion-aware labels.
   picker.build().then(() => {
-    labelsDirty = true;
+    overlaysDirty = true;
     needsRender = true;
   });
 
@@ -222,7 +314,7 @@ async function init() {
   }
 
   // Handle for debugging and automated screenshots.
-  window.__everest = { store, rig, renderer, scene, camera, geo, route, picker, labels };
+  window.__everest = { store, clock, rig, renderer, scene, camera, geo, route, picker, labels, trackSet, selectClimber, selectEvent };
 }
 
 init().catch((err) => {

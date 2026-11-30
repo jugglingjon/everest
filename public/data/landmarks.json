@@ -263,6 +263,7 @@
 
   {
     "id": "south-col-huddle",
+    "where": "on the eastern edge of the South Col",
     "name": "Huddle on the South Col",
     "type": "site",
     "lat": 27.9728,
@@ -273,6 +274,7 @@
   },
   {
     "id": "fischer-gau-site",
+    "where": "on the Southeast Ridge below the Balcony",
     "name": "Fischer and Gau",
     "type": "site",
     "lat": 27.9811,
@@ -285,6 +287,7 @@
   },
   {
     "id": "helicopter-landing",
+    "where": "in the Western Cwm near Camp I",
     "name": "Helicopter landing",
     "type": "site",
     "lat": 27.9885,
@@ -297,6 +300,7 @@
   },
   {
     "id": "itbp-site",
+    "where": "on the Northeast Ridge",
     "name": "Indo-Tibetan Border Police climbers",
     "type": "site",
     "lat": 27.9922,

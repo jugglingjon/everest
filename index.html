@@ -19,6 +19,7 @@
   <body data-style="relief">
     <div class="app">
       <div class="viewport" id="viewport" aria-label="3D view of Mount Everest" role="img"></div>
+      <div class="cluster-layer" id="cluster-layer"></div>
 
       <header class="masthead">
         <h1 class="masthead__title">Everest <span>1996</span></h1>
@@ -81,15 +82,31 @@
         <span class="readout__coords"></span>
       </div>
 
-      <section class="panel place-card" id="place-card" hidden aria-live="polite" tabindex="-1">
-        <button type="button" class="place-card__close" aria-label="Close">×</button>
-        <h2 class="place-card__title"></h2>
-        <p class="place-card__alt"></p>
-        <p class="place-card__desc"></p>
-        <ul class="place-card__meta"></ul>
+      <section class="panel info-card" id="info-card" hidden aria-live="polite" tabindex="-1">
+        <button type="button" class="info-card__close" aria-label="Close">×</button>
+        <div class="info-card__content"></div>
       </section>
 
-      <p class="hint" id="hint">Drag to rotate · Scroll or pinch to zoom · Right-drag or two fingers to pan</p>
+      <section class="panel timeline" id="timeline" aria-label="Timeline">
+        <button type="button" class="timeline__play" aria-label="Play" aria-pressed="false">
+          <span class="timeline__icon" aria-hidden="true"></span>
+        </button>
+        <div class="timeline__main">
+          <div class="timeline__header">
+            <time class="timeline__clock"></time>
+            <button type="button" class="timeline__event" hidden></button>
+            <button type="button" class="timeline__speed" aria-label="Playback speed 1×">1×</button>
+          </div>
+          <div class="timeline__track">
+            <div class="timeline__rail"><div class="timeline__progress"></div></div>
+            <div class="timeline__ticks"></div>
+            <input class="timeline__range" type="range" min="0" max="1000" step="1" value="0" aria-label="Time" />
+            <div class="timeline__days" aria-hidden="true"></div>
+          </div>
+        </div>
+      </section>
+
+      <p class="hint" id="hint">Drag to rotate · Scroll or pinch to zoom · Right-drag or two fingers to pan · Press play to follow the climb</p>
 
       <footer class="credits">
         <span class="credits__long">
