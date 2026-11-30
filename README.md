@@ -69,7 +69,7 @@ tools/validate-data.mjs checks references between the data files
 
 ## Deploy
 
-`.github/workflows/deploy.yml` builds the site and publishes it to GitHub Pages on every push to `main` or the development branch. The build uses a relative base path, so it also works from any static host. You can upload the `dist/` folder as-is.
+`.github/workflows/deploy.yml` builds the site and publishes it to GitHub Pages on every push to `main`. Development happens on a separate branch and is merged to `main` to deploy. The build uses a relative base path, so it also works from any static host. You can upload the `dist/` folder as-is.
 
 ## Credits
 
