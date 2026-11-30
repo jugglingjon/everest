@@ -2,7 +2,9 @@ import './styles/main.scss';
 import * as THREE from 'three';
 import { CSS2DRenderer } from 'three/addons/renderers/CSS2DRenderer.js';
 import { loadTerrain, createGeo } from './geo.js';
-import { MAP_STYLES, DEFAULT_STYLE } from './mapStyles.js';
+import { MAP_STYLES, DEFAULT_STYLE, AUTO_STYLE, blendStyles } from './mapStyles.js';
+import { solarPosition, daylight, createStormCurve } from './sky.js';
+import { createWeather } from './scene/weather.js';
 import { createStore, createClock, loadSavedSettings, saveSettings } from './state.js';
 import { createTerrain } from './scene/terrain.js';
 import { createEnvironment } from './scene/environment.js';
@@ -48,7 +50,7 @@ async function init() {
     return;
   }
 
-  const files = ['peaks', 'landmarks', 'route', 'sources', 'teams', 'climbers', 'events', 'chapters', 'tracks'];
+  const files = ['peaks', 'landmarks', 'route', 'sources', 'teams', 'climbers', 'events', 'chapters', 'tracks', 'weather'];
   const [{ meta, heights }, ...loaded] = await Promise.all([loadTerrain(BASE), ...files.map((f) => getJson(`${f}.json`))]);
   const data = Object.fromEntries(files.map((f, i) => [f, loaded[i]]));
   loaderText.textContent = 'Building the mountain…';
@@ -99,16 +101,22 @@ async function init() {
   const paths = createPaths(geo, trackSet);
   terrain.group.add(paths.group);
 
+  const everest = data.peaks.find((p) => p.id === 'everest');
+  const summitLocal = geo.toLocal(everest.lat, everest.lon);
+  const weather = createWeather(scene, geo, { lowPower, summit: summitLocal, pixelRatio: renderer.getPixelRatio() });
+  const stormAt = createStormCurve(data.weather);
+
   // --- State -----------------------------------------------------------------
   const saved = loadSavedSettings();
   const store = createStore({
-    style: MAP_STYLES[saved.style] ? saved.style : DEFAULT_STYLE,
+    style: saved.style === AUTO_STYLE.id || MAP_STYLES[saved.style] ? saved.style : DEFAULT_STYLE,
     exaggeration: typeof saved.exaggeration === 'number' ? saved.exaggeration : 1.15,
     units: saved.units === 'ft' ? 'ft' : 'm',
     contours: saved.contours ?? true,
     deathZone: saved.deathZone ?? true,
     labels: saved.labels ?? true,
     route: saved.route ?? true,
+    weather: saved.weather ?? true,
   });
   const clock = createClock(START_TIME);
 
@@ -191,20 +199,86 @@ async function init() {
 
   const readout = initReadout({ picker, geo, domElement: renderer.domElement, getUnits: () => store.get().units });
 
-  const applyState = (s, prev = {}) => {
-    if (s.style !== prev.style) {
-      const style = MAP_STYLES[s.style];
-      document.body.dataset.style = s.style;
-      terrain.terrainMaterial.applyPalette(style.terrain);
-      terrain.wallMaterial.applyPalette(style.walls);
-      env.applyStyle(style);
-      routeLine.applyStyle(style);
-      renderer.toneMappingExposure = style.exposure;
+  // --- Look: map style, time of day and weather ---------------------------------
+  const rootStyle = document.documentElement.style;
+  const lerp = (a, b, t) => a + (b - a) * t;
+  const lerpAngle = (a, b, t) => a + ((((b - a) % 360) + 540) % 360 - 180) * t;
+  const mixHex = (a, b, t) => blendStyles({ c: a }, { c: b }, t).c;
+  let lookKey = '';
+  let stormNow = { intensity: 0, key: null };
+
+  function updateLook(force = false) {
+    const { style: styleId, weather: weatherOn } = store.get();
+    const time = clock.get();
+    stormNow = stormAt(time);
+    const storm = weatherOn ? stormNow.intensity : 0;
+    let style;
+    let night;
+    let uiTheme;
+    if (styleId === AUTO_STYLE.id) {
+      // Relief by day, Twilight by night, blended through dawn and dusk.
+      const sun = solarPosition(time, everest.lat, everest.lon);
+      night = 1 - daylight(sun);
+      const day = MAP_STYLES[AUTO_STYLE.day];
+      const moon = MAP_STYLES[AUTO_STYLE.night];
+      style = { ...blendStyles(day, moon, night) };
+      // By day the light comes from the real sun (kept between 14° and 60°
+      // so the relief still reads); at night from Twilight's moonlight.
+      const el = THREE.MathUtils.clamp(sun.elevation, 14, 60);
+      style.sun = {
+        ...style.sun,
+        azimuth: lerpAngle(sun.azimuth, moon.sun.azimuth, night),
+        elevation: lerp(el, moon.sun.elevation, night),
+      };
+      uiTheme = night > 0.5 ? AUTO_STYLE.night : AUTO_STYLE.day;
+    } else {
+      style = { ...MAP_STYLES[styleId] };
+      night = styleId === 'twilight' ? 1 : 0;
+      uiTheme = styleId;
     }
+
+    const key = `${styleId}|${night.toFixed(3)}|${storm.toFixed(3)}|${style.sun.azimuth.toFixed(1)}|${style.sun.elevation.toFixed(1)}`;
+    if (!force && key === lookKey) return;
+    lookKey = key;
+
+    // Overcast storm light: dimmer sun, flatter light, softer shadows.
+    if (storm > 0) {
+      style = {
+        ...style,
+        sun: { ...style.sun, intensity: style.sun.intensity * (1 - 0.7 * storm) },
+        hemi: {
+          ...style.hemi,
+          sky: mixHex(style.hemi.sky, night > 0.5 ? '#3b4362' : '#aeb5be', storm * 0.6),
+          intensity: style.hemi.intensity * (1 + 0.3 * storm),
+        },
+        exposure: style.exposure * (1 - 0.1 * storm),
+      };
+    }
+    style.shadowIntensity = 1 - 0.8 * storm;
+
+    document.body.dataset.style = uiTheme;
+    document.body.toggleAttribute('data-auto', styleId === AUTO_STYLE.id);
+    rootStyle.setProperty('--night', styleId === AUTO_STYLE.id ? night.toFixed(3) : '0');
+    rootStyle.setProperty('--storm', (storm * 0.75).toFixed(3));
+    rootStyle.setProperty('--storm-top', mixHex('#8f98a4', '#141a30', night));
+    rootStyle.setProperty('--storm-bottom', mixHex('#cdd2d9', '#2a3150', night));
+
+    terrain.terrainMaterial.applyPalette(style.terrain);
+    terrain.wallMaterial.applyPalette(style.walls);
+    env.applyStyle(style);
+    routeLine.applyStyle(style);
+    renderer.toneMappingExposure = style.exposure;
+    weather.set(storm, night);
+    needsRender = true;
+  }
+
+  const applyState = (s, prev = {}) => {
+    if (s.style !== prev.style || s.weather !== prev.weather) updateLook(true);
     if (s.exaggeration !== prev.exaggeration) {
       terrain.setExaggeration(s.exaggeration);
       labels.setExaggeration(s.exaggeration);
       markers.setExaggeration(s.exaggeration);
+      weather.setExaggeration(s.exaggeration);
       rig.setExaggeration(s.exaggeration);
     }
     if (s.units !== prev.units) {
@@ -227,7 +301,16 @@ async function init() {
 
   // --- Time ------------------------------------------------------------------
   const timeline = initTimeline({ clock, events: data.events, onEventSelect: selectEvent });
+  const weatherChip = document.querySelector('.timeline__weather');
   const onTime = (t) => {
+    updateLook();
+    const label = stormNow.intensity > 0.05 ? stormNow.key?.label : null;
+    weatherChip.hidden = !label;
+    if (label) {
+      weatherChip.textContent = `❄ ${label}`;
+      weatherChip.title = stormNow.key.note ?? '';
+      weatherChip.classList.toggle('is-severe', stormNow.intensity >= 0.7);
+    }
     paths.update(t);
     info.refreshTime();
     overlaysDirty = true;
@@ -243,6 +326,7 @@ async function init() {
     labelRenderer.setSize(w, h);
     routeLine.setResolution(w, h);
     paths.setResolution(w, h);
+    weather.setViewport(w, renderer.getPixelRatio());
     camera.aspect = w / h;
     camera.updateProjectionMatrix();
     needsRender = true;
@@ -263,6 +347,7 @@ async function init() {
       });
 
   // --- Render loop (renders only when something changed) ----------------------
+  const lookTarget = new THREE.Vector3();
   let last = performance.now();
   renderer.setAnimationLoop((now) => {
     const delta = Math.min(0.1, (now - last) / 1000);
@@ -270,6 +355,10 @@ async function init() {
     timeline.tick(delta);
     const moved = rig.controls.update(delta);
     if (moved) rig.keepAboveGround();
+    if (weather.active) {
+      weather.tick(delta, rig.controls.getTarget(lookTarget), rig.controls.distance);
+      needsRender = true; // snow and clouds are animated
+    }
     if (moved || needsRender) {
       renderer.render(scene, camera);
       if (moved || overlaysDirty) {

@@ -21,7 +21,7 @@ export const MAP_STYLES = {
       snowline: 5500,
       snowSlope: 0.36,
     },
-    walls: { top: '#a68c6c', bottom: '#5b4835', band: '#c9b391' },
+    walls: { top: '#a68c6c', bottom: '#5b4835', band: '#c9b391', glow: 0.25 },
     sun: { color: '#fff1dc', intensity: 2.7, azimuth: 140, elevation: 36 },
     hemi: { sky: '#eef0f4', ground: '#9a8468', intensity: 1.05 },
     dropShadow: { color: '#4d3b28', opacity: 0.35 },
@@ -45,7 +45,7 @@ export const MAP_STYLES = {
       snowline: 5450,
       snowSlope: 0.37,
     },
-    walls: { top: '#665d53', bottom: '#2c2823', band: '#857a6d' },
+    walls: { top: '#665d53', bottom: '#2c2823', band: '#857a6d', glow: 0.25 },
     sun: { color: '#fff4e2', intensity: 3.1, azimuth: 150, elevation: 40 },
     hemi: { sky: '#c3d8ef', ground: '#5a534c', intensity: 1.1 },
     dropShadow: { color: '#2a3e57', opacity: 0.3 },
@@ -78,4 +78,41 @@ export const MAP_STYLES = {
   },
 };
 
-export const DEFAULT_STYLE = 'relief';
+/**
+ * "Auto" follows the story clock: Relief by day, Twilight by night, blended
+ * through dawn and dusk (see src/sky.js). It is not a preset of its own.
+ */
+export const AUTO_STYLE = { id: 'auto', label: 'Auto', day: 'relief', night: 'twilight' };
+
+/** Options shown in the settings panel, in order. */
+export const STYLE_OPTIONS = [
+  { id: 'auto', label: 'Auto', title: 'Follows the time of day: Relief by day, Twilight at night' },
+  ...Object.entries(MAP_STYLES).map(([id, s]) => ({ id, label: s.label })),
+];
+
+export const DEFAULT_STYLE = 'auto';
+
+const isHexColor = (v) => typeof v === 'string' && /^#[0-9a-f]{6}$/i.test(v);
+const hexToRgb = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
+const rgbToHex = (rgb) => `#${rgb.map((v) => Math.round(v).toString(16).padStart(2, '0')).join('')}`;
+
+/** Interpolate two style presets (numbers and hex colours), t = 0 → a, 1 → b. */
+export function blendStyles(a, b, t) {
+  if (t <= 0) return a;
+  if (t >= 1) return b;
+  const mix = (x, y) => {
+    if (typeof x === 'number' && typeof y === 'number') return x + (y - x) * t;
+    if (isHexColor(x) && isHexColor(y)) {
+      const p = hexToRgb(x);
+      const q = hexToRgb(y);
+      return rgbToHex(p.map((v, i) => v + (q[i] - v) * t));
+    }
+    if (x && y && typeof x === 'object') {
+      const out = {};
+      for (const k of new Set([...Object.keys(x), ...Object.keys(y)])) out[k] = k in x && k in y ? mix(x[k], y[k]) : (x[k] ?? y[k]);
+      return out;
+    }
+    return t < 0.5 ? x : y;
+  };
+  return mix(a, b);
+}

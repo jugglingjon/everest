@@ -3,6 +3,37 @@
   inset: 0;
 }
 
+// Sky layers between the page backdrop and the 3D view.
+.sky {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.35s linear;
+
+  &--night {
+    opacity: var(--night, 0);
+    background:
+      radial-gradient(1px 1px at 12% 18%, rgb(255 255 255 / 0.8), transparent),
+      radial-gradient(1px 1px at 27% 8%, rgb(255 255 255 / 0.6), transparent),
+      radial-gradient(1.5px 1.5px at 41% 22%, rgb(255 255 255 / 0.7), transparent),
+      radial-gradient(1px 1px at 58% 12%, rgb(255 255 255 / 0.6), transparent),
+      radial-gradient(1px 1px at 69% 27%, rgb(255 255 255 / 0.5), transparent),
+      radial-gradient(1.5px 1.5px at 83% 9%, rgb(255 255 255 / 0.8), transparent),
+      radial-gradient(1px 1px at 91% 24%, rgb(255 255 255 / 0.6), transparent),
+      radial-gradient(1px 1px at 7% 33%, rgb(255 255 255 / 0.5), transparent),
+      radial-gradient(1px 1px at 35% 35%, rgb(255 255 255 / 0.4), transparent),
+      radial-gradient(1px 1px at 76% 38%, rgb(255 255 255 / 0.4), transparent),
+      radial-gradient(120% 90% at 50% 30%, #2a3558 0%, #151c33 55%, #0a0e1c 100%);
+  }
+
+  // Overcast storm sky; colours set from JS (day grey → night slate).
+  &--storm {
+    opacity: var(--storm, 0);
+    background: linear-gradient(180deg, var(--storm-top, #9aa3ae) 0%, var(--storm-bottom, #c9ced5) 100%);
+  }
+}
+
 .viewport {
   position: absolute;
   inset: 0;

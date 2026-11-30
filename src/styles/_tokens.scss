@@ -73,3 +73,10 @@ body[data-style='twilight'] {
   @include theme-dark;
   --backdrop: radial-gradient(120% 90% at 50% 30%, #2a3558 0%, #151c33 55%, #0a0e1c 100%);
 }
+
+// Auto (time of day): the daytime backdrop stays underneath, and the night
+// and storm skies fade in over it (see .sky in _layout.scss). The UI theme
+// still follows data-style, which switches at dusk and dawn.
+body[data-auto][data-style] {
+  --backdrop: radial-gradient(120% 90% at 50% 35%, #f6f0e4 0%, #e9dfcc 55%, #d6c7ad 100%);
+}

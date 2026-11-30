@@ -18,6 +18,8 @@
   </head>
   <body data-style="relief">
     <div class="app">
+      <div class="sky sky--night" aria-hidden="true"></div>
+      <div class="sky sky--storm" aria-hidden="true"></div>
       <div class="viewport" id="viewport" aria-label="3D view of Mount Everest" role="img"></div>
       <div class="cluster-layer" id="cluster-layer"></div>
 
@@ -36,7 +38,7 @@
 
         <fieldset class="field">
           <legend class="field__label">Map style</legend>
-          <div class="segmented" id="style-options"></div>
+          <div class="segmented segmented--4" id="style-options"></div>
         </fieldset>
 
         <fieldset class="field">
@@ -70,6 +72,10 @@
           <input type="checkbox" id="toggle-route" checked />
           <span>South Col route</span>
         </label>
+        <label class="toggle">
+          <input type="checkbox" id="toggle-weather" checked />
+          <span>Weather effects (the storm)</span>
+        </label>
 
         <button type="button" class="button" id="reset-view">Reset view</button>
         </div>
@@ -94,6 +100,7 @@
         <div class="timeline__main">
           <div class="timeline__header">
             <time class="timeline__clock"></time>
+            <span class="timeline__weather" hidden></span>
             <button type="button" class="timeline__event" hidden></button>
             <button type="button" class="timeline__speed" aria-label="Playback speed 1×">1×</button>
           </div>

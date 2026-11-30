@@ -1,0 +1,18 @@
+{
+  "note": "Storm intensity over time (0 = clear, 1 = full blizzard), used for the weather effects. Times are Nepal time. The curve is a simplification of the written accounts: 'documented' points are described in the sources; 'estimated' points are our interpolation.",
+  "storm": [
+    { "t": "1996-05-10T14:30+05:45", "intensity": 0, "label": "Clear", "conf": "documented", "note": "Until about 2:30 p.m. the day looked fine; Krakauer later noted it no longer looked so benign.", "sources": ["wp-disaster"] },
+    { "t": "1996-05-10T15:00+05:45", "intensity": 0.25, "label": "Snow begins", "conf": "documented", "note": "Snow started to fall and the light was fading.", "sources": ["wp-disaster", "wp-timeline"] },
+    { "t": "1996-05-10T16:00+05:45", "intensity": 0.45, "label": "Cloud covers the summit", "conf": "documented", "note": "From Camp II the IMAX team saw cloud roll in and hide the summit.", "sources": ["wp-timeline"] },
+    { "t": "1996-05-10T17:30+05:45", "intensity": 0.8, "label": "Blizzard building", "conf": "documented", "note": "Krakauer describes a full-scale blizzard by the time Harris climbed back up.", "sources": ["wp-disaster"] },
+    { "t": "1996-05-10T18:00+05:45", "intensity": 1, "label": "Blizzard", "conf": "documented", "note": "The storm hit in full force; Boukreev gives 6 p.m. as its onset.", "sources": ["wp-timeline", "wp-disaster"] },
+    { "t": "1996-05-10T23:40+05:45", "intensity": 1, "label": "Blizzard", "conf": "estimated", "sources": ["wp-timeline"] },
+    { "t": "1996-05-11T00:00+05:45", "intensity": 0.4, "label": "Brief clearing", "conf": "documented", "note": "Near midnight the sky cleared briefly, enough to see the camp.", "sources": ["wp-timeline", "wp-disaster"] },
+    { "t": "1996-05-11T00:40+05:45", "intensity": 0.9, "label": "Blizzard", "conf": "documented", "note": "Boukreev's first search failed in the darkness and blowing snow.", "sources": ["wp-timeline"] },
+    { "t": "1996-05-11T06:00+05:45", "intensity": 0.8, "label": "Storm continues", "conf": "documented", "note": "The storm was at its height on 11 May.", "sources": ["wp-disaster", "ratcliffe-2011"] },
+    { "t": "1996-05-11T16:00+05:45", "intensity": 0.75, "label": "High winds", "conf": "documented", "note": "The weather forced the Sherpas back below the South Summit.", "sources": ["wp-timeline"] },
+    { "t": "1996-05-12T00:00+05:45", "intensity": 0.7, "label": "Storm overnight", "conf": "documented", "note": "A storm collapsed Weathers' tent during the night.", "sources": ["wp-disaster"] },
+    { "t": "1996-05-12T07:00+05:45", "intensity": 0.3, "label": "Easing", "conf": "estimated", "sources": ["wp-disaster"] },
+    { "t": "1996-05-12T10:00+05:45", "intensity": 0, "label": "Clear", "conf": "estimated", "sources": ["wp-disaster"] }
+  ]
+}

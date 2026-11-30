@@ -31,6 +31,11 @@ See [PLAN.md](PLAN.md) for the full development plan.
 - Clicking a climber focuses on them: their path is highlighted, a faint preview shows their whole route, and a card gives their bio and where they are at the current time.
 - Clicking an event tick or the caption opens the event, with the people involved and any "where accounts differ" notes.
 
+**Time of day and weather.**
+- *Auto* map style (the default) follows the story clock: Relief by day, Twilight at night, blended through dawn and dusk. The sunlight comes from the real sun position over Everest for the time shown (sunrise about 05:15, sunset about 18:35 Nepal time on 10 May 1996).
+- *Storm effects* follow `public/data/weather.json`, a sourced intensity curve: snow begins at 15:00 on 10 May, cloud covers the summit at 16:00, full blizzard at 18:00, a brief clearing near midnight, the storm through 11 May, and clearing on 12 May. The effects are wind-driven snow, a cloud cap streaming over the summit, overcast light with softer shadows, a whiteout haze and a grey sky. A chip on the timeline shows the current weather.
+- Weather effects can be switched off in the view settings. Animation pauses for visitors who prefer reduced motion.
+
 **Next:** Phase 5 (3D event hotspots and the full info panel), then Phase 6 (team menus).
 
 ## Develop
@@ -67,14 +72,15 @@ src/mapStyles.js        map style presets (terrain palette, lighting)
 src/units.js            metres / feet formatting
 src/time.js             Nepal-time formatting
 src/tracks.js           keyframes → time-stamped paths along the route
+src/sky.js              sun position, daylight and storm intensity over time
 src/scene/              terrain, lights, camera rig, route, map labels, picking (BVH),
-                        climber paths, climber markers
+                        climber paths, climber markers, weather effects
 src/ui/                 settings, elevation readout, info card, timeline
 src/author/             authoring mode (?author=1)
 src/styles/             SCSS (tokens, layout, panels, labels, readout, place card)
 public/data/            terrain grid + content data:
   teams.json, climbers.json, events.json, chapters.json,
-  landmarks.json, route.json, peaks.json, sources.json, tracks.json
+  landmarks.json, route.json, peaks.json, sources.json, tracks.json, weather.json
 research/fact-sheet.md  Phase 0 research summary for review
 tools/build-terrain.mjs DEM download + processing
 tools/validate-data.mjs checks references between the data files

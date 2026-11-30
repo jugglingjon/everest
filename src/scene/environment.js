@@ -68,6 +68,8 @@ export function createEnvironment(scene, geo, { shadowMapSize = 4096 } = {}) {
       hemi.intensity = style.hemi.intensity;
       dropShadow.material.color.set(style.dropShadow.color);
       dropShadow.material.opacity = style.dropShadow.opacity;
+      // Overcast light (storm) softens cast shadows.
+      sun.shadow.intensity = style.shadowIntensity ?? 1;
     },
   };
 }

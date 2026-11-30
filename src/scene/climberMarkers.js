@@ -110,16 +110,31 @@ export function createClimberMarkers(geo, trackSet, { overlay, onSelect, onClust
         clusters.push(members);
       }
     }
+    // Badges that would overlap on screen merge into one (names stay in the tooltip).
+    const centre = (ms) => ({
+      x: ms.reduce((a, m) => a + m.screen.x, 0) / ms.length,
+      y: ms.reduce((a, m) => a + m.screen.y, 0) / ms.length,
+    });
+    for (let merged = true; merged; ) {
+      merged = false;
+      outer: for (let i = 0; i < clusters.length; i++) {
+        for (let j = i + 1; j < clusters.length; j++) {
+          const a = centre(clusters[i]);
+          const b = centre(clusters[j]);
+          if (Math.abs(a.x - b.x) < 56 && Math.abs(a.y - b.y) < 22) {
+            clusters[i].push(...clusters[j]);
+            clusters.splice(j, 1);
+            merged = true;
+            break outer;
+          }
+        }
+      }
+    }
     for (const it of items) setFlag(it, 'is-clustered', used.has(it));
 
-    const placedBadges = [];
     clusters.forEach((members, i) => {
       const b = getBadge(i);
-      const cx = members.reduce((a, m) => a + m.screen.x, 0) / members.length;
-      let cy = members.reduce((a, m) => a + m.screen.y, 0) / members.length;
-      // Nudge badges that would sit on top of one another.
-      while (placedBadges.some((p) => Math.abs(p.x - cx) < 60 && Math.abs(p.y - cy) < 20)) cy += 22;
-      placedBadges.push({ x: cx, y: cy });
+      const { x: cx, y: cy } = centre(members);
       const center = members.reduce((a, m) => a.add(m.world), new THREE.Vector3()).divideScalar(members.length);
       const byTeam = new Map();
       for (const m of members) {

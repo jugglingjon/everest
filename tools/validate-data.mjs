@@ -11,8 +11,8 @@ import { fileURLToPath } from 'node:url';
 const DATA = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', 'public', 'data');
 const load = async (name) => JSON.parse(await readFile(path.join(DATA, `${name}.json`), 'utf8'));
 
-const [teams, climbers, sources, chapters, events, landmarks, route, tracks] = await Promise.all(
-  ['teams', 'climbers', 'sources', 'chapters', 'events', 'landmarks', 'route', 'tracks'].map(load),
+const [teams, climbers, sources, chapters, events, landmarks, route, tracks, weather] = await Promise.all(
+  ['teams', 'climbers', 'sources', 'chapters', 'events', 'landmarks', 'route', 'tracks', 'weather'].map(load),
 );
 
 const errors = [];
@@ -120,6 +120,17 @@ for (const tr of tracks.tracks) {
   if (c && c.fate === 'died' && last?.status !== 'died') warnings.push(`${w}: climber died but track has no "died" keyframe`);
   if (c && c.fate !== 'died' && last?.status === 'died') errors.push(`${w}: track says died but climber fate is "${c.fate}"`);
 }
+
+let prevStorm = -Infinity;
+weather.storm.forEach((k, i) => {
+  const w = `weather keyframe ${i}`;
+  checkTime(w, k.t);
+  if (Date.parse(k.t) < prevStorm) errors.push(`${w}: time goes backwards`);
+  prevStorm = Date.parse(k.t);
+  if (!(k.intensity >= 0 && k.intensity <= 1)) errors.push(`${w}: intensity must be 0–1`);
+  if (!k.label) errors.push(`${w}: missing label`);
+  checkSources(w, k.sources);
+});
 
 for (const w of warnings) console.log(`  note  ${w}`);
 if (errors.length) {
