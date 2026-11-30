@@ -8,11 +8,13 @@
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
-    "build:terrain": "node tools/build-terrain.mjs"
+    "build:terrain": "node tools/build-terrain.mjs",
+    "validate": "node tools/validate-data.mjs"
   },
   "dependencies": {
     "camera-controls": "^3.1.2",
-    "three": "^0.187.0"
+    "three": "^0.187.0",
+    "three-mesh-bvh": "^0.10.0"
   },
   "devDependencies": {
     "geotiff": "^3.0.5",

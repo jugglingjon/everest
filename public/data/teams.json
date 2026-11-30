@@ -1,0 +1,29 @@
+[
+  {
+    "id": "adventure-consultants",
+    "name": "Adventure Consultants",
+    "short": "AC",
+    "leader": "rob-hall",
+    "color": "#2f6fde",
+    "shape": "circle",
+    "blurb": "New Zealand guiding company led by Rob Hall. Its 1996 Everest expedition had 19 members, including three guides and eight clients."
+  },
+  {
+    "id": "mountain-madness",
+    "name": "Mountain Madness",
+    "short": "MM",
+    "leader": "scott-fischer",
+    "color": "#e8772e",
+    "shape": "diamond",
+    "blurb": "American guiding company led by Scott Fischer, on its first guided Everest expedition. It also had 19 members, including three guides and eight clients."
+  },
+  {
+    "id": "others",
+    "name": "Other expeditions",
+    "short": "Other",
+    "leader": null,
+    "color": "#7a8594",
+    "shape": "square",
+    "blurb": "Climbers, filmmakers and rescuers from other teams whose stories crossed with the two guided expeditions."
+  }
+]

@@ -1,5 +1,5 @@
 [
-  { "id": "everest", "name": "Everest", "altitude": 8849, "lat": 27.98806, "lon": 86.92528, "major": true },
+  { "id": "everest", "name": "Everest", "altitude": 8849, "lat": 27.98806, "lon": 86.92528, "major": true, "priority": 0 },
   { "id": "lhotse", "name": "Lhotse", "altitude": 8516, "lat": 27.9617, "lon": 86.9333, "major": true },
   { "id": "nuptse", "name": "Nuptse", "altitude": 7861, "lat": 27.9672, "lon": 86.8869 },
   { "id": "pumori", "name": "Pumori", "altitude": 7161, "lat": 28.0147, "lon": 86.8281 },

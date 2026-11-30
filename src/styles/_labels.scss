@@ -1,62 +1,190 @@
-.peak-label {
-  pointer-events: none;
-  transform: translateY(-14px);
+// Map labels anchored in 3D (see src/scene/mapLabels.js).
+.labels-layer {
+  --label-halo: rgb(255 255 255 / 0.92);
+  --label-bg: rgb(255 255 255 / 0.9);
+}
+
+body[data-style='twilight'] .labels-layer {
+  --label-halo: rgb(10 14 28 / 0.92);
+  --label-bg: rgb(16 22 38 / 0.88);
+}
+
+.map-label {
   display: flex;
   flex-direction: column;
   align-items: center;
   text-align: center;
   white-space: nowrap;
-  transition: opacity 0.3s;
+  pointer-events: none;
+  color: var(--ink);
+  transition: opacity 0.25s var(--ease-out);
+
+  &.is-hidden {
+    opacity: 0;
+    pointer-events: none !important;
+  }
+
+  &__body {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
 
   &__name {
-    font-family: var(--font-display);
     font-weight: 600;
-    font-size: 14px;
-    color: var(--ink);
     text-shadow:
-      0 0 3px var(--label-halo, rgb(255 255 255 / 0.9)),
-      0 0 8px var(--label-halo, rgb(255 255 255 / 0.7));
+      0 0 3px var(--label-halo),
+      0 0 8px var(--label-halo);
   }
 
   &__alt {
     font-size: 11px;
     font-variant-numeric: tabular-nums;
     color: var(--ink-muted);
-    text-shadow: 0 0 3px var(--label-halo, rgb(255 255 255 / 0.9));
+    text-shadow: 0 0 3px var(--label-halo);
+
+    &:empty {
+      display: none;
+    }
   }
 
-  &::after {
+  // Stem + dot pointing at the exact spot on the terrain.
+  &--peak::after,
+  &--camp::after,
+  &--landmark::after {
     content: '';
     width: 1px;
-    height: 10px;
+    height: 12px;
     margin-top: 2px;
-    background: var(--ink);
-    opacity: 0.6;
+    background: currentColor;
+    opacity: 0.55;
+    box-shadow: 0 0 2px var(--label-halo);
   }
 
-  &--major .peak-label__name {
+  &--camp::before,
+  &--landmark::before {
+    content: '';
+    position: absolute;
+    left: 50%;
+    bottom: -2px;
+    width: 5px;
+    height: 5px;
+    margin-left: -2.5px;
+    border-radius: 50%;
+    background: currentColor;
+    box-shadow: 0 0 0 1.5px var(--label-halo);
+  }
+
+  // Buttons (camps, landmarks) are clickable.
+  &--camp,
+  &--landmark {
+    position: relative;
+    padding: 0;
+    border: 0;
+    background: none;
+    font: inherit;
+    color: var(--ink);
+    cursor: pointer;
+    pointer-events: auto;
+  }
+
+  &--peak {
+    .map-label__name {
+      font-family: var(--font-display);
+      font-size: 14px;
+    }
+  }
+
+  &--major .map-label__name {
     font-size: 17px;
   }
+
+  &--camp {
+    .map-label__body {
+      flex-direction: row;
+      gap: 6px;
+      padding: 3px 9px 3px 7px;
+      border-radius: 999px;
+      background: var(--label-bg);
+      border: 1px solid var(--panel-border);
+      box-shadow: 0 2px 8px rgb(0 0 0 / 0.12);
+      transition: border-color 0.2s, transform 0.2s var(--ease-out);
+    }
+
+    .map-label__name {
+      font-size: 12px;
+      text-shadow: none;
+    }
+
+    .map-label__alt {
+      text-shadow: none;
+    }
+
+    &:hover .map-label__body,
+    &:focus-visible .map-label__body {
+      border-color: var(--accent);
+      transform: translateY(-1px);
+    }
+  }
+
+  &__icon {
+    width: 11px;
+    height: 9px;
+    background: var(--accent);
+    clip-path: polygon(50% 0, 100% 100%, 0 100%);
+  }
+
+  &--landmark {
+    .map-label__name {
+      font-size: 12px;
+    }
+
+    &:hover .map-label__name,
+    &:focus-visible .map-label__name {
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+  }
+
+  &--feature {
+    .map-label__name {
+      font-family: var(--font-display);
+      font-style: italic;
+      font-weight: 500;
+      font-size: 14px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+    }
+  }
+
+  &:focus-visible {
+    outline: none;
+
+    .map-label__body {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+      border-radius: 999px;
+    }
+  }
 }
 
-body[data-style='twilight'] {
-  --label-halo: rgb(10 14 28 / 0.9);
-}
-
-.labels-hidden .peak-label {
+.labels-hidden .map-label {
   opacity: 0;
+  pointer-events: none !important;
 }
 
 @media (max-width: 640px) {
-  .peak-label__name {
-    font-size: 12px;
-  }
-
-  .peak-label--major .peak-label__name {
+  .map-label--major .map-label__name {
     font-size: 14px;
   }
 
-  .peak-label:not(.peak-label--major) .peak-label__alt {
+  .map-label--peak .map-label__name {
+    font-size: 12px;
+  }
+
+  .map-label--peak:not(.map-label--major) .map-label__alt,
+  .map-label--landmark .map-label__alt {
     display: none;
   }
 }

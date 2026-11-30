@@ -25,6 +25,7 @@ export const MAP_STYLES = {
     sun: { color: '#fff1dc', intensity: 2.7, azimuth: 140, elevation: 36 },
     hemi: { sky: '#eef0f4', ground: '#9a8468', intensity: 1.05 },
     dropShadow: { color: '#4d3b28', opacity: 0.35 },
+    route: { color: '#2a2018', casing: '#fdf9f0' },
     exposure: 1.0,
   },
   alpine: {
@@ -48,6 +49,7 @@ export const MAP_STYLES = {
     sun: { color: '#fff4e2', intensity: 3.1, azimuth: 150, elevation: 40 },
     hemi: { sky: '#c3d8ef', ground: '#5a534c', intensity: 1.1 },
     dropShadow: { color: '#2a3e57', opacity: 0.3 },
+    route: { color: '#17202e', casing: '#ffffff' },
     exposure: 1.0,
   },
   twilight: {
@@ -71,6 +73,7 @@ export const MAP_STYLES = {
     sun: { color: '#b9c9ff', intensity: 1.9, azimuth: 245, elevation: 30 },
     hemi: { sky: '#3a4a82', ground: '#141226', intensity: 0.9 },
     dropShadow: { color: '#000000', opacity: 0.5 },
+    route: { color: '#f3efe4', casing: '#0d1222' },
     exposure: 1.05,
   },
 };

@@ -1,0 +1,150 @@
+[
+  {
+    "id": "wp-disaster",
+    "short": "Wikipedia, 1996 disaster",
+    "type": "web",
+    "title": "1996 Mount Everest disaster",
+    "publisher": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/1996_Mount_Everest_disaster",
+    "accessed": "2026-11-30",
+    "consulted": true
+  },
+  {
+    "id": "wp-timeline",
+    "short": "Wikipedia, timeline",
+    "type": "web",
+    "title": "Timeline of the 1996 Mount Everest disaster",
+    "publisher": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Timeline_of_the_1996_Mount_Everest_disaster",
+    "accessed": "2026-11-30",
+    "consulted": true,
+    "note": "The article states that all times are approximate."
+  },
+  {
+    "id": "wp-itbp",
+    "short": "Wikipedia, ITBP expedition",
+    "type": "web",
+    "title": "1996 Indo-Tibetan Border Police expedition to Mount Everest",
+    "publisher": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/1996_Indo-Tibetan_Border_Police_expedition_to_Mount_Everest",
+    "accessed": "2026-11-30",
+    "consulted": true
+  },
+  {
+    "id": "wp-everest",
+    "short": "Wikipedia, Mount Everest",
+    "type": "web",
+    "title": "Mount Everest (Southeast Ridge route)",
+    "publisher": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Mount_Everest",
+    "accessed": "2026-11-30",
+    "consulted": true
+  },
+  {
+    "id": "wp-places",
+    "short": "Wikipedia, landmark articles",
+    "type": "web",
+    "title": "Landmark articles: Everest base camps, Khumbu Icefall, Western Cwm, South Col, South Summit, Hillary Step, North Col, Three Steps, Geneva Spur",
+    "publisher": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/South_Col",
+    "accessed": "2026-11-30",
+    "consulted": true
+  },
+  {
+    "id": "wp-bios",
+    "short": "Wikipedia, biographies",
+    "type": "web",
+    "title": "Biographies of individual climbers (linked from each person's entry)",
+    "publisher": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Rob_Hall",
+    "accessed": "2026-11-30",
+    "consulted": true
+  },
+  {
+    "id": "krakauer-1997",
+    "short": "Krakauer, Into Thin Air",
+    "type": "book",
+    "title": "Into Thin Air: A Personal Account of the Mount Everest Disaster",
+    "author": "Jon Krakauer",
+    "year": 1997,
+    "publisher": "Villard / Doubleday",
+    "consulted": false,
+    "note": "Cited by the consulted sources; to be checked directly."
+  },
+  {
+    "id": "boukreev-1997",
+    "short": "Boukreev & DeWalt, The Climb",
+    "type": "book",
+    "title": "The Climb: Tragic Ambitions on Everest",
+    "author": "Anatoli Boukreev and G. Weston DeWalt",
+    "year": 1997,
+    "consulted": false,
+    "note": "Cited by the consulted sources; to be checked directly."
+  },
+  {
+    "id": "weathers-2000",
+    "short": "Weathers, Left for Dead",
+    "type": "book",
+    "title": "Left for Dead: My Journey Home from Everest",
+    "author": "Beck Weathers",
+    "year": 2000,
+    "consulted": false
+  },
+  {
+    "id": "gammelgaard-1999",
+    "short": "Gammelgaard, Climbing High",
+    "type": "book",
+    "title": "Climbing High: A Woman's Account of Surviving the Everest Tragedy",
+    "author": "Lene Gammelgaard",
+    "year": 1999,
+    "consulted": false,
+    "note": "Wikipedia gives 1998, 1999 and 2000 in different places; edition to confirm."
+  },
+  {
+    "id": "kasischke-2014",
+    "short": "Kasischke, After the Wind",
+    "type": "book",
+    "title": "After the Wind: 1996 Everest Tragedy, One Survivor's Story",
+    "author": "Lou Kasischke",
+    "year": 2014,
+    "consulted": false
+  },
+  {
+    "id": "ratcliffe-2011",
+    "short": "Ratcliffe, A Day to Die For",
+    "type": "book",
+    "title": "A Day to Die For: 1996: Everest's Worst Disaster",
+    "author": "Graham Ratcliffe",
+    "year": 2011,
+    "consulted": false
+  },
+  {
+    "id": "trueman-2015",
+    "short": "Trueman, The Storms",
+    "type": "book",
+    "title": "The Storms: Adventure and Tragedy on Everest",
+    "author": "Mike Trueman",
+    "year": 2015,
+    "consulted": false
+  },
+  {
+    "id": "frontline-2008",
+    "short": "PBS Frontline, Storm Over Everest",
+    "type": "film",
+    "title": "Storm Over Everest",
+    "author": "David Breashears (director), PBS Frontline",
+    "year": 2008,
+    "url": "https://www.pbs.org/wgbh/pages/frontline/everest/",
+    "consulted": false
+  },
+  {
+    "id": "copernicus-dem",
+    "short": "terrain model",
+    "type": "data",
+    "title": "Copernicus GLO-30 Digital Elevation Model",
+    "publisher": "European Union / ESA (© DLR e.V. 2010–2014, © Airbus Defence and Space GmbH 2014–2018)",
+    "url": "https://registry.opendata.aws/copernicus-dem/",
+    "consulted": true,
+    "note": "Terrain model and positions of camps and landmarks derived from it."
+  }
+]

@@ -38,6 +38,14 @@
           <div class="segmented" id="style-options"></div>
         </fieldset>
 
+        <fieldset class="field">
+          <legend class="field__label">Altitude units</legend>
+          <div class="segmented segmented--2" id="units-options">
+            <button type="button" data-units="m">Metres</button>
+            <button type="button" data-units="ft">Feet</button>
+          </div>
+        </fieldset>
+
         <label class="field">
           <span class="field__label">
             Vertical exaggeration <output id="exag-value">1.15×</output>
@@ -55,12 +63,31 @@
         </label>
         <label class="toggle">
           <input type="checkbox" id="toggle-labels" checked />
-          <span>Peak labels</span>
+          <span>Labels (peaks, camps, landmarks)</span>
+        </label>
+        <label class="toggle">
+          <input type="checkbox" id="toggle-route" checked />
+          <span>South Col route</span>
         </label>
 
         <button type="button" class="button" id="reset-view">Reset view</button>
         </div>
       </details>
+
+      <div class="readout" id="readout" aria-live="off">
+        <span class="readout__label">Elevation</span>
+        <strong class="readout__alt"></strong>
+        <span class="readout__alt-secondary"></span>
+        <span class="readout__coords"></span>
+      </div>
+
+      <section class="panel place-card" id="place-card" hidden aria-live="polite" tabindex="-1">
+        <button type="button" class="place-card__close" aria-label="Close">×</button>
+        <h2 class="place-card__title"></h2>
+        <p class="place-card__alt"></p>
+        <p class="place-card__desc"></p>
+        <ul class="place-card__meta"></ul>
+      </section>
 
       <p class="hint" id="hint">Drag to rotate · Scroll or pinch to zoom · Right-drag or two fingers to pan</p>
 

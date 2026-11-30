@@ -7,8 +7,12 @@ import { createStore, loadSavedSettings, saveSettings } from './state.js';
 import { createTerrain } from './scene/terrain.js';
 import { createEnvironment } from './scene/environment.js';
 import { createCameraRig } from './scene/cameraRig.js';
-import { createPeakLabels } from './scene/labels.js';
+import { createMapLabels } from './scene/mapLabels.js';
+import { createPicker } from './scene/picking.js';
+import { buildRoute, createRouteLine } from './scene/route.js';
 import { initSettingsPanel } from './ui/settings.js';
+import { initReadout } from './ui/readout.js';
+import { initPlaceCard } from './ui/placeCard.js';
 
 const BASE = import.meta.env.BASE_URL;
 
@@ -17,6 +21,12 @@ const loader = document.getElementById('loader');
 const loaderText = document.getElementById('loader-text');
 const compassNeedle = document.querySelector('.compass__needle');
 const hint = document.getElementById('hint');
+
+const getJson = (file) =>
+  fetch(`${BASE}data/${file}`).then((r) => {
+    if (!r.ok) throw new Error(`Failed to load ${file} (${r.status})`);
+    return r.json();
+  });
 
 function webglAvailable() {
   try {
@@ -33,9 +43,12 @@ async function init() {
     return;
   }
 
-  const [{ meta, heights }, peaks] = await Promise.all([
+  const [{ meta, heights }, peaks, landmarks, routeData, sources] = await Promise.all([
     loadTerrain(BASE),
-    fetch(`${BASE}data/peaks.json`).then((r) => r.json()),
+    getJson('peaks.json'),
+    getJson('landmarks.json'),
+    getJson('route.json'),
+    getJson('sources.json'),
   ]);
   loaderText.textContent = 'Building the mountain…';
   await new Promise((r) => requestAnimationFrame(r)); // let the message paint
@@ -65,21 +78,45 @@ async function init() {
   const terrain = createTerrain(geo, { step: lowPower ? 2 : 1 });
   scene.add(terrain.group);
   const env = createEnvironment(scene, geo, { shadowMapSize: lowPower ? 2048 : 4096 });
-  const labels = createPeakLabels(geo, peaks);
-  scene.add(labels.group);
   const rig = createCameraRig(camera, renderer.domElement, geo);
+  const picker = createPicker(terrain.surface, camera, renderer.domElement);
+
+  // Route lives inside the diorama group so vertical exaggeration applies to it.
+  const route = buildRoute(geo, routeData);
+  const routeLine = createRouteLine(geo, route);
+  terrain.group.add(routeLine.group);
+
+  let store;
+  const placeCard = initPlaceCard({ sources, getUnits: () => store.get().units, onClose: () => {} });
+  const labels = createMapLabels(
+    geo,
+    { peaks, landmarks },
+    {
+      onSelect(place) {
+        const anchor = labels.anchorOf(place.id);
+        if (anchor) rig.flyTo(anchor, place.type === 'camp' ? 3200 : 4200, picker.isBlocked);
+        placeCard.show(place);
+      },
+    },
+  );
+  scene.add(labels.group);
 
   // --- State -----------------------------------------------------------------
   const saved = loadSavedSettings();
-  const store = createStore({
+  store = createStore({
     style: MAP_STYLES[saved.style] ? saved.style : DEFAULT_STYLE,
     exaggeration: typeof saved.exaggeration === 'number' ? saved.exaggeration : 1.15,
+    units: saved.units === 'ft' ? 'ft' : 'm',
     contours: saved.contours ?? true,
     deathZone: saved.deathZone ?? true,
     labels: saved.labels ?? true,
+    route: saved.route ?? true,
   });
 
   let needsRender = true;
+  let labelsDirty = true;
+  const readout = initReadout({ picker, geo, domElement: renderer.domElement, getUnits: () => store.get().units });
+
   const applyState = (s, prev = {}) => {
     if (s.style !== prev.style) {
       const style = MAP_STYLES[s.style];
@@ -87,6 +124,7 @@ async function init() {
       terrain.terrainMaterial.applyPalette(style.terrain);
       terrain.wallMaterial.applyPalette(style.walls);
       env.applyStyle(style);
+      routeLine.applyStyle(style);
       renderer.toneMappingExposure = style.exposure;
     }
     if (s.exaggeration !== prev.exaggeration) {
@@ -94,29 +132,48 @@ async function init() {
       labels.setExaggeration(s.exaggeration);
       rig.setExaggeration(s.exaggeration);
     }
+    if (s.units !== prev.units) {
+      labels.setUnits(s.units);
+      readout.render();
+      placeCard.render();
+    }
     terrain.terrainMaterial.uniforms.uContoursEnabled.value = s.contours ? 1 : 0;
     terrain.terrainMaterial.uniforms.uDeathEnabled.value = s.deathZone ? 1 : 0;
+    routeLine.group.visible = s.route;
     viewport.classList.toggle('labels-hidden', !s.labels);
     saveSettings(s);
     needsRender = true;
+    labelsDirty = true;
   };
   applyState(store.get());
   store.subscribe(applyState);
 
-  initSettingsPanel(store, { onReset: () => rig.reset(true) });
+  initSettingsPanel(store, { onReset: () => rig.reset() });
 
   // --- Resize ----------------------------------------------------------------
   const resize = () => {
     const { clientWidth: w, clientHeight: h } = viewport;
     renderer.setSize(w, h);
     labelRenderer.setSize(w, h);
+    routeLine.setResolution(w, h);
     camera.aspect = w / h;
     camera.updateProjectionMatrix();
     needsRender = true;
+    labelsDirty = true;
   };
   resize();
   rig.reset(false); // after the first resize so the framing knows the aspect ratio
   new ResizeObserver(resize).observe(viewport);
+
+  // UI panels that labels should not sit underneath.
+  const obstacleEls = ['.masthead', '#settings', '#compass', '#place-card'].map((q) => document.querySelector(q));
+  const uiObstacles = () =>
+    obstacleEls
+      .filter((el) => el && !el.hidden && el.offsetParent !== null)
+      .map((el) => {
+        const r = el.getBoundingClientRect();
+        return { l: r.left, r: r.right, t: r.top, b: r.bottom };
+      });
 
   // --- Render loop (renders only when something changed) ----------------------
   let last = performance.now();
@@ -124,12 +181,18 @@ async function init() {
     const delta = Math.min(0.1, (now - last) / 1000);
     last = now;
     const moved = rig.controls.update(delta);
+    if (moved) rig.keepAboveGround();
     if (moved || needsRender) {
       renderer.render(scene, camera);
+      if (moved || labelsDirty) {
+        labels.update(camera, picker, viewport.clientWidth, viewport.clientHeight, uiObstacles());
+        labelsDirty = false;
+      }
       labelRenderer.render(scene, camera);
       compassNeedle.style.transform = `rotate(${rig.azimuth()}rad)`;
       needsRender = false;
     }
+    readout.tick();
   });
 
   const hideHint = () => {
@@ -140,8 +203,26 @@ async function init() {
 
   requestAnimationFrame(() => loader.classList.add('is-done'));
 
+  // Build the picking BVH after first paint, then enable occlusion-aware labels.
+  picker.build().then(() => {
+    labelsDirty = true;
+    needsRender = true;
+  });
+
+  // Authoring tools: open with ?author=1
+  if (new URLSearchParams(location.search).has('author')) {
+    const { initAuthorMode } = await import('./author/authorMode.js');
+    initAuthorMode({
+      geo,
+      picker,
+      domElement: renderer.domElement,
+      parent: terrain.group,
+      requestRender: () => (needsRender = true),
+    });
+  }
+
   // Handle for debugging and automated screenshots.
-  window.__everest = { store, rig, renderer, scene, camera, geo };
+  window.__everest = { store, rig, renderer, scene, camera, geo, route, picker, labels };
 }
 
 init().catch((err) => {

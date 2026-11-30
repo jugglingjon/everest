@@ -1,0 +1,310 @@
+[
+  {
+    "id": "base-camp",
+    "name": "Base Camp",
+    "type": "camp",
+    "priority": 1,
+    "lat": 28.00722,
+    "lon": 86.85944,
+    "altitude": 5364,
+    "approx": true,
+    "altitudes": [
+      { "value": 5364, "source": "wp-places" },
+      { "value": 5380, "source": "wp-everest" },
+      { "value": 5300, "source": "wp-timeline" }
+    ],
+    "position": "documented",
+    "positionSource": "wp-places",
+    "description": "Tent city on the Khumbu Glacier, home to more than 300 people from eleven expeditions in April 1996."
+  },
+  {
+    "id": "khumbu-icefall",
+    "name": "Khumbu Icefall",
+    "type": "landmark",
+    "priority": 2,
+    "lat": 27.99583,
+    "lon": 86.87278,
+    "altitudeRange": [5400, 6000],
+    "approx": true,
+    "position": "documented",
+    "positionSource": "wp-places",
+    "description": "A chaotic slope of crevasses and leaning ice towers, crossed on fixed ropes and ladders. One of the most dangerous parts of the route."
+  },
+  {
+    "id": "camp-1",
+    "name": "Camp I",
+    "type": "camp",
+    "priority": 1,
+    "lat": 27.9905,
+    "lon": 86.879,
+    "altitude": 6000,
+    "approx": true,
+    "altitudes": [
+      { "value": 5944, "source": "wp-disaster" },
+      { "value": 6065, "source": "wp-everest" },
+      { "value": 6100, "source": "wp-timeline" }
+    ],
+    "position": "derived",
+    "positionNote": "Placed at the top of the Icefall where the terrain model reaches about 6,000 m.",
+    "description": "First camp above the Icefall, at the mouth of the Western Cwm."
+  },
+  {
+    "id": "western-cwm",
+    "name": "Western Cwm",
+    "type": "landmark",
+    "priority": 2,
+    "lat": 27.98083,
+    "lon": 86.89806,
+    "altitudeRange": [6000, 6700],
+    "approx": true,
+    "position": "documented",
+    "positionSource": "wp-places",
+    "description": "A broad, gently rising glacial valley between Everest, Lhotse and Nuptse, nicknamed the 'Valley of Silence'. Sheltered from the wind, it can be fiercely hot on clear days."
+  },
+  {
+    "id": "camp-2",
+    "name": "Camp II",
+    "type": "camp",
+    "priority": 1,
+    "lat": 27.9797,
+    "lon": 86.9035,
+    "altitude": 6500,
+    "approx": true,
+    "altitudes": [
+      { "value": 6500, "source": "wp-disaster" },
+      { "value": 6500, "source": "wp-everest" },
+      { "value": 6500, "source": "wp-timeline" }
+    ],
+    "position": "derived",
+    "positionNote": "Placed in the upper Western Cwm where the terrain model reaches about 6,480 m.",
+    "description": "Also called Advanced Base Camp. In 1996 the IMAX team watched the summit day unfold from here through a telescope."
+  },
+  {
+    "id": "lhotse-face",
+    "name": "Lhotse Face",
+    "type": "landmark",
+    "priority": 2,
+    "lat": 27.9668,
+    "lon": 86.9168,
+    "altitudeRange": [6700, 7900],
+    "approx": true,
+    "position": "derived",
+    "description": "A steep wall of glacial ice climbed on fixed ropes from the head of the Western Cwm."
+  },
+  {
+    "id": "camp-3",
+    "name": "Camp III",
+    "type": "camp",
+    "priority": 1,
+    "lat": 27.9677,
+    "lon": 86.9206,
+    "altitude": 7300,
+    "approx": true,
+    "altitudes": [
+      { "value": 7315, "source": "wp-timeline" },
+      { "value": 7470, "source": "wp-everest", "note": "Typical modern position" }
+    ],
+    "position": "derived",
+    "positionNote": "Placed on the Lhotse Face where the terrain model reaches about 7,300 m.",
+    "description": "Tents cut into small ledges on the Lhotse Face. Chen Yu-Nan of the Taiwanese team fell here on 9 May."
+  },
+  {
+    "id": "yellow-band",
+    "name": "Yellow Band",
+    "type": "landmark",
+    "priority": 3,
+    "lat": 27.9696,
+    "lon": 86.9258,
+    "altitude": 7600,
+    "approx": true,
+    "altitudes": [{ "value": 7600, "source": "copernicus-dem", "note": "From the terrain model" }],
+    "position": "derived",
+    "description": "A band of marble, phyllite and semischist crossed on about 100 m of fixed rope between Camps III and IV."
+  },
+  {
+    "id": "geneva-spur",
+    "name": "Geneva Spur",
+    "type": "landmark",
+    "priority": 3,
+    "lat": 27.9714,
+    "lon": 86.9282,
+    "altitude": 7800,
+    "approx": true,
+    "altitudes": [{ "value": 7800, "source": "wp-places", "note": "Given as 25,000–26,000 ft" }],
+    "position": "derived",
+    "description": "An anvil-shaped rib of black rock named by the 1952 Swiss expedition, scrambled over on fixed ropes just below the South Col."
+  },
+  {
+    "id": "camp-4",
+    "name": "Camp IV · South Col",
+    "type": "camp",
+    "priority": 1,
+    "lat": 27.974,
+    "lon": 86.931,
+    "altitude": 7906,
+    "approx": true,
+    "altitudes": [
+      { "value": 7906, "source": "wp-places" },
+      { "value": 7900, "source": "wp-disaster" },
+      { "value": 7920, "source": "wp-everest" },
+      { "value": 7926, "source": "wp-timeline" }
+    ],
+    "position": "documented",
+    "positionSource": "wp-places",
+    "positionNote": "South Col coordinate, nudged onto the flattest part of the col in the terrain model.",
+    "description": "A bleak, windswept saddle between Everest and Lhotse, about 400 m by 200 m, at the edge of the 'death zone'. The summit teams left from here near midnight on 9–10 May."
+  },
+  {
+    "id": "balcony",
+    "name": "The Balcony",
+    "type": "landmark",
+    "priority": 1,
+    "lat": 27.9825,
+    "lon": 86.9285,
+    "altitude": 8400,
+    "approx": true,
+    "altitudes": [
+      { "value": 8350, "source": "wp-disaster" },
+      { "value": 8400, "source": "wp-everest" },
+      { "value": 8400, "source": "wp-timeline" }
+    ],
+    "position": "derived",
+    "positionNote": "Placed on the Southeast Ridge crest where the terrain model reaches about 8,380 m.",
+    "description": "A small platform on the Southeast Ridge. Beck Weathers waited here for most of 10 May."
+  },
+  {
+    "id": "south-summit",
+    "name": "South Summit",
+    "type": "landmark",
+    "priority": 1,
+    "lat": 27.985,
+    "lon": 86.92583,
+    "altitude": 8749,
+    "approx": false,
+    "altitudes": [
+      { "value": 8749, "source": "wp-disaster" },
+      { "value": 8750, "source": "wp-everest" }
+    ],
+    "position": "documented",
+    "positionSource": "wp-places",
+    "description": "A table-sized dome of snow on the ridge below the summit, where spare oxygen was cached. Rob Hall spent his last night here."
+  },
+  {
+    "id": "hillary-step",
+    "name": "Hillary Step",
+    "type": "landmark",
+    "priority": 1,
+    "lat": 27.98711,
+    "lon": 86.92563,
+    "altitude": 8790,
+    "approx": true,
+    "altitudes": [
+      { "value": 8760, "source": "wp-disaster" },
+      { "value": 8790, "source": "wp-everest" }
+    ],
+    "position": "documented",
+    "positionSource": "wp-places",
+    "description": "A roughly 12 m rock step on the summit ridge. On 10 May 1996 no rope was fixed here, causing an hour-long bottleneck."
+  },
+  {
+    "id": "summit",
+    "name": "Summit",
+    "type": "site",
+    "priority": 1,
+    "lat": 27.98898,
+    "lon": 86.92574,
+    "altitude": 8849,
+    "approx": false,
+    "altitudes": [
+      { "value": 8848, "source": "wp-disaster", "note": "Height accepted in 1996" },
+      { "value": 8849, "source": "wp-everest", "note": "2020 survey: 8,848.86 m" }
+    ],
+    "position": "derived",
+    "positionNote": "Highest point of the calibrated terrain model.",
+    "description": "The highest point on Earth."
+  },
+  {
+    "id": "north-col",
+    "name": "North Col",
+    "type": "landmark",
+    "priority": 3,
+    "lat": 28.01583,
+    "lon": 86.925,
+    "altitude": 7020,
+    "approx": false,
+    "altitudes": [{ "value": 7020, "source": "wp-places" }],
+    "position": "documented",
+    "positionSource": "wp-places",
+    "description": "Saddle on the north (Tibetan) side, the start of the North Ridge route."
+  },
+  {
+    "id": "northeast-ridge",
+    "name": "Northeast Ridge",
+    "type": "landmark",
+    "priority": 3,
+    "lat": 27.9929,
+    "lon": 86.93,
+    "altitudeRange": [8564, 8710],
+    "approx": true,
+    "position": "derived",
+    "positionNote": "Three Steps section of the ridge, traced from the terrain model.",
+    "description": "The north-side summit route. Its Three Steps lie between about 8,560 and 8,710 m. Three Indo-Tibetan Border Police climbers died here in the same storm."
+  },
+  {
+    "id": "kangshung-face",
+    "name": "Kangshung Face",
+    "type": "feature",
+    "priority": 3,
+    "lat": 27.98,
+    "lon": 86.942,
+    "position": "derived",
+    "description": "Everest's huge east face. The group lost on the South Col huddled close to its edge."
+  },
+
+  {
+    "id": "south-col-huddle",
+    "name": "Huddle on the South Col",
+    "type": "site",
+    "lat": 27.9728,
+    "lon": 86.934,
+    "position": "reconstructed",
+    "positionNote": "Described as about 400 m from camp, on the eastern side of the col and about 20 m from the drop-off of the Kangshung Face.",
+    "positionSources": ["wp-disaster", "wp-timeline"]
+  },
+  {
+    "id": "fischer-gau-site",
+    "name": "Fischer and Gau",
+    "type": "site",
+    "lat": 27.9811,
+    "lon": 86.9296,
+    "altitude": 8300,
+    "approx": true,
+    "position": "estimated",
+    "positionNote": "Southeast Ridge, given as about 8,300 m, '300–400 m above Camp IV', and 8,230 m in Gau's account.",
+    "positionSources": ["wp-disaster", "wp-timeline"]
+  },
+  {
+    "id": "helicopter-landing",
+    "name": "Helicopter landing",
+    "type": "site",
+    "lat": 27.9885,
+    "lon": 86.8815,
+    "altitude": 6100,
+    "approx": true,
+    "position": "estimated",
+    "positionNote": "Western Cwm near Camp I, at about 20,000 ft.",
+    "positionSources": ["wp-timeline"]
+  },
+  {
+    "id": "itbp-site",
+    "name": "Indo-Tibetan Border Police climbers",
+    "type": "site",
+    "lat": 27.9922,
+    "lon": 86.9293,
+    "altitude": 8600,
+    "approx": true,
+    "position": "estimated",
+    "positionNote": "Northeast Ridge, about 8,600 m, near the First and Second Steps.",
+    "positionSources": ["wp-disaster", "wp-itbp"]
+  }
+]

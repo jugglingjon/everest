@@ -61,7 +61,9 @@ export function createCameraRig(camera, domElement, geo) {
   // Default view: from the south-west (roughly the Kala Patthar side), looking
   // up the Khumbu Glacier into the Western Cwm towards Everest and Lhotse.
   const home = () => {
-    const target = pointAt(27.992, 86.9, 5600);
+    // Look-at point just above the floor of the Western Cwm (it must not sit inside terrain).
+    const { x, z } = geo.toLocal(27.986, 86.897);
+    const target = pointAt(27.986, 86.897, geo.elevationAt(x, z) + 80);
     const azimuth = THREE.MathUtils.degToRad(-35); // camera sits south-west of target
     const polar = THREE.MathUtils.degToRad(57);
     // Narrow (portrait) screens need to stand further back to fit the massif.
@@ -73,9 +75,43 @@ export function createCameraRig(camera, domElement, geo) {
   return {
     controls,
     pointAt,
-    reset(animate = true) {
+    reset(animate = !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
       const { target, position } = home();
       return controls.setLookAt(position.x, position.y, position.z, target.x, target.y, target.z, animate);
+    },
+    /**
+     * Glide to look at `target` from about `distance` metres. Starts from the
+     * current viewing direction and, if terrain would hide the target, tries
+     * other angles (steeper, then rotated) until it finds a clear view.
+     * `isBlocked(from, to)` is the picker's line-of-sight test.
+     * Instant when the user prefers reduced motion.
+     */
+    flyTo(target, distance = 3500, isBlocked = null) {
+      // Narrow (portrait) screens stand further back to keep some context.
+      distance *= THREE.MathUtils.clamp(1.4 / camera.aspect, 1, 1.9);
+      const pos = controls.getPosition(new THREE.Vector3());
+      const cur = controls.getTarget(new THREE.Vector3());
+      const offset = pos.sub(cur);
+      const baseAz = Math.atan2(offset.x, offset.z);
+      const candidate = new THREE.Vector3();
+      const deg = THREE.MathUtils.degToRad;
+      const polars = [55, 42, 30, 18].map(deg);
+      const turns = [0, 30, -30, 60, -60, 90, -90, 135, -135, 180].map(deg);
+      let best = null;
+      search: for (const polar of polars) {
+        for (const turn of turns) {
+          candidate.setFromSphericalCoords(distance, polar, baseAz + turn).add(target);
+          const ground = (geo.elevationAt(candidate.x, candidate.z) - geo.baseElevation) * exaggeration + 150;
+          if (candidate.y < ground) continue;
+          if (isBlocked && isBlocked(candidate, target, 40)) continue;
+          best = candidate.clone();
+          break search;
+        }
+      }
+      // Fallback: straight down from above.
+      if (!best) best = new THREE.Vector3().setFromSphericalCoords(distance, deg(5), baseAz).add(target);
+      const animate = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      return controls.setLookAt(best.x, best.y, best.z, target.x, target.y, target.z, animate);
     },
     setExaggeration(value) {
       const ratio = value / exaggeration;
@@ -85,6 +121,20 @@ export function createCameraRig(camera, domElement, geo) {
       const t = controls.getTarget(new THREE.Vector3());
       const p = controls.getPosition(new THREE.Vector3());
       controls.setLookAt(p.x, p.y * ratio, p.z, t.x, t.y * ratio, t.z, false);
+    },
+    /**
+     * Keep the camera above the terrain surface. Called after each controls
+     * update. Unlike camera-controls' collider, this never zooms in just
+     * because a ridge sits between the camera and its target.
+     */
+    keepAboveGround(margin = 150) {
+      const p = camera.position;
+      const ground = (geo.elevationAt(p.x, p.z) - geo.baseElevation) * exaggeration + margin;
+      if (p.y < ground) {
+        controls.setPosition(p.x, ground, p.z, false);
+        return true;
+      }
+      return false;
     },
     /**
      * Camera azimuth around the target in radians: 0 when the camera is south of

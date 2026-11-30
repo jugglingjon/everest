@@ -8,6 +8,8 @@ export function initSettingsPanel(store, { onReset }) {
   const contours = document.getElementById('toggle-contours');
   const deathZone = document.getElementById('toggle-deathzone');
   const labels = document.getElementById('toggle-labels');
+  const route = document.getElementById('toggle-route');
+  const unitButtons = [...document.querySelectorAll('#units-options [data-units]')];
   const reset = document.getElementById('reset-view');
   const panel = document.getElementById('settings');
 
@@ -28,6 +30,8 @@ export function initSettingsPanel(store, { onReset }) {
   contours.addEventListener('change', () => store.set({ contours: contours.checked }));
   deathZone.addEventListener('change', () => store.set({ deathZone: deathZone.checked }));
   labels.addEventListener('change', () => store.set({ labels: labels.checked }));
+  route.addEventListener('change', () => store.set({ route: route.checked }));
+  for (const btn of unitButtons) btn.addEventListener('click', () => store.set({ units: btn.dataset.units }));
   reset.addEventListener('click', onReset);
 
   const render = (s) => {
@@ -37,6 +41,8 @@ export function initSettingsPanel(store, { onReset }) {
     contours.checked = s.contours;
     deathZone.checked = s.deathZone;
     labels.checked = s.labels;
+    route.checked = s.route;
+    for (const btn of unitButtons) btn.setAttribute('aria-pressed', String(btn.dataset.units === s.units));
   };
   render(store.get());
   store.subscribe(render);

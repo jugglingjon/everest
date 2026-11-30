@@ -6,13 +6,22 @@ See [PLAN.md](PLAN.md) for the full development plan.
 
 ## Status
 
-**Phase 1 (scaffold and terrain): done**
-- 3D diorama of the Everest massif from the Copernicus GLO-30 DEM. You can rotate, zoom and pan it.
-- Stylized terrain shader: snow and rock by slope, curvature and elevation; 100 m contours; death-zone band above 8,000 m.
-- Three map styles to compare (Relief, Alpine, Twilight), a vertical exaggeration slider, peak labels and a compass.
-- Responsive layout. On phones the settings panel collapses.
+**Phase 0 (research): draft done. Please review [research/fact-sheet.md](research/fact-sheet.md).**
+- Cast of 48 people across Adventure Consultants, Mountain Madness and other expeditions, with roles, ages, summit and turnaround times, outcomes and short bios.
+- 44 events in 13 chapters, with times (Nepal time), places, sources and "accounts differ" notes.
+- 21 camps, landmarks and event sites, each with every published altitude and how its position was found.
+- Items to verify are flagged. The books behind the Wikipedia sources are still to be checked (Phase 8).
 
-**Next:** Phase 0 research (cast, timeline, sources) and Phase 2 geography (camps, route, labels, altitude readout).
+**Phase 1 (scaffold and terrain): done.** Relief diorama from Copernicus GLO-30, a stylized shader, three map styles and camera controls.
+
+**Phase 2 (geography): done.**
+- The South Col route is draped on the terrain, with a faint dashed line where ridges hide it, and distance along the route recorded for later climber animation.
+- Labels for peaks, camps and landmarks hide when the mountain blocks them and declutter by priority.
+- Camps and landmarks are clickable. The camera flies to a clear view and a card shows the documented altitude, every published figure and how the position was found.
+- The elevation readout under the cursor, a metres/feet toggle and a route toggle.
+- Authoring mode (`?author=1`): click the terrain to capture coordinates or trace a polyline as JSON.
+
+**Next:** Phase 3 (climber tracks data) and Phase 4 (paths and timeline).
 
 ## Develop
 
@@ -21,7 +30,10 @@ npm install
 npm run dev        # http://localhost:5173
 npm run build      # static site in dist/
 npm run preview    # serve dist/ locally
+npm run validate   # check the content data in public/data/
 ```
+
+Open the app with `?author=1` to use the authoring tools.
 
 The terrain files in `public/data/terrain/` are committed, so you only need to regenerate them if the bounding box or resolution changes:
 
@@ -42,11 +54,17 @@ index.html              app shell
 src/main.js             bootstraps renderer, scene, state and UI
 src/geo.js              terrain loading, lat/lon ↔ scene coordinates, elevation sampling
 src/mapStyles.js        map style presets (terrain palette, lighting)
-src/scene/              terrain mesh + shader, lights, camera rig, labels
-src/ui/                 UI panels
-src/styles/             SCSS (tokens, layout, panels, labels)
-public/data/            terrain grid, peaks
+src/units.js            metres / feet formatting
+src/scene/              terrain mesh + shader, lights, camera rig, route, map labels, picking (BVH)
+src/ui/                 settings, elevation readout, place card
+src/author/             authoring mode (?author=1)
+src/styles/             SCSS (tokens, layout, panels, labels, readout, place card)
+public/data/            terrain grid + content data:
+  teams.json, climbers.json, events.json, chapters.json,
+  landmarks.json, route.json, peaks.json, sources.json
+research/fact-sheet.md  Phase 0 research summary for review
 tools/build-terrain.mjs DEM download + processing
+tools/validate-data.mjs checks references between the data files
 ```
 
 ## Deploy

@@ -1,0 +1,66 @@
+// Elevation under the cursor.
+.readout {
+  position: absolute;
+  left: var(--gutter);
+  bottom: calc(var(--gutter) + 22px);
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-2);
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: var(--panel-bg);
+  border: 1px solid var(--panel-border);
+  backdrop-filter: blur(10px);
+  box-shadow: var(--panel-shadow);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  opacity: 0;
+  transform: translateY(4px);
+  transition:
+    opacity 0.2s var(--ease-out),
+    transform 0.2s var(--ease-out);
+  pointer-events: none;
+
+  &.is-active {
+    opacity: 1;
+    transform: none;
+  }
+
+  &__label {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+  }
+
+  &__alt {
+    font-size: 14px;
+  }
+
+  &__alt-secondary,
+  &__coords {
+    color: var(--ink-muted);
+  }
+
+  &.is-deathzone .readout__alt {
+    color: #c2412b;
+  }
+}
+
+body[data-style='twilight'] .readout.is-deathzone .readout__alt {
+  color: #ff8a7a;
+}
+
+@media (max-width: 640px) {
+  .readout {
+    bottom: calc(var(--gutter) + 28px + 56px);
+    max-width: calc(100% - 2 * var(--gutter) - 56px);
+    flex-wrap: wrap;
+    row-gap: 0;
+  }
+
+  .readout__coords {
+    display: none;
+  }
+}
