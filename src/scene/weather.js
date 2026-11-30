@@ -65,7 +65,7 @@ export function createWeather(scene, geo, { lowPower = false, summit, pixelRatio
         // direction and length: long streaks when the wind crosses the view,
         // round flakes when it blows towards or away from the camera.
         vec4 clip1 = projectionMatrix * modelViewMatrix * vec4(world + uWindDir * uScale * 0.03, 1.0);
-        float size = aSize * uPx * mix(4.0, 9.0, uIntensity);
+        float size = aSize * uPx * mix(2.5, 5.5, uIntensity);
         vAngle = 0.0;
         vStretch = 1.0;
         if (clip0.w > 0.0 && clip1.w > 0.0) {
@@ -74,7 +74,7 @@ export function createWeather(scene, geo, { lowPower = false, summit, pixelRatio
           vStretch = clamp(length(d) / (size * 0.4), 1.0, 3.5);
         }
         // Grow the sprite a little as it stretches so streaks keep their length.
-        gl_PointSize = size * mix(1.0, 1.6, (vStretch - 1.0) / 2.5);
+        gl_PointSize = size * mix(1.0, 1.5, (vStretch - 1.0) / 2.5);
         float edge = 1.0 - smoothstep(0.7, 1.0, max(length(p.xz), abs(p.y)));
         vAlpha = uIntensity * edge;
       }`,
@@ -92,7 +92,7 @@ export function createWeather(scene, geo, { lowPower = false, summit, pixelRatio
         float d = length(r * vec2(1.0, vStretch));
         float a = smoothstep(0.5, 0.08, d) * vAlpha;
         if (a < 0.01) discard;
-        gl_FragColor = vec4(uColor, a * 0.85);
+        gl_FragColor = vec4(uColor, a * 0.75);
       }`,
   });
   const snow = new THREE.Points(snowGeo, snowMat);
