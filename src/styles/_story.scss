@@ -1,9 +1,29 @@
-// Narrative event card (top left) and the camera toggle (above the timeline).
-.story-card {
+// Reading column for the story card and the detail cards. On wider screens it
+// sits just left of the centre of the view (the camera keeps the subject just
+// right of centre), vertically centred between the title and the controls.
+.reading {
+  --reading-w: 380px;
+  --reading-gap: 48px; // from the column's right edge to the centre of the view
+
   position: absolute;
   top: calc(var(--gutter) + 76px);
-  left: var(--gutter);
-  width: 380px;
+  bottom: calc(var(--stack-bottom) + 52px);
+  left: max(var(--gutter), calc(50% - var(--reading-w) - var(--reading-gap)));
+  width: var(--reading-w);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  pointer-events: none;
+
+  > * {
+    pointer-events: auto;
+  }
+}
+
+// Narrative event card and the camera toggle (above the timeline).
+.story-card {
+  position: relative;
+  flex: none;
   padding: var(--space-3) var(--space-4);
   transition:
     opacity 0.16s ease,
@@ -129,10 +149,17 @@ body[data-camera='narrative'] .timeline__event {
 }
 
 @media (max-width: 640px) {
-  .story-card {
+  // Phones: story card at the top, detail cards at the bottom.
+  .reading {
     top: calc(var(--gutter) + 64px);
+    bottom: calc(var(--stack-bottom) + 44px);
+    left: var(--gutter);
     right: var(--gutter);
     width: auto;
+    justify-content: flex-start;
+  }
+
+  .story-card {
     padding: var(--space-2) var(--space-3);
 
     &__title {

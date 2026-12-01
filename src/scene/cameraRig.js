@@ -127,13 +127,16 @@ export function createCameraRig(camera, domElement, geo) {
       return controls.setLookAt(position.x, position.y, position.z, target.x, target.y, target.z, animate);
     },
     /**
-     * Shift the view so the look-at point appears higher on screen (0 = centre,
-     * 0.5 = halfway to the top). Used on phones when a card covers the bottom.
+     * Shift where the look-at point appears on screen, as fractions of half the
+     * view: `fx` to the right, `fy` upwards (0 = centre). Used to keep the
+     * subject beside the reading column on wide screens, and above the card on
+     * phones. `distance` defaults to the last fly-to distance.
      */
-    setScreenShift(fraction) {
-      const d = lastFlyDistance ?? controls.distance;
-      const half = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) * d;
-      controls.setFocalOffset(0, fraction * half, 0, true);
+    setScreenShift(fx, fy = 0, distance) {
+      const d = distance ?? lastFlyDistance ?? controls.distance;
+      const halfH = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) * d;
+      // camera-controls: +x focal offset moves the subject left, +y moves it up.
+      controls.setFocalOffset(-fx * halfH * camera.aspect, fy * halfH, 0, true);
     },
     /**
      * Glide to look at `target` from about `distance` metres. Starts from the

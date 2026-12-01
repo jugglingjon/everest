@@ -117,17 +117,20 @@
         <span class="readout__coords"></span>
       </div>
 
-      <section class="panel info-card" id="info-card" hidden aria-live="polite" tabindex="-1">
-        <button type="button" class="info-card__close" aria-label="Close">×</button>
-        <div class="info-card__content"></div>
-      </section>
+      <!-- Story and detail cards: a reading column beside the centre of the view. -->
+      <div class="reading" id="reading">
+        <section class="panel info-card" id="info-card" hidden aria-live="polite" tabindex="-1">
+          <button type="button" class="info-card__close" aria-label="Close">×</button>
+          <div class="info-card__content"></div>
+        </section>
 
-      <section class="panel story-card" id="story-card" aria-live="polite" hidden>
-        <p class="story-card__kicker"></p>
-        <h2 class="story-card__title"></h2>
-        <p class="story-card__summary"></p>
-        <button type="button" class="story-card__more">Read more</button>
-      </section>
+        <section class="panel story-card" id="story-card" aria-live="polite" hidden>
+          <p class="story-card__kicker"></p>
+          <h2 class="story-card__title"></h2>
+          <p class="story-card__summary"></p>
+          <button type="button" class="story-card__more">Read more</button>
+        </section>
+      </div>
 
       <div class="camera-mode" id="camera-mode" role="group" aria-label="Camera">
         <span class="camera-mode__label" aria-hidden="true">Camera</span>

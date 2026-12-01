@@ -169,8 +169,10 @@ async function init() {
   /** Only people with documented movements appear on the mountain and can be followed. */
   const followable = (id) => !!id && !!trackSet.byId[id];
   const phone = window.matchMedia('(max-width: 640px)');
-  // On phones the card covers the lower half, so frame targets higher up.
-  const frameForCard = () => rig.setScreenShift(phone.matches ? 0.62 : 0);
+  // Keep the subject clear of the cards: beside the reading column on wider
+  // screens (right of centre), above the card on phones (it covers the lower half).
+  const SUBJECT_SHIFT = 0.18; // fraction of half the view width
+  const frameForCard = () => (phone.matches ? rig.setScreenShift(0, 0.62) : rig.setScreenShift(SUBJECT_SHIFT, 0));
   const setFocus = (id) => {
     focusId = id;
     paths.setFocus(id);
@@ -214,13 +216,14 @@ async function init() {
     // Jump to when the event is presented (simultaneous events are a minute or more apart).
     clock.set(presentedAt(event));
     // The narrative camera follows the clock by itself.
-    if (isNarrative()) return;
-    const place = placeById[event.place];
-    if (place) {
-      rig.flyTo(scenePoint(place.lat, place.lon), 3600, picker.isBlocked);
-      frameForCard();
-    }
+    if (!isNarrative()) flyToEvent(event);
   };
+  function flyToEvent(event) {
+    const place = placeById[event.place];
+    if (!place) return;
+    rig.flyTo(scenePoint(place.lat, place.lon), 3600, picker.isBlocked);
+    frameForCard();
+  }
 
   const labels = createMapLabels(geo, { peaks: data.peaks, landmarks: data.landmarks }, { onSelect: selectPlace });
   scene.add(labels.group);
@@ -252,7 +255,9 @@ async function init() {
     markers,
     onClose: () => {
       setFocus(null);
-      rig.setScreenShift(0);
+      // The narrative camera keeps its own framing (re-applied on the next frame).
+      if (isNarrative()) narrativePose = null;
+      else rig.setScreenShift(0, 0);
     },
     onSelectClimber: selectClimber,
     onSelectEvent: selectEvent,
@@ -368,7 +373,8 @@ async function init() {
           : mode === 'follow'
             ? 'Drag to rotate around them · Scroll or pinch to zoom · Press play to follow their climb'
             : 'Drag to rotate · Scroll or pinch to zoom · Right-drag or two fingers to pan';
-      if (on && prev.camera) narrativePose = null;
+      if (on) narrativePose = null; // re-applies the pose and its framing
+      else if (mode === 'free') info.current ? frameForCard() : rig.setScreenShift(0, 0);
       if (mode === 'follow') {
         followPoint = null;
         if (prev.camera) followReturn = prev.camera; // where closing the person's card returns to
@@ -404,8 +410,10 @@ async function init() {
   initSettingsPanel(store, { onReset: () => rig.reset() });
 
   // --- Time ------------------------------------------------------------------
-  // Previous / next event. In Free Look this also opens the event and flies
-  // there; with Narrative or Follow the camera follows the clock by itself.
+  // Previous / next event: the story plays forwards (or back) to it and pauses
+  // there, so you see the climbers move and then have time to read. In Free
+  // Look the camera flies there and the event opens on arrival; with Narrative
+  // or Follow the camera follows the clock by itself.
   const neighbours = (now) => {
     let prev = null;
     let next = null;
@@ -416,11 +424,18 @@ async function init() {
     return { prev, next };
   };
   const stepEvent = (dir) => {
-    const { prev, next } = neighbours(clock.get());
+    // Pressing again while a step is under way continues from where it is heading.
+    const { prev, next } = neighbours(timeline.travelTarget ?? clock.get());
     const target = dir < 0 ? prev : next;
     if (!target) return;
-    if (store.get().camera === 'free') selectEvent(target.event);
-    else clock.set(target.at);
+    if (store.get().camera === 'free') {
+      setFocus(null);
+      info.hide();
+      flyToEvent(target.event);
+      timeline.travelTo(target.at, () => info.showEvent(target.event));
+    } else {
+      timeline.travelTo(target.at);
+    }
   };
   const timeline = initTimeline({ clock, events: data.events, onEventSelect: selectEvent, onStep: stepEvent });
   const weatherChip = document.querySelector('.timeline__weather');
@@ -436,7 +451,7 @@ async function init() {
     }
     paths.update(t);
     eventPins.setTime(t);
-    const { prev, next } = neighbours(t);
+    const { prev, next } = neighbours(timeline.travelTarget ?? t);
     timeline.setSteps(prev?.event, next?.event);
     info.refreshTime();
     overlaysDirty = true;
@@ -495,6 +510,8 @@ async function init() {
       const pose = narrative.poseAt(clock.get());
       if (!narrativePose || pose.position.distanceToSquared(narrativePose.position) > 1 || pose.target.distanceToSquared(narrativePose.target) > 1) {
         rig.lookAt(pose.position, pose.target, !reducedMotion);
+        // Beside the story card on wider screens; centred on phones (the card is at the top).
+        rig.setScreenShift(phone.matches ? 0 : SUBJECT_SHIFT, 0, pose.position.distanceTo(pose.target));
         narrativePose = pose;
       }
     } else if (mode === 'follow' && focusId) {

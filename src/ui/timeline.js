@@ -62,6 +62,9 @@ export function initTimeline({ clock, events, onEventSelect, onStep }) {
 
   let playing = false;
   let speedIndex = 0;
+  // Animated step to an event: { from, to (positions 0–1), time (target ms), t, duration, onArrive }.
+  let travel = null;
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   // Day labels at Nepal midnights.
   for (let t = nptMidnight(TIME_START) + 86400000; t < TIME_END; t += 86400000) {
@@ -99,6 +102,7 @@ export function initTimeline({ clock, events, onEventSelect, onStep }) {
   });
 
   const setPlaying = (on) => {
+    if (!on) travel = null; // pausing or scrubbing cancels a step in progress
     playing = on;
     play.setAttribute('aria-pressed', String(on));
     play.setAttribute('aria-label', on ? 'Pause' : 'Play');
@@ -118,11 +122,8 @@ export function initTimeline({ clock, events, onEventSelect, onStep }) {
   });
   range.addEventListener('pointerdown', () => setPlaying(false));
 
-  // Previous / next event: stepping pauses playback so there is time to read.
-  const step = (dir) => {
-    setPlaying(false);
-    onStep?.(dir);
-  };
+  // Previous / next event (main.js decides where to go, then calls travelTo).
+  const step = (dir) => onStep?.(dir);
   for (const b of stepButtons) b.addEventListener('click', () => step(Number(b.dataset.step)));
 
   // Keyboard: ← / → step between events, Space plays or pauses — only when
@@ -164,6 +165,20 @@ export function initTimeline({ clock, events, onEventSelect, onStep }) {
   return {
     /** Advance playback; call every animation frame with elapsed seconds. */
     tick(dt) {
+      if (travel) {
+        travel.t += dt;
+        const k = Math.min(1, travel.t / travel.duration);
+        const e = k * k * (3 - 2 * k); // ease in and out
+        if (k >= 1) {
+          const { time, onArrive } = travel;
+          setPlaying(false);
+          clock.set(time);
+          onArrive?.();
+        } else {
+          clock.set(uToTime(travel.from + (travel.to - travel.from) * e));
+        }
+        return;
+      }
       if (!playing) return;
       const u = timeToU(clock.get()) + (dt * SPEEDS[speedIndex]) / FULL_RUN_SECONDS;
       if (u >= 1) {
@@ -174,6 +189,27 @@ export function initTimeline({ clock, events, onEventSelect, onStep }) {
       }
     },
     setPlaying,
+    /**
+     * Play the story forwards (or back) to `time`, then pause there: climbers
+     * move and the camera follows on the way. Takes about 1.5–6 s at 1×.
+     */
+    travelTo(time, onArrive) {
+      const from = timeToU(clock.get());
+      const to = timeToU(time);
+      const duration = Math.min(6, Math.max(1.5, (Math.abs(to - from) * FULL_RUN_SECONDS) / 2)) / SPEEDS[speedIndex];
+      if (reducedMotion || Math.abs(to - from) < 1e-6) {
+        setPlaying(false);
+        clock.set(time);
+        onArrive?.();
+        return;
+      }
+      setPlaying(true);
+      travel = { from, to, time, t: 0, duration, onArrive };
+    },
+    /** The event time a step is heading to, if one is in progress. */
+    get travelTarget() {
+      return travel?.time ?? null;
+    },
     /** Name the events the step buttons go to (null disables a button). */
     setSteps(prev, next) {
       const [back, fwd] = stepButtons;

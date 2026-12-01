@@ -1,10 +1,9 @@
-// Info card for places, climbers and events (grows into the side panel in phase 5).
+// Info card for places, climbers and events, in the reading column (see _story.scss).
 .info-card {
-  position: absolute;
-  left: var(--gutter);
-  bottom: calc(var(--stack-bottom) + 46px);
-  width: 340px;
-  max-height: calc(100% - var(--stack-bottom) - 150px);
+  position: relative;
+  flex: 0 1 auto;
+  min-height: 0;
+  max-height: 100%;
   overflow: auto;
   padding: var(--space-4) var(--space-4) var(--space-3);
 
@@ -310,12 +309,10 @@ body[data-style='twilight'] .info-card__outcome.is-died {
 }
 
 @media (max-width: 640px) {
+  // Phones: the card sits at the bottom of the column, under the subject.
   .info-card {
-    left: var(--gutter);
-    right: var(--gutter);
-    width: auto;
-    bottom: calc(var(--stack-bottom) + 44px);
-    max-height: 48%;
+    margin-top: auto;
+    max-height: 72%;
   }
 
   .info-card__photo img {
