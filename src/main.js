@@ -15,6 +15,7 @@ import { buildRoute, createRouteLine } from './scene/route.js';
 import { buildTracks } from './tracks.js';
 import { createPaths } from './scene/paths.js';
 import { createClimberMarkers } from './scene/climberMarkers.js';
+import { createEventPins } from './scene/eventPins.js';
 import { initSettingsPanel } from './ui/settings.js';
 import { initReadout } from './ui/readout.js';
 import { initInfoCard } from './ui/infoCard.js';
@@ -24,6 +25,7 @@ import { initStoryCard } from './ui/storyCard.js';
 import { initCameraMode } from './ui/cameraMode.js';
 import { initTeamsPanel } from './ui/teamsPanel.js';
 import { initDropPanels } from './ui/dropPanels.js';
+import { initIntro } from './ui/intro.js';
 import { toNptIso, parseNpt } from './time.js';
 
 const BASE = import.meta.env.BASE_URL;
@@ -122,6 +124,18 @@ async function init() {
     homePose: () => rig.homePose(),
   });
 
+  // The story's events in the order they are presented (and numbered): the
+  // narrative camera's time for each, which spreads out simultaneous events.
+  const storyEvents = data.events
+    .map((event) => ({ event, ms: Date.parse(event.time) }))
+    .filter((s) => s.ms >= TIME_START && s.ms <= TIME_END)
+    .map((s) => ({ ...s, at: narrative.timeOf(s.event.id) ?? s.ms }))
+    .sort((a, b) => a.at - b.at || a.ms - b.ms);
+  for (let i = 1; i < storyEvents.length; i++) {
+    storyEvents[i].at = Math.max(storyEvents[i].at, storyEvents[i - 1].at + 60000);
+  }
+  const eventNumber = Object.fromEntries(storyEvents.map((s, i) => [s.event.id, i + 1]));
+
   // --- State -----------------------------------------------------------------
   const saved = loadSavedSettings();
   const store = createStore({
@@ -133,6 +147,7 @@ async function init() {
     labels: saved.labels ?? true,
     route: saved.route ?? true,
     weather: saved.weather ?? true,
+    eventPins: saved.eventPins ?? true,
     // Camera mode is not remembered: every visit starts with the narrative camera.
     camera: authorMode ? 'free' : 'narrative',
   });
@@ -192,15 +207,14 @@ async function init() {
     rig.flyTo(anchor, d, picker.isBlocked);
     frameForCard();
   };
+  const presentedAt = (event) => storyEvents.find((s) => s.event.id === event.id)?.at ?? Date.parse(event.time);
   const selectEvent = (event) => {
     setFocus(null);
     info.showEvent(event);
-    if (isNarrative()) {
-      // The narrative camera follows the clock; jump to when this event is presented.
-      clock.set(narrative.timeOf(event.id) ?? Date.parse(event.time));
-      return;
-    }
-    clock.set(Date.parse(event.time));
+    // Jump to when the event is presented (simultaneous events are a minute or more apart).
+    clock.set(presentedAt(event));
+    // The narrative camera follows the clock by itself.
+    if (isNarrative()) return;
     const place = placeById[event.place];
     if (place) {
       rig.flyTo(scenePoint(place.lat, place.lon), 3600, picker.isBlocked);
@@ -210,6 +224,9 @@ async function init() {
 
   const labels = createMapLabels(geo, { peaks: data.peaks, landmarks: data.landmarks }, { onSelect: selectPlace });
   scene.add(labels.group);
+
+  const eventPins = createEventPins(geo, { events: storyEvents.map((s) => s.event), landmarks: data.landmarks }, { onSelect: selectEvent });
+  scene.add(eventPins.group);
 
   const markers = createClimberMarkers(geo, trackSet, {
     overlay: document.getElementById('cluster-layer'),
@@ -240,7 +257,10 @@ async function init() {
     onSelectClimber: selectClimber,
     onSelectEvent: selectEvent,
     // Key moments jump the clock and keep following the person.
-    onMoment: (event) => clock.set(isNarrative() ? narrative.timeOf(event.id) ?? Date.parse(event.time) : Date.parse(event.time)),
+    onMoment: (event) => clock.set(presentedAt(event)),
+    eventNumber: (event) => eventNumber[event.id] ?? null,
+    eventCount: storyEvents.length,
+    onSelectPlace: (id) => placeById[id] && selectPlace(placeById[id]),
     timeRange: [TIME_START, TIME_END],
     makeLink: (type, item) => `${location.origin}${location.pathname}${location.search}#${type}=${encodeURIComponent(item.id)}&t=${toNptIso(clock.get())}`,
   });
@@ -250,7 +270,7 @@ async function init() {
   // --- Narrative camera UI -------------------------------------------------------
   const resetButton = document.getElementById('reset-view');
   let narrativePose = null; // last pose sent to the camera
-  const storyCard = initStoryCard({ onReadMore: (event) => info.showEvent(event) });
+  const storyCard = initStoryCard({ onReadMore: (event) => info.showEvent(event), eventNumber: (event) => eventNumber[event.id] ?? null });
   cameraMode = initCameraMode(store, { followTarget: () => (followable(focusId) ? climberById[focusId] : null) });
   const dropPanels = initDropPanels();
   teams = initTeamsPanel({ data, trackSet, onSelect: selectClimber, closePanel: () => dropPanels.close('teams') });
@@ -360,6 +380,7 @@ async function init() {
       markers.setExaggeration(s.exaggeration);
       weather.setExaggeration(s.exaggeration);
       narrative.setExaggeration(s.exaggeration, picker.ready ? picker.isBlocked : null);
+      eventPins.setExaggeration(s.exaggeration);
       narrativePose = null;
       rig.setExaggeration(s.exaggeration);
     }
@@ -372,6 +393,7 @@ async function init() {
     terrain.terrainMaterial.uniforms.uDeathEnabled.value = s.deathZone ? 1 : 0;
     routeLine.group.visible = s.route;
     viewport.classList.toggle('labels-hidden', !s.labels);
+    viewport.classList.toggle('pins-hidden', !s.eventPins);
     saveSettings(s);
     needsRender = true;
     overlaysDirty = true;
@@ -382,7 +404,25 @@ async function init() {
   initSettingsPanel(store, { onReset: () => rig.reset() });
 
   // --- Time ------------------------------------------------------------------
-  const timeline = initTimeline({ clock, events: data.events, onEventSelect: selectEvent });
+  // Previous / next event. In Free Look this also opens the event and flies
+  // there; with Narrative or Follow the camera follows the clock by itself.
+  const neighbours = (now) => {
+    let prev = null;
+    let next = null;
+    for (const s of storyEvents) {
+      if (s.at < now - 1000) prev = s;
+      else if (s.at > now + 1000 && !next) next = s;
+    }
+    return { prev, next };
+  };
+  const stepEvent = (dir) => {
+    const { prev, next } = neighbours(clock.get());
+    const target = dir < 0 ? prev : next;
+    if (!target) return;
+    if (store.get().camera === 'free') selectEvent(target.event);
+    else clock.set(target.at);
+  };
+  const timeline = initTimeline({ clock, events: data.events, onEventSelect: selectEvent, onStep: stepEvent });
   const weatherChip = document.querySelector('.timeline__weather');
   const onTime = (t) => {
     updateLook();
@@ -395,6 +435,9 @@ async function init() {
       weatherChip.classList.toggle('is-severe', stormNow.intensity >= 0.7);
     }
     paths.update(t);
+    eventPins.setTime(t);
+    const { prev, next } = neighbours(t);
+    timeline.setSteps(prev?.event, next?.event);
     info.refreshTime();
     overlaysDirty = true;
     needsRender = true;
@@ -478,6 +521,7 @@ async function init() {
         const w = viewport.clientWidth;
         const h = viewport.clientHeight;
         labels.update(camera, picker, w, h, uiObstacles());
+        eventPins.update(camera, picker, w, h);
         markers.update(clock.get(), camera, picker, w, h);
         overlaysDirty = false;
       }
@@ -496,6 +540,9 @@ async function init() {
   clock.subscribe(() => hint.classList.add('is-hidden'));
 
   requestAnimationFrame(() => loader.classList.add('is-done'));
+  // First visit: what this covers, a content note and how to use it.
+  const intro = initIntro();
+  if (!authorMode) intro.showIfNew();
 
   // Build the picking BVH after first paint, then enable occlusion-aware labels.
   picker.build().then(() => {
@@ -535,7 +582,7 @@ async function init() {
   }
 
   // Handle for debugging and automated screenshots.
-  window.__everest = { store, clock, rig, renderer, scene, camera, geo, route, picker, labels, trackSet, narrative, info, data, teams, markers, selectClimber, selectEvent, selectPlace };
+  window.__everest = { store, clock, rig, renderer, scene, camera, geo, route, picker, labels, trackSet, narrative, info, data, teams, markers, eventPins, storyEvents, intro, selectClimber, selectEvent, selectPlace };
 }
 
 init().catch((err) => {

@@ -11,6 +11,47 @@
   padding: var(--space-2) var(--space-4) var(--space-2) var(--space-3);
   border-radius: var(--radius-l);
 
+  &__transport {
+    flex: none;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  &__step {
+    flex: none;
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    border: 1px solid var(--panel-border);
+    border-radius: 50%;
+    background: var(--control-bg);
+    color: var(--ink);
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+
+    svg {
+      width: 14px;
+      height: 14px;
+      fill: currentColor;
+      stroke: currentColor;
+      stroke-width: 1.6;
+      stroke-linejoin: round;
+      stroke-linecap: round;
+    }
+
+    &:hover:not(:disabled) {
+      background: var(--control-bg-active);
+      color: var(--control-ink-active);
+    }
+
+    &:disabled {
+      opacity: 0.35;
+      cursor: default;
+    }
+  }
+
   &__play {
     flex: none;
     width: 46px;
@@ -275,6 +316,15 @@
     &__play {
       width: 40px;
       height: 40px;
+    }
+
+    &__transport {
+      gap: 2px;
+    }
+
+    &__step {
+      width: 28px;
+      height: 28px;
     }
 
     &__header {

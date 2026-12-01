@@ -12,7 +12,7 @@ const POSITION_TEXT = {
  * Info card for a place, a climber or an event. Phase 5 will grow this into
  * the full side panel; the content model is already the same.
  */
-export function initInfoCard({ data, geo, baseUrl = '', getUnits, getTime, trackSet, markers, onClose, onSelectClimber, onSelectEvent, onMoment, makeLink, timeRange = [-Infinity, Infinity] }) {
+export function initInfoCard({ data, geo, baseUrl = '', getUnits, getTime, trackSet, markers, onClose, onSelectClimber, onSelectEvent, onMoment, makeLink, timeRange = [-Infinity, Infinity], eventNumber, eventCount, onSelectPlace }) {
   const el = document.getElementById('info-card');
   const content = el.querySelector('.info-card__content');
   const close = el.querySelector('.info-card__close');
@@ -41,8 +41,17 @@ export function initInfoCard({ data, geo, baseUrl = '', getUnits, getTime, track
     for (const c of children.flat()) if (c != null && c !== false) n.append(c);
     return n;
   };
-  const sourcesLine = (ids) =>
-    ids?.length ? h('p', { class: 'info-card__sources' }, `Sources: ${ids.map(sourceName).join(' · ')}`) : null;
+  // Sources, linked where they are online.
+  const sourcesLine = (ids) => {
+    if (!ids?.length) return null;
+    const parts = ids.flatMap((id, i) => {
+      const s = data.sources.find((x) => x.id === id);
+      const name = sourceName(id);
+      const node = s?.url ? h('a', { href: s.url, target: '_blank', rel: 'noopener' }, name) : name;
+      return i ? [' · ', node] : [node];
+    });
+    return h('p', { class: 'info-card__sources' }, 'Sources: ', parts);
+  };
 
   // "Copy link" for sharing this card at the current time (e.g. in a classroom).
   const shareButton = (type, item) =>
@@ -235,11 +244,26 @@ export function initInfoCard({ data, geo, baseUrl = '', getUnits, getTime, track
     const chapter = chapterById[e.chapter];
     const place = placeById[e.place];
     const conf = e.placeConfidence ? ` (${e.placeConfidence} position)` : '';
+    const n = eventNumber?.(e);
+    // The place: a link to its card when it has one (sites such as the huddle don't).
+    const placeName = place?.name ?? '';
+    const placeNode =
+      place && place.type !== 'site' && onSelectPlace
+        ? h('button', { type: 'button', class: 'info-card__place-link', onclick: () => onSelectPlace(place.id) }, placeName)
+        : placeName;
+    const alt = place && (place.altitude != null || place.altitudeRange) ? ` · ${formatPlaceAltitude(place, getUnits())}` : '';
     return [
-      h('p', { class: 'info-card__kicker' }, `${chapter ? `Chapter ${chapter.number} · ${chapter.title}` : ''}`),
+      place?.photo ? renderPhoto(place.photo) : null,
+      h(
+        'p',
+        { class: 'info-card__kicker' },
+        n ? h('span', { class: 'event-num' }, String(n)) : null,
+        [n && eventCount ? `Event ${n} of ${eventCount}` : null, chapter ? `Chapter ${chapter.number} · ${chapter.title}` : null].filter(Boolean).join(' · '),
+      ),
       h('h2', { class: 'info-card__title' }, e.title),
-      h('p', { class: 'info-card__facts' }, `${formatWhen(ms, e.timeApprox !== false)} · ${place?.name ?? ''}${conf}`),
+      h('p', { class: 'info-card__facts' }, `${formatWhen(ms, e.timeApprox !== false)} · `, placeNode, `${alt}${conf}`),
       h('p', { class: 'info-card__body' }, e.body),
+      e.climbers?.length ? h('h3', { class: 'info-card__subhead' }, 'People involved') : null,
       e.climbers?.length
         ? h(
             'div',

@@ -91,6 +91,10 @@
           <span>Labels (peaks, camps, landmarks)</span>
         </label>
         <label class="toggle">
+          <input type="checkbox" id="toggle-pins" checked />
+          <span>Event markers (numbered)</span>
+        </label>
+        <label class="toggle">
           <input type="checkbox" id="toggle-route" checked />
           <span>South Col route</span>
         </label>
@@ -99,7 +103,10 @@
           <span>Weather effects (the storm)</span>
         </label>
 
-        <button type="button" class="button" id="reset-view">Reset view</button>
+        <div class="settings__actions">
+          <button type="button" class="button" id="reset-view">Reset view</button>
+          <button type="button" class="button" data-open-intro>About this map</button>
+        </div>
         </div>
       </section>
 
@@ -133,9 +140,17 @@
       </div>
 
       <section class="panel timeline" id="timeline" aria-label="Timeline">
-        <button type="button" class="timeline__play" aria-label="Play" aria-pressed="false">
-          <span class="timeline__icon" aria-hidden="true"></span>
-        </button>
+        <div class="timeline__transport">
+          <button type="button" class="timeline__step" data-step="-1" aria-label="Previous event">
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 3v10M13 3 6 8l7 5z" /></svg>
+          </button>
+          <button type="button" class="timeline__play" aria-label="Play" aria-pressed="false">
+            <span class="timeline__icon" aria-hidden="true"></span>
+          </button>
+          <button type="button" class="timeline__step" data-step="1" aria-label="Next event">
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M12 3v10M3 3l7 5-7 5z" /></svg>
+          </button>
+        </div>
         <div class="timeline__main">
           <div class="timeline__header">
             <time class="timeline__clock"></time>
@@ -155,12 +170,45 @@
       <p class="hint" id="hint">Drag to rotate · Scroll or pinch to zoom · Right-drag or two fingers to pan · Press play to follow the climb</p>
 
       <footer class="credits">
+        <button type="button" class="credits__about" data-open-intro>About this map</button> ·
         <span class="credits__long">
           Terrain: Copernicus GLO-30 DEM © DLR e.V. 2010–2014 and © Airbus Defence and Space GmbH 2014–2018, provided under
           COPERNICUS by the European Union and ESA. Summit heights calibrated to published surveys.
         </span>
         <span class="credits__short">Terrain: Copernicus GLO-30 DEM © DLR / Airbus, provided under COPERNICUS by the EU and ESA</span>
       </footer>
+
+      <dialog class="intro" id="intro" aria-labelledby="intro-title">
+        <form method="dialog" class="intro__inner">
+          <p class="intro__kicker">An interactive account</p>
+          <h2 class="intro__title" id="intro-title">Everest, May 1996</h2>
+          <p class="intro__lede">
+            On 10 and 11 May 1996 a storm caught climbers high on Mount Everest, and eight people died: five on the
+            South Col route shown here and three on the north side. This map follows the two guided expeditions at
+            the centre of that story, Adventure Consultants and Mountain Madness, and others whose paths crossed theirs.
+          </p>
+          <section class="intro__note" aria-labelledby="intro-note-title">
+            <h3 id="intro-note-title">Content note</h3>
+            <p>
+              This is about the deaths of real people. It describes what happened plainly and respectfully, from
+              published accounts. There are no photographs of the people involved. The accounts sometimes disagree;
+              where they do, the map says so, and many positions and times on the mountain are approximate.
+            </p>
+          </section>
+          <ul class="intro__how">
+            <li><strong>Press play.</strong> The narrative camera follows the story event by event; the arrows beside play step through it.</li>
+            <li><strong>Teams</strong> lists everyone. Choose a name to follow that person.</li>
+            <li><strong>Free Look</strong> lets you explore yourself. Click camps, landmarks and numbered event markers to learn more.</li>
+          </ul>
+          <div class="intro__actions">
+            <button type="submit" class="intro__begin" value="begin" autofocus>Begin</button>
+          </div>
+          <p class="intro__sources">
+            Based on published accounts as summarised on Wikipedia, with sources listed in each card; some details are
+            still being checked against the original books. Terrain from the Copernicus GLO-30 elevation model.
+          </p>
+        </form>
+      </dialog>
 
       <div class="loader" id="loader" role="status" aria-live="polite">
         <div class="loader__inner">

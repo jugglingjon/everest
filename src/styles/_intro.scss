@@ -1,0 +1,144 @@
+// Intro dialog: what the map covers, a content note and how to use it.
+.intro {
+  width: min(560px, calc(100% - 2 * var(--gutter)));
+  max-height: calc(100% - 2 * var(--gutter));
+  padding: 0;
+  border: 1px solid var(--panel-border);
+  border-radius: var(--radius-l);
+  background: var(--label-bg);
+  color: var(--ink);
+  box-shadow: var(--panel-shadow);
+  backdrop-filter: blur(16px) saturate(1.2);
+  overflow: auto;
+
+  &::backdrop {
+    background: rgb(10 14 28 / 0.45);
+    backdrop-filter: blur(2px);
+  }
+
+  &__inner {
+    display: grid;
+    gap: var(--space-3);
+    padding: var(--space-5);
+  }
+
+  &__kicker {
+    margin: 0;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+
+  &__title {
+    margin: -6px 0 0;
+    font-family: var(--font-display);
+    font-size: 30px;
+    font-weight: 600;
+    line-height: 1.15;
+  }
+
+  &__lede {
+    margin: 0;
+    font-size: 15px;
+    line-height: 1.5;
+  }
+
+  &__note {
+    padding: var(--space-3) var(--space-4);
+    border-left: 3px solid var(--accent);
+    border-radius: var(--radius-s);
+    background: var(--control-bg);
+
+    h3 {
+      margin: 0 0 4px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    p {
+      margin: 0;
+      font-size: 13px;
+      line-height: 1.5;
+    }
+  }
+
+  &__how {
+    margin: 0;
+    padding-left: 18px;
+    display: grid;
+    gap: 4px;
+    font-size: 13px;
+    line-height: 1.45;
+  }
+
+  &__actions {
+    display: flex;
+    justify-content: flex-end;
+  }
+
+  &__begin {
+    min-width: 120px;
+    padding: 10px 22px;
+    border: 0;
+    border-radius: 999px;
+    background: var(--control-bg-active);
+    color: var(--control-ink-active);
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+
+    &:hover {
+      filter: brightness(1.1);
+    }
+  }
+
+  &__sources {
+    margin: 0;
+    font-size: 11px;
+    color: var(--ink-muted);
+  }
+}
+
+.credits__about {
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  cursor: pointer;
+  pointer-events: auto;
+}
+
+.settings__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+@media (max-width: 640px) {
+  .intro {
+    &__inner {
+      padding: var(--space-4);
+      gap: var(--space-2);
+    }
+
+    &__title {
+      font-size: 24px;
+    }
+
+    &__lede {
+      font-size: 14px;
+    }
+
+    &__note p,
+    &__how {
+      font-size: 12px;
+    }
+  }
+}

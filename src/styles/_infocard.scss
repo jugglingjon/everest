@@ -165,6 +165,21 @@
     }
   }
 
+  &__place-link {
+    padding: 0;
+    border: 0;
+    background: none;
+    font: inherit;
+    color: var(--accent);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+    cursor: pointer;
+  }
+
+  &__sources a {
+    color: inherit;
+  }
+
   &__share {
     margin-top: var(--space-2);
     padding: 0;

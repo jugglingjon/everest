@@ -4,7 +4,7 @@ import { formatWhen } from '../time.js';
  * The card describing the event the narrative camera is showing: chapter,
  * time, title and a short description, with "Read more" for the full story.
  */
-export function initStoryCard({ onReadMore }) {
+export function initStoryCard({ onReadMore, eventNumber }) {
   const el = document.getElementById('story-card');
   const kicker = el.querySelector('.story-card__kicker');
   const title = el.querySelector('.story-card__title');
@@ -27,7 +27,12 @@ export function initStoryCard({ onReadMore }) {
     }
     const e = shot.event;
     const chapter = shot.chapter ? `Chapter ${shot.chapter.number} · ${shot.chapter.title} · ` : '';
-    kicker.textContent = `${chapter}${formatWhen(Date.parse(e.time), e.timeApprox !== false)}`;
+    const n = eventNumber?.(e);
+    const badge = document.createElement('span');
+    badge.className = 'event-num';
+    badge.textContent = n ?? '';
+    badge.title = n ? `Event ${n} (the numbered marker on the mountain)` : '';
+    kicker.replaceChildren(...(n ? [badge] : []), `${chapter}${formatWhen(Date.parse(e.time), e.timeApprox !== false)}`);
     title.textContent = e.title;
     summary.textContent = e.summary;
     more.hidden = false;

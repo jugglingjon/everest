@@ -48,7 +48,7 @@ const FULL_RUN_SECONDS = 150; // whole timeline at 1×
  * Bottom timeline: play/pause, speed, warped scrubber with day labels and
  * event ticks, the clock, and a caption for the latest event.
  */
-export function initTimeline({ clock, events, onEventSelect }) {
+export function initTimeline({ clock, events, onEventSelect, onStep }) {
   const root = document.getElementById('timeline');
   const play = root.querySelector('.timeline__play');
   const speedBtn = root.querySelector('.timeline__speed');
@@ -58,6 +58,7 @@ export function initTimeline({ clock, events, onEventSelect }) {
   const days = root.querySelector('.timeline__days');
   const ticks = root.querySelector('.timeline__ticks');
   const progress = root.querySelector('.timeline__progress');
+  const stepButtons = [...root.querySelectorAll('.timeline__step')];
 
   let playing = false;
   let speedIndex = 0;
@@ -117,6 +118,29 @@ export function initTimeline({ clock, events, onEventSelect }) {
   });
   range.addEventListener('pointerdown', () => setPlaying(false));
 
+  // Previous / next event: stepping pauses playback so there is time to read.
+  const step = (dir) => {
+    setPlaying(false);
+    onStep?.(dir);
+  };
+  for (const b of stepButtons) b.addEventListener('click', () => step(Number(b.dataset.step)));
+
+  // Keyboard: ← / → step between events, Space plays or pauses — only when
+  // nothing else that uses those keys has focus.
+  document.addEventListener('keydown', (e) => {
+    if (e.altKey || e.ctrlKey || e.metaKey || document.querySelector('dialog[open]')) return;
+    const t = e.target;
+    const free = t === document.body || t.tagName === 'CANVAS';
+    if (!free) return;
+    if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
+      e.preventDefault();
+      step(e.key === 'ArrowLeft' ? -1 : 1);
+    } else if (e.key === ' ') {
+      e.preventDefault();
+      play.click();
+    }
+  });
+
   const render = (time) => {
     const u = timeToU(time);
     range.value = String(Math.round(u * 1000));
@@ -150,5 +174,15 @@ export function initTimeline({ clock, events, onEventSelect }) {
       }
     },
     setPlaying,
+    /** Name the events the step buttons go to (null disables a button). */
+    setSteps(prev, next) {
+      const [back, fwd] = stepButtons;
+      back.disabled = !prev;
+      fwd.disabled = !next;
+      back.title = prev ? `Previous event: ${prev.title}` : 'No earlier event';
+      fwd.title = next ? `Next event: ${next.title}` : 'No later event';
+      back.setAttribute('aria-label', prev ? `Previous event: ${prev.title}` : 'Previous event');
+      fwd.setAttribute('aria-label', next ? `Next event: ${next.title}` : 'Next event');
+    },
   };
 }

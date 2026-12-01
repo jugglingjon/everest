@@ -10,6 +10,7 @@ export function initSettingsPanel(store, { onReset }) {
   const labels = document.getElementById('toggle-labels');
   const route = document.getElementById('toggle-route');
   const weather = document.getElementById('toggle-weather');
+  const pins = document.getElementById('toggle-pins');
   const unitButtons = [...document.querySelectorAll('#units-options [data-units]')];
   const reset = document.getElementById('reset-view');
   const styleButtons = STYLE_OPTIONS.map(({ id, label, title }) => {
@@ -29,6 +30,7 @@ export function initSettingsPanel(store, { onReset }) {
   labels.addEventListener('change', () => store.set({ labels: labels.checked }));
   route.addEventListener('change', () => store.set({ route: route.checked }));
   weather.addEventListener('change', () => store.set({ weather: weather.checked }));
+  pins.addEventListener('change', () => store.set({ eventPins: pins.checked }));
   for (const btn of unitButtons) btn.addEventListener('click', () => store.set({ units: btn.dataset.units }));
   reset.addEventListener('click', onReset);
 
@@ -41,6 +43,7 @@ export function initSettingsPanel(store, { onReset }) {
     labels.checked = s.labels;
     route.checked = s.route;
     weather.checked = s.weather;
+    pins.checked = s.eventPins;
     for (const btn of unitButtons) btn.setAttribute('aria-pressed', String(btn.dataset.units === s.units));
   };
   render(store.get());

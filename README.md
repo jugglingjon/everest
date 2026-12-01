@@ -49,7 +49,14 @@ See [PLAN.md](PLAN.md) for the full development plan.
 - *Follow* is a third camera mode next to Narrative and Free Look. Choosing a person switches to it: the camera keeps them at the centre as time moves, and you can still rotate and zoom around them. Closing their card returns to the previous camera mode. Thirteen climbing Sherpas whose movements are not documented have bios but are not shown on the mountain, so they cannot be followed.
 - Links: *Copy link to this moment* in any card gives a link such as `#climber=rob-hall&t=1996-05-10T14:00` (also `event=` and `place=`) that opens the same person, event or place at the same time.
 
-**Next:** the rest of Phase 5 (clickable event markers in 3D, previous/next event buttons, a fuller side panel), then Phase 7 (polish: intro and content note, keyboard access, text timeline, performance).
+**Phase 5 (events): done.**
+- Numbered event markers on the mountain. Events are numbered 1–39 in story order. The markers for the chapter the story is in are shown, one per place: the latest event there, or a hollow marker for one still to come. The current event pulses. Hovering shows a short preview and clicking opens the event. Markers can be switched off in the view settings.
+- Previous / Next buttons beside play step through the events and pause playback. The ← and → keys do the same, and Space plays or pauses. In Narrative mode the camera glides to each event. In Free Look the event opens and the camera flies there.
+- The event card shows the event's number, a photo of the place where there is one, a link to the place with its altitude, "People involved", and linked sources. The story card shows the same number as the marker.
+
+**Intro and content note.** First-time visitors see a short introduction with a content note (this covers the deaths of real people), how to use the map, and where the information comes from. It can be reopened from *About this map* in the footer or the view settings.
+
+**Next:** Phase 7 (polish: keyboard and screen-reader pass, text-only timeline, faster loading), then Phase 8 (fact-check, credits page, automated tests).
 
 ## Develop
 
@@ -87,9 +94,10 @@ src/time.js             Nepal-time formatting
 src/tracks.js           keyframes → time-stamped paths along the route
 src/sky.js              sun position, daylight and storm intensity over time
 src/scene/              terrain, lights, camera rig, narrative camera, route, map labels,
-                        picking (BVH), climber paths, climber markers, weather effects
+                        picking (BVH), climber paths, climber markers, event markers,
+                        weather effects
 src/ui/                 settings, elevation readout, info card, timeline,
-                        story card, camera toggle, teams panel, toolbar panels
+                        story card, camera toggle, teams panel, toolbar panels, intro
 src/author/             authoring mode (?author=1)
 src/styles/             SCSS (tokens, layout, panels, labels, readout, place card)
 public/images/places/   place photos (Wikimedia Commons, see Credits)
