@@ -137,6 +137,10 @@ export function createWeather(scene, geo, { lowPower = false, summit, pixelRatio
   // --- Haze --------------------------------------------------------------------
   const fog = new THREE.Fog('#cfd4db', 1e8, 2e8);
   scene.fog = fog;
+  const clearFog = () => {
+    fog.near = 1e8;
+    fog.far = 2e8;
+  };
 
   const dayColors = { snow: new THREE.Color('#f6f8fb'), cloud: new THREE.Color('#e4e8ee'), fog: new THREE.Color('#cfd4db') };
   const nightColors = { snow: new THREE.Color('#c9d3f2'), cloud: new THREE.Color('#39426a'), fog: new THREE.Color('#1d2442') };
@@ -163,6 +167,10 @@ export function createWeather(scene, geo, { lowPower = false, summit, pixelRatio
       fog.color.lerpColors(dayColors.fog, nightColors.fog, night);
       snow.visible = intensity > 0.01;
       cloudGroup.visible = intensity > 0.01;
+      // tick() stops running once the storm is over (or effects are switched
+      // off), so clear the whiteout here; otherwise the fog would stay sized
+      // for the last zoom level and grey out the whole map when zooming out.
+      if (intensity <= 0.01) clearFog();
       placeClouds();
     },
     setExaggeration(v) {
@@ -186,8 +194,7 @@ export function createWeather(scene, geo, { lowPower = false, summit, pixelRatio
      */
     tick(dt, target, distance, camera) {
       if (intensity <= 0.01) {
-        fog.near = 1e8;
-        fog.far = 2e8;
+        clearFog();
         return;
       }
       if (!reducedMotion) time += dt;
