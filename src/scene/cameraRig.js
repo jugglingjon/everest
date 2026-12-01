@@ -37,6 +37,7 @@ export function createCameraRig(camera, domElement, geo) {
 
   let exaggeration = 1;
   let lastFlyDistance = null;
+  let quickTimer = null;
   const setBoundary = () => {
     controls.setBoundary(
       new THREE.Box3(
@@ -76,6 +77,31 @@ export function createCameraRig(camera, domElement, geo) {
   return {
     controls,
     pointAt,
+    /** The default overview pose ({ target, position }). */
+    homePose: home,
+    /**
+     * Lock or unlock user camera input. While locked (narrative camera) the
+     * camera glides more slowly between the poses it is given.
+     */
+    /**
+     * Hand the camera to the narrative (locked) or back to the user. `quick`
+     * makes the first move a fast catch-up, e.g. when returning from Free Look.
+     */
+    setLocked(locked, { quick = false } = {}) {
+      controls.enabled = !locked;
+      clearTimeout(quickTimer);
+      controls.smoothTime = locked ? (quick ? 0.25 : 0.8) : 0.22;
+      if (locked && quick) {
+        quickTimer = setTimeout(() => {
+          if (!controls.enabled) controls.smoothTime = 0.8;
+        }, 1400);
+      }
+      if (locked) controls.setFocalOffset(0, 0, 0, true);
+    },
+    /** Move to a pose; with `animate` the camera glides there (smoothed). */
+    lookAt(position, target, animate = true) {
+      return controls.setLookAt(position.x, position.y, position.z, target.x, target.y, target.z, animate);
+    },
     reset(animate = !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
       const { target, position } = home();
       return controls.setLookAt(position.x, position.y, position.z, target.x, target.y, target.z, animate);

@@ -32,7 +32,7 @@
         <div class="compass__needle"><span>N</span></div>
       </div>
 
-      <details class="panel settings" id="settings" open>
+      <details class="panel settings" id="settings">
         <summary class="panel__title">View settings</summary>
         <div class="settings__body">
 
@@ -92,6 +92,22 @@
         <button type="button" class="info-card__close" aria-label="Close">×</button>
         <div class="info-card__content"></div>
       </section>
+
+      <section class="panel story-card" id="story-card" aria-live="polite" hidden>
+        <p class="story-card__kicker"></p>
+        <h2 class="story-card__title"></h2>
+        <p class="story-card__summary"></p>
+        <button type="button" class="story-card__more">Read more</button>
+      </section>
+
+      <div class="camera-mode" id="camera-mode" role="group" aria-label="Camera">
+        <span class="camera-mode__label" aria-hidden="true">Camera</span>
+        <div class="segmented segmented--2 camera-mode__options">
+          <button type="button" data-camera="narrative" aria-pressed="true" title="The camera follows the story">Narrative</button>
+          <button type="button" data-camera="free" aria-pressed="false" title="Rotate, zoom and pan yourself">Free Look</button>
+        </div>
+        <span class="camera-mode__hint" role="status" aria-live="polite"></span>
+      </div>
 
       <section class="panel timeline" id="timeline" aria-label="Timeline">
         <button type="button" class="timeline__play" aria-label="Play" aria-pressed="false">

@@ -36,6 +36,13 @@ See [PLAN.md](PLAN.md) for the full development plan.
 - *Storm effects* follow `public/data/weather.json`, a sourced intensity curve: snow begins at 15:00 on 10 May, cloud covers the summit at 16:00, full blizzard at 18:00, a brief clearing near midnight, the storm through 11 May, and clearing on 12 May. The effects are wind-driven snow, a cloud cap streaming over the summit, overcast light with softer shadows, a whiteout haze and a grey sky. A chip on the timeline shows the current weather.
 - Weather effects can be switched off in the view settings. Animation pauses for visitors who prefer reduced motion.
 
+**Narrative camera and place photos.**
+- A *Narrative* / *Free Look* toggle sits above the timeline. Narrative is the default: the camera takes over and frames each event on the timeline, holding on it and then panning across the mountain to arrive at the next one. While it is on, the camera cannot be moved by hand. The camera's position depends only on the story time, so switching back from Free Look catches up straight away with where the story is.
+- Each event in `public/data/events.json` has an authored shot (`camera`: target place, distance, compass bearing, angle from vertical). If terrain hides the target, the shot is turned or steepened until it is visible.
+- A story card (top left) shows the event on screen: chapter, time, title and a short summary, with *Read more* for the full account.
+- Ten camps and landmarks have a freely licensed photo from Wikimedia Commons. The place card shows it with a caption and a credit line linking to the author, licence and source (see Credits).
+- View settings now start collapsed.
+
 **Next:** Phase 5 (3D event hotspots and the full info panel), then Phase 6 (team menus).
 
 ## Develop
@@ -73,11 +80,13 @@ src/units.js            metres / feet formatting
 src/time.js             Nepal-time formatting
 src/tracks.js           keyframes → time-stamped paths along the route
 src/sky.js              sun position, daylight and storm intensity over time
-src/scene/              terrain, lights, camera rig, route, map labels, picking (BVH),
-                        climber paths, climber markers, weather effects
-src/ui/                 settings, elevation readout, info card, timeline
+src/scene/              terrain, lights, camera rig, narrative camera, route, map labels,
+                        picking (BVH), climber paths, climber markers, weather effects
+src/ui/                 settings, elevation readout, info card, timeline,
+                        story card, camera toggle
 src/author/             authoring mode (?author=1)
 src/styles/             SCSS (tokens, layout, panels, labels, readout, place card)
+public/images/places/   place photos (Wikimedia Commons, see Credits)
 public/data/            terrain grid + content data:
   teams.json, climbers.json, events.json, chapters.json,
   landmarks.json, route.json, peaks.json, sources.json, tracks.json, weather.json
@@ -93,4 +102,15 @@ tools/validate-data.mjs checks references between the data files
 ## Credits
 
 - Terrain: Copernicus GLO-30 DEM © DLR e.V. 2010–2014 and © Airbus Defence and Space GmbH 2014–2018, provided under COPERNICUS by the European Union and ESA.
+- Place photos from Wikimedia Commons (resized and, for Base Camp and the South Summit, cropped):
+  - Base Camp: [Nuno Nogueira (Nmnogueira)](https://commons.wikimedia.org/wiki/File:Everest_base_camp.jpg), [CC BY-SA 2.5](https://creativecommons.org/licenses/by-sa/2.5)
+  - Khumbu Icefall: [Goutam1962](https://commons.wikimedia.org/wiki/File:Khumbu_Icefall_from_Kala_Patther.jpg), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0)
+  - Western Cwm: [Author not stated](https://commons.wikimedia.org/wiki/File:Western_Cwm_and_Lhotse.jpg), [CC BY 2.5](https://creativecommons.org/licenses/by/2.5)
+  - Camp III: [AngeliSherpa](https://commons.wikimedia.org/wiki/File:Mount_Everest_Camp_3.jpg), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0)
+  - Yellow Band: [AngeliSherpa](https://commons.wikimedia.org/wiki/File:Traffic_near_Yellow_Band_Rock.jpg), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0)
+  - Geneva Spur: [Lloyd Smith](https://commons.wikimedia.org/wiki/File:Climbing_through_the_Yellow_Band,_Mt._Everest,_-May_2007_a.jpg), [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0)
+  - Camp IV · South Col: [AngeliSherpa](https://commons.wikimedia.org/wiki/File:Cloud_inversion_viewed_from_Everest_Camp_IV_(South_Col),_Mount_Everest.jpg), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0)
+  - South Summit: [Goutam1962](https://commons.wikimedia.org/wiki/File:Mount_Everest_a_close_view_with_south_summit_and_yellow_band.jpg), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0)
+  - Hillary Step: [Debasish Biswas; derivative work by MagentaGreen](https://commons.wikimedia.org/wiki/File:Hillary_Step_near_Everest_top_(retouched).jpg), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0)
+  - North Col: [Chris Searl (Csearl at English Wikipedia)](https://commons.wikimedia.org/wiki/File:Everest_North_Col.jpg), [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0)
 - Built with [three.js](https://threejs.org) and [camera-controls](https://github.com/yomotsu/camera-controls).

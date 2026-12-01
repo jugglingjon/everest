@@ -15,7 +15,17 @@
     ],
     "position": "documented",
     "positionSource": "wp-places",
-    "description": "Tent city on the Khumbu Glacier, home to more than 300 people from eleven expeditions in April 1996."
+    "description": "Tent city on the Khumbu Glacier, home to more than 300 people from eleven expeditions in April 1996.",
+    "photo": {
+      "src": "images/places/base-camp.jpg",
+      "width": 640,
+      "height": 192,
+      "caption": "Base Camp on the Khumbu Glacier, with the Khumbu Icefall rising behind it.",
+      "author": "Nuno Nogueira (Nmnogueira)",
+      "license": "CC BY-SA 2.5",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5",
+      "source": "https://commons.wikimedia.org/wiki/File:Everest_base_camp.jpg"
+    }
   },
   {
     "id": "khumbu-icefall",
@@ -28,7 +38,17 @@
     "approx": true,
     "position": "documented",
     "positionSource": "wp-places",
-    "description": "A chaotic slope of crevasses and leaning ice towers, crossed on fixed ropes and ladders. One of the most dangerous parts of the route."
+    "description": "A chaotic slope of crevasses and leaning ice towers, crossed on fixed ropes and ladders. One of the most dangerous parts of the route.",
+    "photo": {
+      "src": "images/places/khumbu-icefall.jpg",
+      "width": 960,
+      "height": 720,
+      "caption": "The Khumbu Icefall, seen from Kala Patthar.",
+      "author": "Goutam1962",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Khumbu_Icefall_from_Kala_Patther.jpg"
+    }
   },
   {
     "id": "camp-1",
@@ -59,7 +79,17 @@
     "approx": true,
     "position": "documented",
     "positionSource": "wp-places",
-    "description": "A broad, gently rising glacial valley between Everest, Lhotse and Nuptse, nicknamed the 'Valley of Silence'. Sheltered from the wind, it can be fiercely hot on clear days."
+    "description": "A broad, gently rising glacial valley between Everest, Lhotse and Nuptse, nicknamed the 'Valley of Silence'. Sheltered from the wind, it can be fiercely hot on clear days.",
+    "photo": {
+      "src": "images/places/western-cwm.jpg",
+      "width": 800,
+      "height": 600,
+      "caption": "Looking up the Western Cwm towards Lhotse and the Lhotse Face.",
+      "author": "Author not stated",
+      "license": "CC BY 2.5",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.5",
+      "source": "https://commons.wikimedia.org/wiki/File:Western_Cwm_and_Lhotse.jpg"
+    }
   },
   {
     "id": "camp-2",
@@ -106,7 +136,17 @@
     ],
     "position": "derived",
     "positionNote": "Placed on the Lhotse Face where the terrain model reaches about 7,300 m.",
-    "description": "Tents cut into small ledges on the Lhotse Face. Chen Yu-Nan of the Taiwanese team fell here on 9 May."
+    "description": "Tents cut into small ledges on the Lhotse Face. Chen Yu-Nan of the Taiwanese team fell here on 9 May.",
+    "photo": {
+      "src": "images/places/camp-3.jpg",
+      "width": 960,
+      "height": 640,
+      "caption": "Tents of Camp III on the Lhotse Face.",
+      "author": "AngeliSherpa",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Mount_Everest_Camp_3.jpg"
+    }
   },
   {
     "id": "yellow-band",
@@ -119,7 +159,17 @@
     "approx": true,
     "altitudes": [{ "value": 7600, "source": "copernicus-dem", "note": "From the terrain model" }],
     "position": "derived",
-    "description": "A band of marble, phyllite and semischist crossed on about 100 m of fixed rope between Camps III and IV."
+    "description": "A band of marble, phyllite and semischist crossed on about 100 m of fixed rope between Camps III and IV.",
+    "photo": {
+      "src": "images/places/yellow-band.jpg",
+      "width": 960,
+      "height": 640,
+      "caption": "A queue of climbers on their way up through the Yellow Band.",
+      "author": "AngeliSherpa",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Traffic_near_Yellow_Band_Rock.jpg"
+    }
   },
   {
     "id": "geneva-spur",
@@ -132,7 +182,17 @@
     "approx": true,
     "altitudes": [{ "value": 7800, "source": "wp-places", "note": "Given as 25,000–26,000 ft" }],
     "position": "derived",
-    "description": "An anvil-shaped rib of black rock named by the 1952 Swiss expedition, scrambled over on fixed ropes just below the South Col."
+    "description": "An anvil-shaped rib of black rock named by the 1952 Swiss expedition, scrambled over on fixed ropes just below the South Col.",
+    "photo": {
+      "src": "images/places/geneva-spur.jpg",
+      "width": 800,
+      "height": 600,
+      "caption": "Climbers on the fixed ropes near the Yellow Band in May 2007, on the traverse that leads to the Geneva Spur.",
+      "author": "Lloyd Smith",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Climbing_through_the_Yellow_Band,_Mt._Everest,_-May_2007_a.jpg"
+    }
   },
   {
     "id": "camp-4",
@@ -152,7 +212,17 @@
     "position": "documented",
     "positionSource": "wp-places",
     "positionNote": "South Col coordinate, nudged onto the flattest part of the col in the terrain model.",
-    "description": "A bleak, windswept saddle between Everest and Lhotse, about 400 m by 200 m, at the edge of the 'death zone'. The summit teams left from here near midnight on 9–10 May."
+    "description": "A bleak, windswept saddle between Everest and Lhotse, about 400 m by 200 m, at the edge of the 'death zone'. The summit teams left from here near midnight on 9–10 May.",
+    "photo": {
+      "src": "images/places/camp-4.jpg",
+      "width": 960,
+      "height": 640,
+      "caption": "Sunset over a sea of cloud, seen from Camp IV on the South Col.",
+      "author": "AngeliSherpa",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Cloud_inversion_viewed_from_Everest_Camp_IV_(South_Col),_Mount_Everest.jpg"
+    }
   },
   {
     "id": "balcony",
@@ -187,7 +257,17 @@
     ],
     "position": "documented",
     "positionSource": "wp-places",
-    "description": "A table-sized dome of snow on the ridge below the summit, where spare oxygen was cached. Rob Hall spent his last night here."
+    "description": "A table-sized dome of snow on the ridge below the summit, where spare oxygen was cached. Rob Hall spent his last night here.",
+    "photo": {
+      "src": "images/places/south-summit.jpg",
+      "width": 960,
+      "height": 440,
+      "caption": "Everest's summit pyramid from the south. The South Summit is the shoulder on the ridge just right of the top.",
+      "author": "Goutam1962",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Mount_Everest_a_close_view_with_south_summit_and_yellow_band.jpg"
+    }
   },
   {
     "id": "hillary-step",
@@ -204,7 +284,17 @@
     ],
     "position": "documented",
     "positionSource": "wp-places",
-    "description": "A roughly 12 m rock step on the summit ridge. On 10 May 1996 no rope was fixed here, causing an hour-long bottleneck."
+    "description": "A roughly 12 m rock step on the summit ridge. On 10 May 1996 no rope was fixed here, causing an hour-long bottleneck.",
+    "photo": {
+      "src": "images/places/hillary-step.jpg",
+      "width": 960,
+      "height": 720,
+      "caption": "The summit ridge and the Hillary Step in 2010, much as it was in 1996. Its rock face was destroyed in the April 2015 earthquake.",
+      "author": "Debasish Biswas; derivative work by MagentaGreen",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Hillary_Step_near_Everest_top_(retouched).jpg"
+    }
   },
   {
     "id": "summit",
@@ -235,7 +325,17 @@
     "altitudes": [{ "value": 7020, "source": "wp-places" }],
     "position": "documented",
     "positionSource": "wp-places",
-    "description": "Saddle on the north (Tibetan) side, the start of the North Ridge route."
+    "description": "Saddle on the north (Tibetan) side, the start of the North Ridge route.",
+    "photo": {
+      "src": "images/places/north-col.jpg",
+      "width": 960,
+      "height": 720,
+      "caption": "The North Col, seen from Advanced Base Camp on the Tibetan side (2005).",
+      "author": "Chris Searl (Csearl at English Wikipedia)",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Everest_North_Col.jpg"
+    }
   },
   {
     "id": "northeast-ridge",

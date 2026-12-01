@@ -4,7 +4,7 @@
  * times are well-formed, and required fields are present.
  * Usage: npm run validate
  */
-import { readFile } from 'node:fs/promises';
+import { readFile, access } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -76,6 +76,13 @@ for (const e of events) {
   checkSources(w, e.sources);
   for (const a of e.accountsDiffer ?? []) checkSources(`${w} accountsDiffer`, a.sources);
   if (!e.title || !e.summary || !e.body) errors.push(`${w}: missing title, summary or body`);
+  if (e.camera) {
+    const c = e.camera;
+    if (!placeIds.has(c.target)) errors.push(`${w}: camera target "${c.target}" is not a place`);
+    if (!(c.distance >= 300 && c.distance <= 60000)) errors.push(`${w}: camera distance out of range`);
+    if (!(c.bearing >= 0 && c.bearing < 360)) errors.push(`${w}: camera bearing must be 0–359`);
+    if (!(c.polar >= 5 && c.polar <= 80)) errors.push(`${w}: camera polar angle must be 5–80`);
+  }
 }
 
 for (const l of landmarks) {
@@ -84,6 +91,21 @@ for (const l of landmarks) {
   for (const a of l.altitudes ?? []) if (!sourceIds.has(a.source)) errors.push(`${w}: unknown altitude source "${a.source}"`);
   for (const s of l.positionSources ?? []) if (!sourceIds.has(s)) errors.push(`${w}: unknown position source "${s}"`);
   if (l.positionSource && !sourceIds.has(l.positionSource)) errors.push(`${w}: unknown position source "${l.positionSource}"`);
+  if (l.photo) {
+    const ph = l.photo;
+    for (const k of ['src', 'caption', 'author', 'license', 'licenseUrl', 'source']) {
+      if (typeof ph[k] !== 'string' || !ph[k]) errors.push(`${w}: photo needs "${k}"`);
+    }
+    if (!(ph.width > 0 && ph.height > 0)) errors.push(`${w}: photo needs width and height`);
+    for (const k of ['licenseUrl', 'source']) if (ph[k] && !/^https:\/\//.test(ph[k])) errors.push(`${w}: photo ${k} must be an https URL`);
+    if (ph.src) {
+      try {
+        await access(path.join(DATA, '..', ph.src));
+      } catch {
+        errors.push(`${w}: photo file public/${ph.src} not found`);
+      }
+    }
+  }
 }
 
 for (const p of route.points) if (p.waypoint && !placeIds.has(p.waypoint)) errors.push(`route: unknown waypoint "${p.waypoint}"`);

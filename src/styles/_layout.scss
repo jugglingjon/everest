@@ -120,6 +120,18 @@
     display: none;
   }
 
+  .masthead {
+    max-width: calc(100% - 2 * var(--gutter) - 130px);
+
+    &__title {
+      font-size: 22px;
+    }
+
+    &__subtitle {
+      font-size: 11px;
+    }
+  }
+
   .credits {
     font-size: 9px;
   }

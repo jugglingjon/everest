@@ -1,7 +1,7 @@
 // Elevation under the cursor.
 .readout {
   position: absolute;
-  left: var(--gutter);
+  left: calc(var(--gutter) + 270px); // right of the camera toggle
   bottom: var(--stack-bottom);
   display: flex;
   align-items: baseline;
@@ -54,7 +54,8 @@ body[data-style='twilight'] .readout.is-deathzone .readout__alt {
 
 @media (max-width: 640px) {
   .readout {
-    bottom: calc(var(--stack-bottom) + 52px);
+    left: var(--gutter);
+    bottom: calc(var(--stack-bottom) + 44px);
     max-width: calc(100% - 2 * var(--gutter) - 56px);
     flex-wrap: wrap;
     row-gap: 0;

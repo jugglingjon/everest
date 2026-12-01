@@ -12,7 +12,7 @@ const POSITION_TEXT = {
  * Info card for a place, a climber or an event. Phase 5 will grow this into
  * the full side panel; the content model is already the same.
  */
-export function initInfoCard({ data, geo, getUnits, getTime, trackSet, markers, onClose, onSelectClimber, onSelectEvent }) {
+export function initInfoCard({ data, geo, baseUrl = '', getUnits, getTime, trackSet, markers, onClose, onSelectClimber, onSelectEvent }) {
   const el = document.getElementById('info-card');
   const content = el.querySelector('.info-card__content');
   const close = el.querySelector('.info-card__close');
@@ -48,6 +48,39 @@ export function initInfoCard({ data, geo, getUnits, getTime, trackSet, markers, 
     h('span', { class: `team-chip team-chip--${team.shape}`, style: `--team:${team.color}` }, h('span', { class: 'team-chip__shape' }), team.name);
 
   // ----- Place ---------------------------------------------------------------
+  // Freely licensed photo from Wikimedia Commons, with its credit.
+  const renderPhoto = (photo) => {
+    // Very tall or very wide frames are cropped to keep the card compact.
+    const ratio = Math.min(3.4, Math.max(1.6, photo.width / photo.height));
+    const link = (href, text) => h('a', { href, target: '_blank', rel: 'noopener' }, text);
+    return h(
+      'figure',
+      { class: 'info-card__photo', style: `--ratio:${ratio.toFixed(3)}` },
+      h('img', {
+        src: `${baseUrl}${photo.src}`,
+        alt: photo.caption,
+        width: photo.width,
+        height: photo.height,
+        loading: 'lazy',
+        decoding: 'async',
+      }),
+      h(
+        'figcaption',
+        {},
+        photo.caption,
+        h(
+          'span',
+          { class: 'info-card__credit' },
+          'Photo: ',
+          link(photo.source, photo.author),
+          ' · ',
+          link(photo.licenseUrl, photo.license),
+          ', via Wikimedia Commons',
+        ),
+      ),
+    );
+  };
+
   const renderPlace = (p) => {
     const units = getUnits();
     const values = [...new Set((p.altitudes ?? []).map((a) => a.value))];
@@ -66,6 +99,7 @@ export function initInfoCard({ data, geo, getUnits, getTime, trackSet, markers, 
     const pos = p.positionNote ?? POSITION_TEXT[p.position];
     if (pos) meta.push(h('li', {}, pos));
     return [
+      p.photo ? renderPhoto(p.photo) : null,
       h('p', { class: 'info-card__kicker' }, p.type === 'camp' ? 'Camp' : 'Place'),
       h('h2', { class: 'info-card__title' }, p.name),
       h('p', { class: 'info-card__alt' }, formatPlaceAltitude(p, units)),

@@ -12,11 +12,6 @@ export function initSettingsPanel(store, { onReset }) {
   const weather = document.getElementById('toggle-weather');
   const unitButtons = [...document.querySelectorAll('#units-options [data-units]')];
   const reset = document.getElementById('reset-view');
-  const panel = document.getElementById('settings');
-
-  // Start collapsed on small screens so the mountain gets the space.
-  if (window.matchMedia('(max-width: 640px)').matches) panel.open = false;
-
   const styleButtons = STYLE_OPTIONS.map(({ id, label, title }) => {
     const btn = document.createElement('button');
     btn.type = 'button';

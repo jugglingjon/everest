@@ -1,0 +1,162 @@
+// Narrative event card (top left) and the camera toggle (above the timeline).
+.story-card {
+  position: absolute;
+  top: calc(var(--gutter) + 76px);
+  left: var(--gutter);
+  width: 380px;
+  padding: var(--space-3) var(--space-4);
+  transition:
+    opacity 0.16s ease,
+    transform 0.16s ease;
+
+  &[hidden] {
+    display: none;
+  }
+
+  &.is-changing {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+
+  &__kicker {
+    margin: 0 0 2px;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.03em;
+    color: var(--accent);
+  }
+
+  &__title {
+    margin: 0 0 4px;
+    font-family: var(--font-display);
+    font-size: 20px;
+    font-weight: 600;
+    line-height: 1.2;
+  }
+
+  &__summary {
+    margin: 0;
+    font-size: 13px;
+  }
+
+  &__more {
+    margin-top: var(--space-2);
+    padding: 0;
+    border: 0;
+    background: none;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--accent);
+    cursor: pointer;
+
+    &::after {
+      content: ' →';
+    }
+
+    &:hover {
+      text-decoration: underline;
+    }
+
+    &[hidden] {
+      display: none;
+    }
+  }
+}
+
+.camera-mode {
+  position: absolute;
+  left: var(--gutter);
+  bottom: var(--stack-bottom);
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: 3px 3px 3px 10px;
+  border-radius: 999px;
+  background: var(--panel-bg);
+  border: 1px solid var(--panel-border);
+  box-shadow: var(--panel-shadow);
+  backdrop-filter: blur(10px);
+
+  &__label {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+  }
+
+  &__options {
+    width: 190px;
+    border-radius: 999px;
+
+    button {
+      border-radius: 999px;
+    }
+  }
+
+  &__hint {
+    position: absolute;
+    left: 0;
+    bottom: calc(100% + 6px);
+    padding: 4px 10px;
+    border-radius: 6px;
+    background: var(--control-bg-active);
+    color: var(--control-ink-active);
+    font-size: 12px;
+    white-space: nowrap;
+    opacity: 0;
+    transform: translateY(4px);
+    transition:
+      opacity 0.2s,
+      transform 0.2s;
+    pointer-events: none;
+  }
+
+  &.show-hint &__hint {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+// The full card replaces the story card while it is open ("Read more", a place or a person).
+.info-card:not([hidden]) ~ .story-card {
+  display: none;
+}
+
+// The latest-event caption duplicates the story card in narrative mode.
+body[data-camera='narrative'] .timeline__event {
+  display: none;
+}
+
+@media (max-width: 640px) {
+  .story-card {
+    top: calc(var(--gutter) + 64px);
+    right: var(--gutter);
+    width: auto;
+    padding: var(--space-2) var(--space-3);
+
+    &__title {
+      font-size: 17px;
+    }
+
+    &__summary {
+      font-size: 12px;
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    &__more {
+      margin-top: 4px;
+    }
+  }
+
+  .camera-mode__label {
+    display: none;
+  }
+
+  .camera-mode {
+    padding: 3px;
+  }
+}
