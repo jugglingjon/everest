@@ -1,5 +1,6 @@
 import { formatAltitude, formatPlaceAltitude } from '../units.js';
 import { formatWhen, formatTime, formatDay } from '../time.js';
+import { createStepNav } from './stepNav.js';
 
 const POSITION_TEXT = {
   documented: 'Position from published coordinates.',
@@ -12,7 +13,7 @@ const POSITION_TEXT = {
  * Info card for a place, a climber or an event. Phase 5 will grow this into
  * the full side panel; the content model is already the same.
  */
-export function initInfoCard({ data, geo, baseUrl = '', getUnits, getTime, trackSet, markers, onClose, onSelectClimber, onSelectEvent, onMoment, makeLink, timeRange = [-Infinity, Infinity], eventNumber, eventCount, onSelectPlace }) {
+export function initInfoCard({ data, geo, baseUrl = '', getUnits, getTime, trackSet, markers, onClose, onSelectClimber, onSelectEvent, onMoment, makeLink, timeRange = [-Infinity, Infinity], eventNumber, eventCount, onSelectPlace, onStep }) {
   const el = document.getElementById('info-card');
   const content = el.querySelector('.info-card__content');
   const close = el.querySelector('.info-card__close');
@@ -27,6 +28,9 @@ export function initInfoCard({ data, geo, baseUrl = '', getUnits, getTime, track
   const named = data.landmarks.filter((l) => l.name);
   const placeXZ = Object.fromEntries(named.map((l) => [l.id, geo.toLocal(l.lat, l.lon)]));
   let current = null;
+  // Previous / Next at the foot of the event view (kept visible while scrolling).
+  const nav = onStep ? createStepNav((dir) => onStep(dir), { className: 'info-card__nav' }) : null;
+  let steps = [null, null, {}];
 
   // Small DOM helper: h('p', { class: 'x' }, 'text', childNode, …)
   const h = (tag, attrs = {}, ...children) => {
@@ -290,6 +294,7 @@ export function initInfoCard({ data, geo, baseUrl = '', getUnits, getTime, track
       ),
       sourcesLine(e.sources),
       shareButton('event', e),
+      nav?.el,
     ];
   };
 
@@ -300,6 +305,7 @@ export function initInfoCard({ data, geo, baseUrl = '', getUnits, getTime, track
     content.replaceChildren(...nodes.filter(Boolean));
     el.dataset.type = type;
     if (type === 'climber') markCurrentMoment();
+    nav?.update(...steps);
   };
 
   close.addEventListener('click', () => {
@@ -337,6 +343,11 @@ export function initInfoCard({ data, geo, baseUrl = '', getUnits, getTime, track
     },
     get current() {
       return current;
+    },
+    /** Events the Previous / Next buttons in the event view go to. */
+    setSteps(prev, next, opts = {}) {
+      steps = [prev, next, opts];
+      nav?.update(prev, next, opts);
     },
   };
 }

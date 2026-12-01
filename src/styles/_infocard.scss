@@ -179,6 +179,19 @@
     color: inherit;
   }
 
+  // Previous / Next pinned to the bottom of the card while its text scrolls.
+  &__nav {
+    position: sticky;
+    bottom: calc(-1 * var(--space-3));
+    justify-content: flex-end;
+    margin: var(--space-3) calc(-1 * var(--space-4)) calc(-1 * var(--space-3));
+    padding: var(--space-2) var(--space-4);
+    border-top: 1px solid var(--panel-border);
+    background: var(--panel-solid);
+    // Fade the text out just above the bar as it scrolls under.
+    box-shadow: 0 -14px 12px -6px var(--panel-solid);
+  }
+
   &__share {
     margin-top: var(--space-2);
     padding: 0;

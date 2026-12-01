@@ -266,6 +266,7 @@ async function init() {
     eventNumber: (event) => eventNumber[event.id] ?? null,
     eventCount: storyEvents.length,
     onSelectPlace: (id) => placeById[id] && selectPlace(placeById[id]),
+    onStep: (dir) => stepEvent(dir),
     timeRange: [TIME_START, TIME_END],
     makeLink: (type, item) => `${location.origin}${location.pathname}${location.search}#${type}=${encodeURIComponent(item.id)}&t=${toNptIso(clock.get())}`,
   });
@@ -275,7 +276,11 @@ async function init() {
   // --- Narrative camera UI -------------------------------------------------------
   const resetButton = document.getElementById('reset-view');
   let narrativePose = null; // last pose sent to the camera
-  const storyCard = initStoryCard({ onReadMore: (event) => info.showEvent(event), eventNumber: (event) => eventNumber[event.id] ?? null });
+  const storyCard = initStoryCard({
+    onReadMore: (event) => info.showEvent(event),
+    eventNumber: (event) => eventNumber[event.id] ?? null,
+    onStep: (dir) => stepEvent(dir),
+  });
   cameraMode = initCameraMode(store, { followTarget: () => (followable(focusId) ? climberById[focusId] : null) });
   const dropPanels = initDropPanels();
   teams = initTeamsPanel({ data, trackSet, onSelect: selectClimber, closePanel: () => dropPanels.close('teams') });
@@ -439,9 +444,19 @@ async function init() {
   };
   const timeline = initTimeline({ clock, events: data.events, onEventSelect: selectEvent, onStep: stepEvent });
   const weatherChip = document.querySelector('.timeline__weather');
+  let storyShotId = null; // event the story card is showing
   const onTime = (t) => {
     updateLook();
-    storyCard.update(narrative.currentAt(t));
+    // The story card shows the event the narrative is at; an expanded card
+    // that was showing the story's event moves on with it.
+    const shot = narrative.currentAt(t);
+    storyCard.update(shot);
+    const shotId = shot?.event.id ?? null;
+    if (shotId !== storyShotId) {
+      const shown = info.current?.type === 'event' ? info.current.item.id : null;
+      if (shot && isNarrative() && shown && shown === storyShotId) info.showEvent(shot.event);
+      storyShotId = shotId;
+    }
     const label = stormNow.intensity > 0.05 ? stormNow.key?.label : null;
     weatherChip.hidden = !label;
     if (label) {
@@ -453,6 +468,9 @@ async function init() {
     eventPins.setTime(t);
     const { prev, next } = neighbours(timeline.travelTarget ?? t);
     timeline.setSteps(prev?.event, next?.event);
+    const start = !prev && t < storyEvents[0].at;
+    storyCard.setSteps(prev?.event, next?.event, { start });
+    info.setSteps(prev?.event, next?.event, { start });
     info.refreshTime();
     overlaysDirty = true;
     needsRender = true;
