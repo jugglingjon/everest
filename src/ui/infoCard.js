@@ -12,7 +12,7 @@ const POSITION_TEXT = {
  * Info card for a place, a climber or an event. Phase 5 will grow this into
  * the full side panel; the content model is already the same.
  */
-export function initInfoCard({ data, geo, baseUrl = '', getUnits, getTime, trackSet, markers, onClose, onSelectClimber, onSelectEvent }) {
+export function initInfoCard({ data, geo, baseUrl = '', getUnits, getTime, trackSet, markers, onClose, onSelectClimber, onSelectEvent, onMoment, makeLink, timeRange = [-Infinity, Infinity] }) {
   const el = document.getElementById('info-card');
   const content = el.querySelector('.info-card__content');
   const close = el.querySelector('.info-card__close');
@@ -43,6 +43,32 @@ export function initInfoCard({ data, geo, baseUrl = '', getUnits, getTime, track
   };
   const sourcesLine = (ids) =>
     ids?.length ? h('p', { class: 'info-card__sources' }, `Sources: ${ids.map(sourceName).join(' · ')}`) : null;
+
+  // "Copy link" for sharing this card at the current time (e.g. in a classroom).
+  const shareButton = (type, item) =>
+    makeLink
+      ? h(
+          'button',
+          {
+            type: 'button',
+            class: 'info-card__share',
+            onclick: async (ev) => {
+              const btn = ev.currentTarget;
+              const url = makeLink(type, item);
+              try {
+                await navigator.clipboard.writeText(url);
+                btn.textContent = 'Link copied';
+              } catch {
+                history.replaceState(null, '', url);
+                btn.textContent = 'Link is in the address bar';
+              }
+              clearTimeout(btn._t);
+              btn._t = setTimeout(() => (btn.textContent = 'Copy link to this moment'), 2500);
+            },
+          },
+          'Copy link to this moment',
+        )
+      : null;
 
   const teamChip = (team) =>
     h('span', { class: `team-chip team-chip--${team.shape}`, style: `--team:${team.color}` }, h('span', { class: 'team-chip__shape' }), team.name);
@@ -105,6 +131,7 @@ export function initInfoCard({ data, geo, baseUrl = '', getUnits, getTime, track
       h('p', { class: 'info-card__alt' }, formatPlaceAltitude(p, units)),
       p.description ? h('p', { class: 'info-card__body' }, p.description) : null,
       meta.length ? h('ul', { class: 'info-card__meta' }, meta) : null,
+      shareButton('place', p),
     ];
   };
 
@@ -143,6 +170,49 @@ export function initInfoCard({ data, geo, baseUrl = '', getUnits, getTime, track
     return parts.join(' · ');
   };
 
+  // Events this person was part of, in time order; clicking one jumps the clock there.
+  const momentsOf = (id) =>
+    data.events.filter((e) => e.climbers?.includes(id)).sort((a, b) => Date.parse(a.time) - Date.parse(b.time));
+  const renderMoments = (c) => {
+    const moments = momentsOf(c.id);
+    if (!moments.length) return null;
+    return h(
+      'div',
+      { class: 'info-card__moments' },
+      h('h3', { class: 'info-card__subhead' }, 'Key moments'),
+      h(
+        'ol',
+        {},
+        moments.map((e) => {
+          const ms = Date.parse(e.time);
+          const time = h('span', { class: 'moment__time' }, `${formatDay(ms)} · ${formatTime(ms)}`);
+          // Moments outside the timeline (e.g. arriving in April) are listed but can't be jumped to.
+          const outside = ms < timeRange[0] ? 'before the timeline' : ms > timeRange[1] ? 'after the timeline' : null;
+          if (outside) {
+            return h('li', {}, h('div', { class: 'moment is-outside', title: e.summary }, time, h('span', { class: 'moment__title' }, e.title, h('span', { class: 'moment__note' }, ` · ${outside}`))));
+          }
+          return h(
+            'li',
+            {},
+            h(
+              'button',
+              { type: 'button', class: 'moment', 'data-time': String(ms), title: e.summary, onclick: () => onMoment?.(e) },
+              time,
+              h('span', { class: 'moment__title' }, e.title),
+            ),
+          );
+        }),
+      ),
+    );
+  };
+  const markCurrentMoment = () => {
+    const now = getTime();
+    const buttons = [...content.querySelectorAll('button.moment')];
+    let current = null;
+    for (const b of buttons) if (Number(b.dataset.time) <= now) current = b;
+    for (const b of buttons) b.classList.toggle('is-current', b === current);
+  };
+
   const renderClimber = (c) => {
     const team = teamById[c.team];
     const facts = [c.role, c.nationality, c.ageIn1996 ? `${c.ageIn1996} in 1996` : null].filter(Boolean).join(' · ');
@@ -153,7 +223,9 @@ export function initInfoCard({ data, geo, baseUrl = '', getUnits, getTime, track
       h('p', { class: `info-card__outcome${c.fate === 'died' ? ' is-died' : ''}` }, outcomeLine(c)),
       h('p', { class: 'info-card__now', 'data-now': c.id }, whereNow(c.id)),
       h('p', { class: 'info-card__body' }, c.bio),
+      renderMoments(c),
       sourcesLine(c.sources),
+      shareButton('climber', c),
     ];
   };
 
@@ -193,6 +265,7 @@ export function initInfoCard({ data, geo, baseUrl = '', getUnits, getTime, track
         h('div', { class: 'info-card__differ' }, h('strong', {}, 'Where accounts differ: '), a.note, ` (${a.sources.map(sourceName).join(' · ')})`),
       ),
       sourcesLine(e.sources),
+      shareButton('event', e),
     ];
   };
 
@@ -202,6 +275,7 @@ export function initInfoCard({ data, geo, baseUrl = '', getUnits, getTime, track
     const nodes = type === 'place' ? renderPlace(item) : type === 'climber' ? renderClimber(item) : renderEvent(item);
     content.replaceChildren(...nodes.filter(Boolean));
     el.dataset.type = type;
+    if (type === 'climber') markCurrentMoment();
   };
 
   close.addEventListener('click', () => {
@@ -235,6 +309,7 @@ export function initInfoCard({ data, geo, baseUrl = '', getUnits, getTime, track
       if (current?.type !== 'climber') return;
       const n = content.querySelector('.info-card__now');
       if (n) n.textContent = whereNow(current.item.id);
+      markCurrentMoment();
     },
     get current() {
       return current;

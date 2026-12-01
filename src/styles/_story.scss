@@ -86,7 +86,7 @@
   }
 
   &__options {
-    width: 190px;
+    width: 270px;
     border-radius: 999px;
 
     button {
@@ -158,5 +158,9 @@ body[data-camera='narrative'] .timeline__event {
 
   .camera-mode {
     padding: 3px;
+  }
+
+  .camera-mode__options {
+    width: min(250px, calc(100vw - 2 * var(--gutter) - 56px));
   }
 }

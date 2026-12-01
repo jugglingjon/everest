@@ -35,6 +35,13 @@ export function createCameraRig(camera, domElement, geo) {
   controls.dollySpeed = 0.6;
   controls.truckSpeed = 1.6;
 
+  // Default inputs, restored in Free Look (Follow mode turns panning off).
+  const defaultInput = {
+    right: controls.mouseButtons.right,
+    two: controls.touches.two,
+    three: controls.touches.three,
+  };
+
   let exaggeration = 1;
   let lastFlyDistance = null;
   let quickTimer = null;
@@ -80,14 +87,17 @@ export function createCameraRig(camera, domElement, geo) {
     /** The default overview pose ({ target, position }). */
     homePose: home,
     /**
-     * Lock or unlock user camera input. While locked (narrative camera) the
-     * camera glides more slowly between the poses it is given.
+     * Camera mode:
+     * - 'narrative': no user input; the camera glides slowly between the poses
+     *   it is given. `quick` makes the first move a fast catch-up (e.g. when
+     *   returning from Free Look).
+     * - 'follow': rotate and zoom around a climber; panning is off because the
+     *   look-at point stays on them (see follow()).
+     * - 'free': full orbit, zoom and pan.
      */
-    /**
-     * Hand the camera to the narrative (locked) or back to the user. `quick`
-     * makes the first move a fast catch-up, e.g. when returning from Free Look.
-     */
-    setLocked(locked, { quick = false } = {}) {
+    setMode(mode, { quick = false } = {}) {
+      const locked = mode === 'narrative';
+      const follow = mode === 'follow';
       controls.enabled = !locked;
       clearTimeout(quickTimer);
       controls.smoothTime = locked ? (quick ? 0.25 : 0.8) : 0.22;
@@ -97,6 +107,16 @@ export function createCameraRig(camera, domElement, geo) {
         }, 1400);
       }
       if (locked) controls.setFocalOffset(0, 0, 0, true);
+      const { ACTION } = CameraControls;
+      controls.mouseButtons.right = follow ? ACTION.NONE : defaultInput.right;
+      controls.touches.two = follow ? ACTION.TOUCH_DOLLY : defaultInput.two;
+      controls.touches.three = follow ? ACTION.NONE : defaultInput.three;
+      // Zooming towards the cursor would move the look-at point off the climber.
+      controls.dollyToCursor = !follow;
+    },
+    /** Keep the current viewing angle and distance, and move the look-at point to `point`. */
+    follow(point, animate = true) {
+      return controls.moveTo(point.x, point.y, point.z, animate);
     },
     /** Move to a pose; with `animate` the camera glides there (smoothed). */
     lookAt(position, target, animate = true) {
@@ -107,13 +127,6 @@ export function createCameraRig(camera, domElement, geo) {
       return controls.setLookAt(position.x, position.y, position.z, target.x, target.y, target.z, animate);
     },
     /**
-     * Glide to look at `target` from about `distance` metres. Starts from the
-     * current viewing direction and, if terrain would hide the target, tries
-     * other angles (steeper, then rotated) until it finds a clear view.
-     * `isBlocked(from, to)` is the picker's line-of-sight test.
-     * Instant when the user prefers reduced motion.
-     */
-    /**
      * Shift the view so the look-at point appears higher on screen (0 = centre,
      * 0.5 = halfway to the top). Used on phones when a card covers the bottom.
      */
@@ -122,6 +135,13 @@ export function createCameraRig(camera, domElement, geo) {
       const half = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) * d;
       controls.setFocalOffset(0, fraction * half, 0, true);
     },
+    /**
+     * Glide to look at `target` from about `distance` metres. Starts from the
+     * current viewing direction and, if terrain would hide the target, tries
+     * other angles (steeper, then rotated) until it finds a clear view.
+     * `isBlocked(from, to)` is the picker's line-of-sight test.
+     * Instant when the user prefers reduced motion.
+     */
     flyTo(target, distance = 3500, isBlocked = null) {
       // Narrow (portrait) screens stand further back to keep some context.
       distance *= THREE.MathUtils.clamp(1.4 / camera.aspect, 1, 1.9);

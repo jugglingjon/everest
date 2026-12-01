@@ -22,6 +22,9 @@ import { initTimeline, TIME_START, TIME_END } from './ui/timeline.js';
 import { createNarrativeCamera } from './scene/narrativeCamera.js';
 import { initStoryCard } from './ui/storyCard.js';
 import { initCameraMode } from './ui/cameraMode.js';
+import { initTeamsPanel } from './ui/teamsPanel.js';
+import { initDropPanels } from './ui/dropPanels.js';
+import { toNptIso, parseNpt } from './time.js';
 
 const BASE = import.meta.env.BASE_URL;
 
@@ -141,6 +144,15 @@ async function init() {
 
   // --- Selection (climber / place / event) -----------------------------------
   let focusId = null;
+  let teams = null; // panels created further down
+  let cameraMode = null;
+  // Follow camera: the mode to return to when nobody is selected any more, and
+  // the last point the camera was moved to (null = fly to the person first).
+  let followReturn = 'narrative';
+  let followPoint = null;
+  const climberById = Object.fromEntries(data.climbers.map((c) => [c.id, c]));
+  /** Only people with documented movements appear on the mountain and can be followed. */
+  const followable = (id) => !!id && !!trackSet.byId[id];
   const phone = window.matchMedia('(max-width: 640px)');
   // On phones the card covers the lower half, so frame targets higher up.
   const frameForCard = () => rig.setScreenShift(phone.matches ? 0.62 : 0);
@@ -148,8 +160,12 @@ async function init() {
     focusId = id;
     paths.setFocus(id);
     markers.setFocus(id);
+    teams?.setSelected(id);
+    cameraMode?.refresh();
     overlaysDirty = true;
     needsRender = true;
+    // Follow needs someone to follow.
+    if (store.get().camera === 'follow' && !followable(id)) store.set({ camera: followReturn });
   };
   const scenePoint = (lat, lon, lift = 40) => {
     const { x, z } = geo.toLocal(lat, lon);
@@ -157,14 +173,15 @@ async function init() {
   };
   const placeById = Object.fromEntries(data.landmarks.map((l) => [l.id, l]));
 
+  // Choosing a person (in Teams, on the map or in a card) follows them with the
+  // camera, from whichever mode was on; closing their card goes back to it.
   const selectClimber = (id) => {
+    if (!climberById[id]) return;
     setFocus(id);
     info.showClimber(id);
-    const p = markers.worldPositionOf(id);
-    if (p && !isNarrative()) {
-      rig.flyTo(p, 2600, picker.isBlocked);
-      frameForCard();
-    }
+    if (!followable(id)) return;
+    followPoint = null; // the render loop flies to them
+    store.set({ camera: 'follow' });
   };
   const selectPlace = (place) => {
     setFocus(null);
@@ -198,8 +215,8 @@ async function init() {
     overlay: document.getElementById('cluster-layer'),
     onSelect: selectClimber,
     onClusterSelect: (center) => {
-      if (isNarrative()) {
-        cameraMode.flashHint('Switch to Free Look to zoom in');
+      if (store.get().camera !== 'free') {
+        cameraMode.flashHint('Switch to Free Look to zoom in, or choose a name');
         return;
       }
       const d = camera.position.distanceTo(center);
@@ -222,6 +239,10 @@ async function init() {
     },
     onSelectClimber: selectClimber,
     onSelectEvent: selectEvent,
+    // Key moments jump the clock and keep following the person.
+    onMoment: (event) => clock.set(isNarrative() ? narrative.timeOf(event.id) ?? Date.parse(event.time) : Date.parse(event.time)),
+    timeRange: [TIME_START, TIME_END],
+    makeLink: (type, item) => `${location.origin}${location.pathname}${location.search}#${type}=${encodeURIComponent(item.id)}&t=${toNptIso(clock.get())}`,
   });
 
   const readout = initReadout({ picker, geo, domElement: renderer.domElement, getUnits: () => store.get().units });
@@ -230,7 +251,9 @@ async function init() {
   const resetButton = document.getElementById('reset-view');
   let narrativePose = null; // last pose sent to the camera
   const storyCard = initStoryCard({ onReadMore: (event) => info.showEvent(event) });
-  const cameraMode = initCameraMode(store);
+  cameraMode = initCameraMode(store, { followTarget: () => (followable(focusId) ? climberById[focusId] : null) });
+  const dropPanels = initDropPanels();
+  teams = initTeamsPanel({ data, trackSet, onSelect: selectClimber, closePanel: () => dropPanels.close('teams') });
   renderer.domElement.addEventListener('pointerdown', () => {
     if (isNarrative()) cameraMode.flashHint('Switch to Free Look to move the camera');
   });
@@ -311,17 +334,25 @@ async function init() {
   const applyState = (s, prev = {}) => {
     if (s.style !== prev.style || s.weather !== prev.weather) updateLook(true);
     if (s.camera !== prev.camera) {
-      const on = s.camera === 'narrative';
-      document.body.dataset.camera = s.camera;
-      // Returning from Free Look: catch up quickly with where the story's camera is now.
-      rig.setLocked(on, { quick: on && Boolean(prev.camera) });
+      const mode = s.camera;
+      const on = mode === 'narrative';
+      document.body.dataset.camera = mode;
+      // Returning to the narrative: catch up quickly with where the story's camera is now.
+      rig.setMode(mode, { quick: on && Boolean(prev.camera) });
       storyCard.setVisible(on);
-      resetButton.disabled = on;
-      resetButton.title = on ? 'Switch to Free Look to move the camera' : '';
-      hint.textContent = on
-        ? 'Press play to follow the story · Switch the camera to Free Look to explore'
-        : 'Drag to rotate · Scroll or pinch to zoom · Right-drag or two fingers to pan';
+      resetButton.disabled = mode !== 'free';
+      resetButton.title = mode === 'free' ? '' : 'Switch to Free Look to move the camera freely';
+      hint.textContent =
+        mode === 'narrative'
+          ? 'Press play to follow the story · Switch the camera to Free Look to explore'
+          : mode === 'follow'
+            ? 'Drag to rotate around them · Scroll or pinch to zoom · Press play to follow their climb'
+            : 'Drag to rotate · Scroll or pinch to zoom · Right-drag or two fingers to pan';
       if (on && prev.camera) narrativePose = null;
+      if (mode === 'follow') {
+        followPoint = null;
+        if (prev.camera) followReturn = prev.camera; // where closing the person's card returns to
+      }
     }
     if (s.exaggeration !== prev.exaggeration) {
       terrain.setExaggeration(s.exaggeration);
@@ -395,7 +426,7 @@ async function init() {
   new ResizeObserver(resize).observe(viewport);
 
   // UI panels that labels should not sit underneath.
-  const obstacleEls = ['.masthead', '#settings', '#compass', '#info-card', '#timeline', '#story-card', '#camera-mode'].map((q) =>
+  const obstacleEls = ['.masthead', '#settings', '#teams', '#toolbar', '#info-card', '#timeline', '#story-card', '#camera-mode'].map((q) =>
     document.querySelector(q),
   );
   const uiObstacles = () =>
@@ -414,13 +445,25 @@ async function init() {
     const delta = Math.min(0.1, (now - last) / 1000);
     last = now;
     timeline.tick(delta);
-    if (isNarrative()) {
+    const mode = store.get().camera;
+    if (mode === 'narrative') {
       // The narrative camera is a function of story time; nudge the camera
       // towards it whenever it changes (camera-controls smooths the motion).
       const pose = narrative.poseAt(clock.get());
       if (!narrativePose || pose.position.distanceToSquared(narrativePose.position) > 1 || pose.target.distanceToSquared(narrativePose.target) > 1) {
         rig.lookAt(pose.position, pose.target, !reducedMotion);
         narrativePose = pose;
+      }
+    } else if (mode === 'follow' && focusId) {
+      // Keep the followed person at the centre; the user can still orbit and zoom.
+      const p = markers.positionAt(focusId, clock.get());
+      if (p && !followPoint) {
+        rig.flyTo(p, 2600, picker.isBlocked);
+        frameForCard();
+        followPoint = p;
+      } else if (p && p.distanceToSquared(followPoint) > 1) {
+        rig.follow(p, !reducedMotion);
+        followPoint = p;
       }
     }
     const moved = rig.controls.update(delta);
@@ -458,9 +501,26 @@ async function init() {
   picker.build().then(() => {
     narrative.refine(picker.isBlocked);
     narrativePose = null;
+    followPoint = null; // re-frame the followed person now that line of sight can be checked
     overlaysDirty = true;
     needsRender = true;
   });
+
+  // --- Links: #climber=rob-hall&t=1996-05-10T14:00 (also event=, place=, camera=) ---
+  const applyHash = () => {
+    const params = new URLSearchParams(location.hash.slice(1));
+    const t = parseNpt(params.get('t'));
+    const camera = params.get('camera');
+    if (camera === 'narrative' || camera === 'free') store.set({ camera });
+    const event = data.events.find((e) => e.id === params.get('event'));
+    const place = placeById[params.get('place')];
+    if (climberById[params.get('climber')]) selectClimber(params.get('climber'));
+    else if (event) selectEvent(event);
+    else if (place) selectPlace(place);
+    if (Number.isFinite(t)) clock.set(Math.min(TIME_END, Math.max(TIME_START, t)));
+  };
+  applyHash();
+  window.addEventListener('hashchange', applyHash);
 
   // Authoring tools: open with ?author=1
   if (authorMode) {
@@ -475,7 +535,7 @@ async function init() {
   }
 
   // Handle for debugging and automated screenshots.
-  window.__everest = { store, clock, rig, renderer, scene, camera, geo, route, picker, labels, trackSet, narrative, info, data, selectClimber, selectEvent, selectPlace };
+  window.__everest = { store, clock, rig, renderer, scene, camera, geo, route, picker, labels, trackSet, narrative, info, data, teams, markers, selectClimber, selectEvent, selectPlace };
 }
 
 init().catch((err) => {

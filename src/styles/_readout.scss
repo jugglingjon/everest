@@ -1,7 +1,7 @@
 // Elevation under the cursor.
 .readout {
   position: absolute;
-  left: calc(var(--gutter) + 270px); // right of the camera toggle
+  left: calc(var(--gutter) + 360px); // right of the camera toggle
   bottom: var(--stack-bottom);
   display: flex;
   align-items: baseline;

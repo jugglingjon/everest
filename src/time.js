@@ -34,3 +34,15 @@ export function nptMidnight(ms) {
   const d = npt(ms);
   return Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate()) - NPT_OFFSET;
 }
+
+/** "1996-05-10T14:32" in Nepal time (for links). */
+export function toNptIso(ms) {
+  const d = npt(ms);
+  return `${d.getUTCFullYear()}-${pad(d.getUTCMonth() + 1)}-${pad(d.getUTCDate())}T${pad(d.getUTCHours())}:${pad(d.getUTCMinutes())}`;
+}
+
+/** Parse "1996-05-10T14:32" (Nepal time unless an offset is given); NaN if invalid. */
+export function parseNpt(text) {
+  if (!/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}/.test(text ?? '')) return NaN;
+  return Date.parse(/[+-]\d{2}:\d{2}$|Z$/.test(text) ? text : `${text}+05:45`);
+}

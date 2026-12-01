@@ -43,7 +43,13 @@ See [PLAN.md](PLAN.md) for the full development plan.
 - Ten camps and landmarks have a freely licensed photo from Wikimedia Commons. The place card shows it with a caption and a credit line linking to the author, licence and source (see Credits).
 - View settings now start collapsed.
 
-**Next:** Phase 5 (3D event hotspots and the full info panel), then Phase 6 (team menus).
+**Phase 6 (team menus and focus mode): done.**
+- A *Teams* button (top right, next to *View settings*) opens the roster: one section per team with its colour, shape and a short description, and everyone grouped by role (guides, clients, climbing Sherpas, Base Camp; other expeditions by expedition). Outcome badges show who reached the summit, turned back or died. Filters narrow the list to each group.
+- Choosing a name (in Teams, on the mountain or in an event card) focuses on that person: their path is highlighted, everyone else fades, and their card opens with their bio, where they are at the current time, and *Key moments*. Clicking a key moment moves the clock there.
+- *Follow* is a third camera mode next to Narrative and Free Look. Choosing a person switches to it: the camera keeps them at the centre as time moves, and you can still rotate and zoom around them. Closing their card returns to the previous camera mode. Thirteen climbing Sherpas whose movements are not documented have bios but are not shown on the mountain, so they cannot be followed.
+- Links: *Copy link to this moment* in any card gives a link such as `#climber=rob-hall&t=1996-05-10T14:00` (also `event=` and `place=`) that opens the same person, event or place at the same time.
+
+**Next:** the rest of Phase 5 (clickable event markers in 3D, previous/next event buttons, a fuller side panel), then Phase 7 (polish: intro and content note, keyboard access, text timeline, performance).
 
 ## Develop
 
@@ -83,7 +89,7 @@ src/sky.js              sun position, daylight and storm intensity over time
 src/scene/              terrain, lights, camera rig, narrative camera, route, map labels,
                         picking (BVH), climber paths, climber markers, weather effects
 src/ui/                 settings, elevation readout, info card, timeline,
-                        story card, camera toggle
+                        story card, camera toggle, teams panel, toolbar panels
 src/author/             authoring mode (?author=1)
 src/styles/             SCSS (tokens, layout, panels, labels, readout, place card)
 public/images/places/   place photos (Wikimedia Commons, see Credits)

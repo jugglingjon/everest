@@ -28,12 +28,34 @@
         <p class="masthead__subtitle">The May 1996 disaster on the South Col route</p>
       </header>
 
-      <div class="compass" id="compass" aria-hidden="true">
-        <div class="compass__needle"><span>N</span></div>
+      <div class="toolbar" id="toolbar">
+        <div class="compass" id="compass" aria-hidden="true">
+          <div class="compass__needle"><span>N</span></div>
+        </div>
+        <button type="button" class="toolbar__button" id="teams-button" aria-expanded="false" aria-controls="teams">
+          <span class="teams__shapes" aria-hidden="true">
+            <span class="shape shape--circle" style="--team: var(--team-ac)"></span>
+            <span class="shape shape--diamond" style="--team: var(--team-mm)"></span>
+            <span class="shape shape--square" style="--team: var(--team-other)"></span>
+          </span>
+          Teams
+        </button>
+        <button type="button" class="toolbar__button" id="settings-button" aria-expanded="false" aria-controls="settings">
+          <svg class="toolbar__icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+            <path d="M4 7h10M18 7h2M4 17h4M12 17h8" />
+            <circle cx="16" cy="7" r="2" />
+            <circle cx="10" cy="17" r="2" />
+          </svg>
+          <span class="toolbar__label">View settings</span>
+        </button>
       </div>
 
-      <details class="panel settings" id="settings">
-        <summary class="panel__title">View settings</summary>
+      <section class="panel drop-panel teams" id="teams" aria-label="Teams and people" hidden>
+        <div class="segmented segmented--4 teams__filters" role="group" aria-label="Show people who"></div>
+        <div class="teams__list"></div>
+      </section>
+
+      <section class="panel drop-panel settings" id="settings" aria-label="View settings" hidden>
         <div class="settings__body">
 
         <fieldset class="field">
@@ -79,7 +101,7 @@
 
         <button type="button" class="button" id="reset-view">Reset view</button>
         </div>
-      </details>
+      </section>
 
       <div class="readout" id="readout" aria-live="off">
         <span class="readout__label">Elevation</span>
@@ -102,8 +124,9 @@
 
       <div class="camera-mode" id="camera-mode" role="group" aria-label="Camera">
         <span class="camera-mode__label" aria-hidden="true">Camera</span>
-        <div class="segmented segmented--2 camera-mode__options">
+        <div class="segmented camera-mode__options">
           <button type="button" data-camera="narrative" aria-pressed="true" title="The camera follows the story">Narrative</button>
+          <button type="button" data-camera="follow" aria-pressed="false">Follow</button>
           <button type="button" data-camera="free" aria-pressed="false" title="Rotate, zoom and pan yourself">Free Look</button>
         </div>
         <span class="camera-mode__hint" role="status" aria-live="polite"></span>

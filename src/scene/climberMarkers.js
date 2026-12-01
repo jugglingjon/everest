@@ -173,6 +173,13 @@ export function createClimberMarkers(geo, trackSet, { overlay, onSelect, onClust
     setExaggeration(v) {
       exaggeration = v;
     },
+    /** Where a climber's marker is at `time` (null when not on the mountain). */
+    positionAt(id, time) {
+      const it = items.find((i) => i.track.id === id);
+      const s = it && trackSet.stateAt(it.track, time);
+      if (!s || s.status === 'evacuated') return null;
+      return new THREE.Vector3(s.x + it.track.offset.x, (s.y - geo.baseElevation + LIFT) * exaggeration, s.z + it.track.offset.z);
+    },
     /** Current world position of a climber's marker (for camera focus). */
     worldPositionOf(id) {
       const it = items.find((i) => i.track.id === id);
