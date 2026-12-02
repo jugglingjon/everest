@@ -9,7 +9,7 @@ const brokenAnchors = (page) =>
       .filter((href) => href.length > 1 && !document.getElementById(href.slice(1))),
   );
 
-test('text timeline tells the whole story @phone', async ({ page }, testInfo) => {
+test('text timeline tells the whole story @mobile', async ({ page }, testInfo) => {
   const problems = watchProblems(page);
   await page.goto('./timeline.html');
   const json = async (file) => (await page.request.get(`./data/${file}.json`)).json();
@@ -28,7 +28,7 @@ test('text timeline tells the whole story @phone', async ({ page }, testInfo) =>
   noProblems(problems);
 });
 
-test('sources and credits page credits every photograph @phone', async ({ page }, testInfo) => {
+test('sources and credits page credits every photograph @mobile', async ({ page }, testInfo) => {
   const problems = watchProblems(page);
   await page.goto('./credits.html');
   const landmarks = await (await page.request.get('./data/landmarks.json')).json();

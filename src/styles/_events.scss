@@ -104,10 +104,18 @@
     pointer-events: none;
   }
 
-  &:hover &__teaser,
+  // The preview shows on hover (mouse) or keyboard focus, not on touch, where
+  // revealing content on tap would make iPads need a second tap to open the event.
   &:focus-visible &__teaser {
     opacity: 1;
     transform: translate(-50%, 0);
+  }
+
+  @media (hover: hover) {
+    &:hover &__teaser {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
   }
 
   &__when {

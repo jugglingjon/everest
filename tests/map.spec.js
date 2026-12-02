@@ -5,7 +5,7 @@ import { openMap, idle, eventTitle, snapshot, noProblems, watchProblems } from '
 const storyTitle = (page) => page.locator('#story-card-title');
 const cardTitle = (page) => page.locator('#info-card-title');
 
-test('first visit: intro and content note, then the story @phone', async ({ page }, testInfo) => {
+test('first visit: intro and content note, then the story @mobile', async ({ page }, testInfo) => {
   const problems = await openMap(page, { intro: true });
   const intro = page.locator('#intro');
   await expect(intro).toBeVisible();
@@ -20,7 +20,7 @@ test('first visit: intro and content note, then the story @phone', async ({ page
   noProblems(problems);
 });
 
-test('Previous and Next step through the story', async ({ page }) => {
+test('Previous and Next step through the story @mobile', async ({ page }) => {
   const problems = await openMap(page);
   const next = page.locator('.story-card__nav .step-nav__btn--next');
   await expect(next).toHaveText(/Start/);
@@ -62,12 +62,17 @@ test('Read more opens the event card, which follows the story; Escape returns fo
   noProblems(problems);
 });
 
-test('choosing a person in Teams follows them @phone', async ({ page }, testInfo) => {
+test('choosing a person in Teams follows them @mobile', async ({ page }, testInfo) => {
   const problems = await openMap(page);
   await page.locator('#teams-button').click();
+  // On phones the open panel covers the story card, so it must be solid.
+  if (page.viewportSize().width <= 640) {
+    const bg = await page.locator('#teams').evaluate((el) => getComputedStyle(el).backgroundColor);
+    expect(bg).toMatch(/^rgb\(/);
+  }
   await page.locator('.teams .person[data-id="rob-hall"]').click();
   // On phones the panel closes so it doesn't cover the card; on wider screens it stays open beside it.
-  if (testInfo.project.name === 'phone') await expect(page.locator('#teams')).toBeHidden();
+  if (page.viewportSize().width <= 640) await expect(page.locator('#teams')).toBeHidden();
   await expect(cardTitle(page)).toHaveText('Rob Hall');
   await expect(page.locator('#info-card')).toBeFocused();
   await expect(page.locator('button[data-camera="follow"]')).toHaveAttribute('aria-pressed', 'true');
@@ -125,7 +130,7 @@ test('keyboard: skip link first, then controls, then the map', async ({ page }) 
   noProblems(problems);
 });
 
-test('without WebGL: a message and the text timeline, no 3D download @phone', async ({ page }) => {
+test('without WebGL: a message and the text timeline, no 3D download @mobile', async ({ page }) => {
   await page.addInitScript(() => {
     localStorage.setItem('everest1996.introSeen', '1');
     const getContext = HTMLCanvasElement.prototype.getContext;
@@ -143,4 +148,15 @@ test('without WebGL: a message and the text timeline, no 3D download @phone', as
   await page.locator('.loader__alt').click();
   await expect(page).toHaveURL(/timeline\.html$/);
   noProblems(problems);
+});
+
+test('timeline day labels never overlap @mobile', async ({ page }) => {
+  await openMap(page);
+  const overlaps = await page.locator('.timeline__day').evaluateAll((days) => {
+    const boxes = days.map((d) => d.getBoundingClientRect()).filter((r) => r.width > 0);
+    let n = 0;
+    for (let i = 1; i < boxes.length; i++) if (boxes[i].left < boxes[i - 1].right + 2) n++;
+    return n;
+  });
+  expect(overlaps).toBe(0);
 });

@@ -10,6 +10,14 @@ body {
   height: 100%;
 }
 
+html {
+  // Phones and tablets: tapping Next twice quickly shouldn't zoom the page
+  // (pinch zoom still works), and text keeps its size in landscape.
+  touch-action: manipulation;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
 body {
   font-family: var(--font-ui);
   font-size: 14px;

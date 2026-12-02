@@ -1,5 +1,11 @@
 .panel {
   background: var(--panel-bg);
+
+  // "Reduce transparency" (where the browser reports it): solid panels.
+  @media (prefers-reduced-transparency: reduce) {
+    background: var(--panel-solid);
+  }
+
   border: 1px solid var(--panel-border);
   border-radius: var(--radius-l);
   box-shadow: var(--panel-shadow);

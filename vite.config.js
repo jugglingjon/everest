@@ -48,7 +48,9 @@ export default defineConfig({
   base: './',
   plugins: [textPages()],
   build: {
-    target: 'es2022',
+    // Safari 15.4 is the oldest with everything the map needs (WebGL 2, <dialog>);
+    // newer syntax in three.js (class static blocks) is compiled down for it.
+    target: ['es2022', 'safari15.4', 'chrome100', 'firefox100', 'edge100'],
     chunkSizeWarningLimit: 1200,
     rolldownOptions: {
       input: {

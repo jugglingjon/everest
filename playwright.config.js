@@ -1,6 +1,8 @@
 import { defineConfig, devices } from '@playwright/test';
 
 const PORT = 4173;
+// WebGL 2 in Chrome without a GPU (CI machines and cloud containers).
+const chromeWebGL = { args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] };
 
 /**
  * Smoke tests for the built site (run `npm run build` first; `npm run test:all`
@@ -20,13 +22,15 @@ export default defineConfig({
     baseURL: `http://localhost:${PORT}/`,
     trace: 'off',
     screenshot: 'only-on-failure',
-    // WebGL 2 without a GPU (CI machines and this container).
-    launchOptions: { args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] },
   },
   projects: [
-    { name: 'desktop', use: { ...devices['Desktop Chrome'], viewport: { width: 1000, height: 640 } } },
-    // Phones run the tests tagged @phone.
-    { name: 'phone', use: { ...devices['Pixel 7'] }, grep: /@phone/ },
+    // Chrome: every test.
+    { name: 'desktop', use: { ...devices['Desktop Chrome'], viewport: { width: 1000, height: 640 }, launchOptions: chromeWebGL } },
+    // Phones and tablets run the tests tagged @mobile: an Android phone (Chrome),
+    // and an iPad and an iPhone (WebKit, Safari's engine).
+    { name: 'android', use: { ...devices['Pixel 7'], launchOptions: chromeWebGL }, grep: /@mobile/ },
+    { name: 'ipad', use: { ...devices['iPad (gen 7)'] }, grep: /@mobile/ },
+    { name: 'iphone', use: { ...devices['iPhone 13'] }, grep: /@mobile/ },
   ],
   webServer: {
     command: `npx vite preview --port ${PORT} --strictPort`,

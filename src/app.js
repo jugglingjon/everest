@@ -46,8 +46,11 @@ export async function startApp({ terrain: { meta, heights }, data, intro, author
 
   const geo = createGeo(meta, heights);
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // Phones and tablets (touch screens) and small or modest machines get a
+  // lighter terrain mesh, smaller shadow map and pixel ratio: iPads in
+  // particular limit how much graphics memory a page may use.
   const lowPower =
-    window.matchMedia('(max-width: 768px)').matches || (navigator.hardwareConcurrency ?? 8) <= 4;
+    window.matchMedia('(max-width: 768px), (pointer: coarse)').matches || (navigator.hardwareConcurrency ?? 8) <= 4;
 
   // --- Renderers -------------------------------------------------------------
   const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'high-performance' });

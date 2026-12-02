@@ -72,7 +72,12 @@ export function initTimeline({ clock, events, onEventSelect, onStep }) {
     const el = document.createElement('span');
     el.className = `timeline__day${u > 0.14 && u < 0.9 ? '' : ' timeline__day--minor'}`;
     el.style.left = `${u * 100}%`;
-    el.textContent = formatDay(t);
+    const [day, month] = formatDay(t).split(' ');
+    el.append(day);
+    const m = document.createElement('span');
+    m.className = 'timeline__day-month';
+    m.textContent = ` ${month}`;
+    el.append(m);
     days.append(el);
   }
 

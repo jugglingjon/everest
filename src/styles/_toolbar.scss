@@ -145,8 +145,11 @@ $toolbar-h: 40px;
     }
   }
 
+  // On phones the panels cover the story card: solid, so the text underneath
+  // never shows through (not every browser draws the background blur).
   .drop-panel,
   .drop-panel.teams {
+    background: var(--panel-solid);
     top: calc(var(--gutter) + 46px);
     left: var(--gutter);
     right: var(--gutter);

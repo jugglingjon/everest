@@ -286,6 +286,13 @@
     pointer-events: none;
   }
 
+  // Tablets in portrait: 7, 8 and 9 May are close together, so just the number.
+  @media (max-width: 1000px) {
+    &__day--minor &__day-month {
+      display: none;
+    }
+  }
+
   &__day {
     position: absolute;
     top: 0;

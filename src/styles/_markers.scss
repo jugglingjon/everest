@@ -48,10 +48,16 @@
     transition: opacity 0.15s;
   }
 
-  &:hover &__name,
   &:focus-visible &__name,
   &.is-focus &__name {
     opacity: 1;
+  }
+
+  // Names show on hover with a mouse only (see the note on event pins).
+  @media (hover: hover) {
+    &:hover &__name {
+      opacity: 1;
+    }
   }
 
   &.is-focus {
