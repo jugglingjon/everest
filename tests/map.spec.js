@@ -66,13 +66,15 @@ test('choosing a person in Teams follows them @phone', async ({ page }, testInfo
   const problems = await openMap(page);
   await page.locator('#teams-button').click();
   await page.locator('.teams .person[data-id="rob-hall"]').click();
-  await expect(page.locator('#teams')).toBeHidden();
+  // On phones the panel closes so it doesn't cover the card; on wider screens it stays open beside it.
+  if (testInfo.project.name === 'phone') await expect(page.locator('#teams')).toBeHidden();
   await expect(cardTitle(page)).toHaveText('Rob Hall');
-  await expect(page.locator('[data-camera="follow"]')).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.locator('#info-card')).toBeFocused();
+  await expect(page.locator('button[data-camera="follow"]')).toHaveAttribute('aria-pressed', 'true');
   await snapshot(page, testInfo, 'following Rob Hall');
   // Closing the card goes back to the story camera.
   await page.locator('.info-card__close').click();
-  await expect(page.locator('[data-camera="narrative"]')).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.locator('button[data-camera="narrative"]')).toHaveAttribute('aria-pressed', 'true');
   noProblems(problems);
 });
 
@@ -91,7 +93,7 @@ test('links open the same event, person or place at the same time', async ({ pag
 
 test('the map recovers its colours after the storm (Reset view)', async ({ page }, testInfo) => {
   const problems = await openMap(page);
-  await page.locator('[data-camera="free"]').click();
+  await page.locator('button[data-camera="free"]').click();
   // Into the blizzard, then past it, then reset the view.
   await page.evaluate(() => window.__everest.clock.set(Date.parse('1996-05-10T19:00+05:45')));
   await expect.poll(() => page.evaluate(() => window.__everest.scene.fog.far)).toBeLessThan(1e7);
