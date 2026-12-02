@@ -1,6 +1,6 @@
 # Phase 0 fact sheet: 1996 Everest disaster
 
-_Draft for review. Generated from the data files in `public/data/` on 30 Nov 2026._
+_Draft for review. Generated from the data files in `public/data/` on 30 Nov 2026; flagged details resolved in the Phase 8 fact-check on 2 Dec 2026 (see below)._
 
 This is the research baseline for the app. It lists who was there, where the camps and landmarks are, what happened and when, and where the sources disagree. Please review the **cast** and **timeline** in particular. Corrections go into the JSON files, and `npm run validate` checks them.
 
@@ -67,7 +67,7 @@ New Zealand guiding company led by Rob Hall. Its 1996 Everest expedition had 19 
 | Lhakpa Chhiri Sherpa | Climbing Sherpa | Nepal | — | — | Survived |
 | Ngawang Norbu Sherpa | Climbing Sherpa | Nepal | — | — | Survived |
 | Tenzing Sherpa | Climbing Sherpa | Nepal | — | — | Survived |
-| Helen Wilton ⚑ | Base camp manager | — | — | — | Survived |
+| Helen Wilton | Base camp manager | — | — | — | Survived |
 
 ## Mountain Madness (20)
 
@@ -80,13 +80,13 @@ American guiding company led by Scott Fischer, on its first guided Everest exped
 | Neal Beidleman | Guide | USA | 36 | about 13:25 | Survived: reached Camp IV around midnight |
 | Martin Adams | Client | USA | 47 | about 13:25 | Survived |
 | Charlotte Fox | Client | USA | 38 | about 14:20 | Survived: rescued from the South Col by Boukreev, about 3 a.m. on 11 May |
-| Lene Gammelgaard ⚑ | Client | Denmark | 34 | about 14:30 | Survived: reached Camp IV around midnight |
+| Lene Gammelgaard | Client | Denmark | 34 | about 14:30 | Survived: reached Camp IV around midnight |
 | Dale Kruse | Client | USA | 45 | Stopped: altitude illness, possibly hace | Survived |
 | Tim Madsen | Client | USA | 33 | about 14:20 | Survived: rescued from the South Col by Boukreev, before 5 a.m. on 11 May |
 | Sandy Hill Pittman | Client and correspondent | USA | 41 | about 14:30 | Survived: rescued from the South Col by Boukreev, before 5 a.m. on 11 May |
 | Pete Schoening | Client | USA | 68 | Stopped: decided not to make the final push | Survived |
 | Klev Schoening | Client | USA | 38 | about 13:40 | Survived: reached Camp IV around midnight |
-| Lopsang Jangbu Sherpa ⚑ | Climbing sirdar (lead Sherpa) | Nepal | 23 | about 14:30 | Survived: killed in an avalanche on Everest, 25 September 1996 |
+| Lopsang Jangbu Sherpa | Climbing sirdar (lead Sherpa) | Nepal | 23 | about 14:30 | Survived: killed in an avalanche on Everest, 25 September 1996 |
 | Ngawang Topche Sherpa | Climbing Sherpa | Nepal | — | — | **Died** of HAPE in a Kathmandu hospital, June 1996 |
 | Tashi Tshering Sherpa | Climbing Sherpa | Nepal | — | — | Survived |
 | Nawang Dorje Sherpa | Climbing Sherpa | Nepal | — | — | Survived |
@@ -94,7 +94,7 @@ American guiding company led by Scott Fischer, on its first guided Everest exped
 | Ngawang Tendi Sherpa | Climbing Sherpa | Nepal | — | — | Survived |
 | Tendi Sherpa | Climbing Sherpa | Nepal | — | — | Survived |
 | "Big" Pemba Sherpa | Climbing Sherpa | Nepal | — | — | Survived |
-| Dr. Ingrid Hunt ⚑ | Base camp doctor | — | — | — | Survived |
+| Dr. Ingrid Hunt | Base camp doctor | — | — | — | Survived |
 
 ## Other expeditions (9)
 
@@ -102,17 +102,17 @@ Climbers, filmmakers and rescuers from other teams whose stories crossed with th
 
 | Name | Role | Nationality | Age | Summit (10 May) | Outcome |
 |---|---|---|---|---|---|
-| Makalu Gau Ming-ho ⚑ | Expedition leader · Taiwanese national expedition | Taiwan | — | about 15:30 | Survived: survived a night in the open; evacuated by helicopter on 13 May |
+| Makalu Gau Ming-ho | Expedition leader · Taiwanese national expedition | Taiwan | born 1949 | about 15:30 | Survived: survived a night in the open; evacuated by helicopter on 13 May |
 | Chen Yu-Nan | Climber · Taiwanese national expedition | Taiwan | — | — | **Died** on 9 May after a fall at Camp III |
 | David Breashears | Filmmaker and expedition leader · Everest IMAX filming expedition | USA | 40 | — | Survived |
 | Ed Viesturs | Climber · Everest IMAX filming expedition | USA | 36 | — | Survived |
-| Madan Khatri Chhetri ⚑ | Helicopter pilot · Nepalese Army | Nepal | — | — | Survived |
-| Guy Cotter ⚑ | Guide · Adventure Consultants (at Base Camp) | — | — | — | Survived |
+| Madan Khatri Chhetri | Helicopter pilot (Lieutenant Colonel) · Nepalese Army | Nepal | — | — | Survived |
+| Guy Cotter | Guide · Adventure Consultants (Pumori expedition) | New Zealand | — | — | Survived |
 | Tsewang Samanla | Subedar, summit team leader · Indo-Tibetan Border Police (north side) | India | — | — | **Died** on the Northeast Ridge (about 8,600 m), 10–11 May |
 | Dorje Morup | Lance Naik · Indo-Tibetan Border Police (north side) | India | — | — | **Died** on the Northeast Ridge (about 8,600 m), 10–11 May |
 | Tsewang Paljor | Head Constable · Indo-Tibetan Border Police (north side) | India | — | — | **Died** on the Northeast Ridge (about 8,600 m), 10–11 May |
 
-⚑ = details flagged to verify (listed below).
+The details flagged in Phase 0 were checked in Phase 8 (see *Fact-check* below).
 
 ## Timeline
 
@@ -266,18 +266,28 @@ _The deaths on the north side, the search for answers, and an enduring debate._
 - **Ages:** the disaster article lists ages "as recorded in 1996". Two of them conflict with birth dates on the climbers' own pages (Gammelgaard and Lopsang; see below). Charlotte Fox turned 39 on summit day.
 - **Death toll:** eight died on 10–11 May. The disaster article counts 12 deaths that spring, and another article counts 15 across the whole of 1996.
 
-## To verify
+## Fact-check (Phase 8, 2 Dec 2026)
 
-- Helen Wilton: Nationality not stated in the sources consulted
-- Lene Gammelgaard: Listed as 35 in the disaster article; her birth date (18 Dec 1961) makes her 34
-- Lopsang Jangbu Sherpa: Listed as 23 in the disaster article; his Wikipedia birth date (5 May 1971) makes him 25
-- Dr. Ingrid Hunt: The timeline names her only as 'Dr. Hunt'; full name and nationality to confirm
-- Makalu Gau Ming-ho: Born 1949 (age 46 or 47); summit time 'about an hour after 2 p.m.' per his Wikipedia page, later per the disaster article
-- Madan Khatri Chhetri: Rank given as Colonel (timeline); often cited as Lieutenant Colonel
-- Guy Cotter: Nationality and his own 1996 expedition to confirm
-- Krakauer's summit-day times, the exact turnaround points of Fischbeck and the three clients, and the Fischer/Gau position against *Into Thin Air* and *The Climb*.
+The seven flagged details were checked against the sources that could be reached online. Krakauer's *Outside* article is behind a login. The Himalayan Database's member lists (birth years, citizenship and summit times recorded by Elizabeth Hawley) could not be read from this environment. Where a source could only be read through search-engine excerpts, its entry says so.
+
+- **Lene Gammelgaard:** age **34**. Her published birth date, 18 December 1961, gives 34 on 10 May 1996. The disaster article's 35 is shown as an "accounts differ" note.
+- **Lopsang Jangbu Sherpa:** age **23**, which is what he said himself in a letter to *Outside* (quoted in his Wikipedia biography). The disaster article agrees. The birth date his biography gives, 5 May 1971, would make him 25; shown as an "accounts differ" note.
+- **Makalu Gau:** born **1949** (exact date not found, so no age is shown). Summit time kept at about 3:30 p.m.: his biography says about an hour after the 2 p.m. turnaround, and the disaster article says he and Hansen arrived "even later". Shown as an "accounts differ" note.
+- **Madan Khatri Chhetri:** **Lieutenant Colonel** at the time, per CNN's report on the day of the rescue (13 May 1996). The timeline article and a 1997 NOVA report say Colonel, possibly after a promotion. Shown as an "accounts differ" note. He is often called Madan K.C.
+- **Guy Cotter:** **New Zealand** (his Adventure Consultants profile calls him the fourth New Zealander to climb the Seven Summits). In 1996 he was leading a separate, shorter Adventure Consultants expedition on Pumori and came to Everest Base Camp to help when Hall's team ran into trouble. He bought Adventure Consultants from Jan Arnold in June 1996.
+- **Dr. Ingrid Hunt:** full name confirmed as Ingrid Hunt, Mountain Madness's Base Camp doctor (Krakauer's own account on Medium). Nationality left blank: no source found states it.
+- **Helen Wilton:** Adventure Consultants' base camp manager; she first went to Base Camp in 1989 after winning a trip in a radio competition (Stuff, 2015). Nationality left blank: no source found states it.
+
+### Second pass over the events
+
+Key times were compared with independent accounts found online. They agree on Boukreev reaching the summit first at 1:07 p.m., Fischer at about 3:40–3:45 p.m., Hall and Hansen at about 4 p.m., Hall's call to Jan Arnold on 11 May (AP, 14 May 1996), and the helicopter evacuation being the highest of its kind at the time. One difference was found and added as an "accounts differ" note: Ed Viesturs, at Camp II, recalled Hall's dawn radio call at about 5 a.m. rather than 4:43 a.m. Krakauer's own summit time (1:12 p.m.) and Weathers' return to camp (about 4:30 p.m.) could not be confirmed outside the Wikipedia timeline.
+
+### Still to check in the books
+
+- Krakauer's summit-day times, the exact turnaround points of Fischbeck and the three clients, and the Fischer/Gau position, against *Into Thin Air* and *The Climb*.
+- Nationalities of Helen Wilton and Ingrid Hunt, and Makalu Gau's birth date.
 - Whether to show climbing Sherpas whose movements on 10–11 May are not documented as roster entries only (current approach), or to research them further from the books.
-- Base camp doctors and staff (for example, Adventure Consultants' doctor), who are not named in the sources consulted.
+- Adventure Consultants' base camp doctor, who is not named in the sources consulted.
 
 ## Sources
 
@@ -287,6 +297,14 @@ _The deaths on the north side, the search for answers, and an enduring debate._
 - `wp-everest`: *Mount Everest (Southeast Ridge route)* — Wikipedia. <https://en.wikipedia.org/wiki/Mount_Everest> _consulted_
 - `wp-places`: *Landmark articles: Everest base camps, Khumbu Icefall, Western Cwm, South Col, South Summit, Hillary Step, North Col, Three Steps, Geneva Spur* — Wikipedia. <https://en.wikipedia.org/wiki/South_Col> _consulted_
 - `wp-bios`: *Biographies of individual climbers (linked from each person's entry)* — Wikipedia. <https://en.wikipedia.org/wiki/Rob_Hall> _consulted_
+- `cnn-1996`: *U.S. climber rescued from Mount Everest* — CNN, 13 May 1996. <https://www.cnn.com/US/9605/13/everest/index.html> _search excerpt_
+- `nova-1997`: *NOVA Online: Everest dispatches, 14 April 1997* — PBS NOVA. <https://www.pbs.org/wgbh/nova/everest/expeditions/97/dispatches/news970414.html> _search excerpt_
+- `ac-cotter`: *Guy Cotter (guide profile)* — Adventure Consultants. <https://adventureconsultants.com/our-guides/guy-cotter> _search excerpt_
+- `odt-2026`: *Everest disaster 30 years on* — Otago Daily Times, 2026. <https://www.odt.co.nz/regions/wanaka/everest-disaster-30-years> _search excerpt_
+- `stuff-2015`: *Everest actor used real recordings to 'touch the truth'* — Stuff, 2015. <https://www.stuff.co.nz/entertainment/film/72361481/everest-actor-used-real-recordings-to-touch-the-truth> _search excerpt_
+- `krakauer-medium`: Jon Krakauer, *The YouTuber on a Mission to Trash My Book: Chapter Seven* — Medium. <https://jonkrakauer.medium.com/the-youtuber-on-a-mission-to-trash-my-book-chapter-seven-ebfce64b4ff2> _search excerpt_
+- `viesturs-natgeo`: Ed Viesturs, *Ed Viesturs: Everest, 1996* — National Geographic. <https://www.nationalgeographic.com/adventure/article/ed-viesturs> _search excerpt_
+- `ap-1996`: *Climber radioed his wife before dying on Everest* — Associated Press, in The Seattle Times, 14 May 1996. <https://archive.seattletimes.com/archive/?date=19960514&slug=2329189> _search excerpt_
 - `krakauer-1997`: Jon Krakauer, *Into Thin Air: A Personal Account of the Mount Everest Disaster* (1997) — Villard / Doubleday. _not yet consulted_
 - `boukreev-1997`: Anatoli Boukreev and G. Weston DeWalt, *The Climb: Tragic Ambitions on Everest* (1997). _not yet consulted_
 - `weathers-2000`: Beck Weathers, *Left for Dead: My Journey Home from Everest* (2000). _not yet consulted_

@@ -416,7 +416,8 @@
     "summary": "At dawn Hall radios from the South Summit. Hansen is gone and Harris is missing.",
     "body": "Hall had survived the night in the open. He radioed that he was on the South Summit, that Harris had reached them, but that Hansen was now gone and Harris was missing. His oxygen regulator was choked with ice. By 9 a.m. he had cleared his mask, but his frozen hands and feet made the fixed ropes almost impossible. Viesturs and others kept urging him by radio to get himself down.",
     "timeApprox": false,
-    "sources": ["wp-disaster", "wp-timeline"]
+    "accountsDiffer": [{ "note": "Ed Viesturs, listening at Camp II, recalled hearing the call at about 5 a.m.", "sources": ["viesturs-natgeo"] }],
+    "sources": ["wp-disaster", "wp-timeline", "viesturs-natgeo"]
   },
   {
     "id": "sherpas-try-for-hall",
@@ -441,7 +442,7 @@
     "climbers": ["rob-hall"],
     "summary": "Base Camp patches Hall through to his wife in New Zealand.",
     "body": "Base Camp connected Hall by satellite phone to his wife, Jan Arnold, who was pregnant with their first child. They chose a name for the baby. He told her he was reasonably comfortable and not to worry too much. He died some time in the following hours. His body was found by the IMAX team on 23 May and, at his wife's request, left on the mountain.",
-    "sources": ["wp-disaster", "wp-timeline"]
+    "sources": ["wp-disaster", "wp-timeline", "ap-1996"]
   },
 
   {
@@ -518,9 +519,9 @@
     "placeConfidence": "estimated",
     "climbers": ["madan-khatri-chhetri", "makalu-gau", "beck-weathers"],
     "summary": "A Nepali army pilot lands in the Western Cwm, higher than anyone had landed before.",
-    "body": "Madan Khatri Chhetri landed his helicopter in the Western Cwm, at about 6,000 m, on a landing site marked with an 'X' of powdered drink mix by Spanish climber Araceli Segarra. It was the highest helicopter landing in the world at the time. Weathers gave up his place so that Gau could be flown out first. The pilot then returned for Weathers.",
+    "body": "Lieutenant Colonel Madan Khatri Chhetri of the Nepalese Army landed his helicopter in the Western Cwm, at about 6,000 m, on a landing site marked with an 'X' of powdered drink mix by Spanish climber Araceli Segarra. It was the highest helicopter landing in the world at the time. Weathers gave up his place so that Gau could be flown out first. The pilot then returned for Weathers.",
     "timeApprox": true,
-    "sources": ["wp-timeline", "wp-disaster", "wp-bios"]
+    "sources": ["wp-timeline", "wp-disaster", "wp-bios", "cnn-1996"]
   },
 
   {

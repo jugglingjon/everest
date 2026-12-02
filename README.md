@@ -64,7 +64,10 @@ See [PLAN.md](PLAN.md) for the full development plan.
 - *Faster loading*: the first script is about 5 kB. The intro and content note appear at once while the 3D engine (three.js, about 175 kB compressed, cached separately so updates don't re-download it), the app and the data load in parallel. Without WebGL the 3D engine is never downloaded.
 - Events before or after the timeline's week show when they happened ("Mid-April 1996", "1997 and after") instead of a placeholder time.
 
-**Next:** Phase 8 (fact-check, credits page, automated tests).
+**Phase 8 (QA and fact-check): done.**
+- *Fact-check*: the seven flagged details are resolved (see the fact-check section of [research/fact-sheet.md](research/fact-sheet.md)). Where sources disagree, people's cards now show "Where accounts differ" notes too, for example Lene Gammelgaard's age and the pilot's rank. A second pass compared key times with independent accounts and added one note (Hall's dawn radio call). Some newer sources could only be read through search excerpts; their entries say so. The books are still to be checked directly.
+- *Sources and credits* (`credits.html`): how the account was made, every source, credits for the photographs, the terrain licence, software and fonts, and where to report a correction. It is built from the data like the text timeline, and linked from the intro, the footer and the text timeline.
+- *Automated tests* (`tests/`, Playwright): the text pages, first visit and intro, stepping through the story, cards and keyboard focus, following a person, links, the storm colours after Reset view, the tab order, and the no-WebGL fallback, on desktop and a phone. GitHub Actions runs the data check, the build and the tests on every development branch, and before every deploy: if anything fails, the site is not published. The test report, with screenshots of key views, is kept with each run.
 
 ## Develop
 
@@ -74,7 +77,11 @@ npm run dev        # http://localhost:5173
 npm run build      # static site in dist/
 npm run preview    # serve dist/ locally
 npm run validate   # check the content data in public/data/
+npm test           # Playwright tests against the built site (run npm run build first)
+npm run test:all   # validate + build + test
 ```
+
+The tests use Chromium with software WebGL, so the map tests are slow (a few minutes in all). Install the browser once with `npx playwright install chromium` if you don't have it.
 
 Open the app with `?author=1` to use the authoring tools.
 
@@ -95,10 +102,13 @@ This downloads two Copernicus GLO-30 tiles (about 80 MB, cached in `tools/.cache
 ```
 index.html              app shell
 timeline.html           text timeline page (content rendered at build time)
+credits.html            sources and credits page (content rendered at build time)
 src/main.js             entry: intro, loading, data fetch; loads the 3D app
 src/app.js              builds the renderer, scene, state and UI
 src/story.js            the story's running order and event numbers
 src/textTimeline.js     renders the text timeline (used by vite.config.js)
+src/creditsPage.js      renders the sources and credits page
+src/html.js             HTML-string helpers for those pages
 src/people.js           outcome and facts lines for people
 src/geo.js              terrain loading, lat/lon ↔ scene coordinates, elevation sampling
 src/mapStyles.js        map style presets (terrain palette, lighting)
@@ -122,11 +132,12 @@ public/data/            terrain grid + content data:
 research/fact-sheet.md  Phase 0 research summary for review
 tools/build-terrain.mjs DEM download + processing
 tools/validate-data.mjs checks references between the data files
+tests/                  Playwright smoke tests (playwright.config.js)
 ```
 
 ## Deploy
 
-`.github/workflows/deploy.yml` builds the site and publishes it to GitHub Pages on every push to `main`. Development happens on a separate branch and is merged to `main` to deploy. The build uses a relative base path, so it also works from any static host. You can upload the `dist/` folder as-is.
+`.github/workflows/deploy.yml` checks the data, builds the site, runs the tests and publishes it to GitHub Pages on every push to `main`; nothing is published if a step fails. `.github/workflows/test.yml` runs the same checks on other branches and pull requests. Development happens on a separate branch and is merged to `main` to deploy. The build uses a relative base path, so it also works from any static host. You can upload the `dist/` folder as-is.
 
 ## Credits
 

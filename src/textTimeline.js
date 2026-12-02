@@ -7,16 +7,11 @@ import { formatDate, formatDay, formatTime } from './time.js';
 import { formatPlaceAltitude } from './units.js';
 import { outcomeLine, factsLine } from './people.js';
 import { storyEvents } from './story.js';
+import { html, out } from './html.js';
 
-const ESCAPES = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
-const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ESCAPES[c]);
-
-// Tagged template: interpolated values are escaped unless wrapped in raw().
-// Arrays are joined, and null / false / undefined render nothing.
-const RAW = Symbol('raw');
-const raw = (s) => ({ [RAW]: s });
-const out = (v) => (v == null || v === false ? '' : Array.isArray(v) ? v.map(out).join('') : v[RAW] ?? esc(v));
-const html = (strings, ...values) => raw(strings.reduce((acc, s, i) => acc + s + (i < values.length ? out(values[i]) : ''), ''));
+/** A source in a list: author, linked title, publisher, year and any note. */
+export const sourceItem = (s) =>
+  html`<li>${s.author ? `${s.author}. ` : ''}${s.url ? html`<a href="${s.url}">${s.title}</a>` : html`<cite>${s.title}</cite>`}${s.publisher ? ` (${s.publisher})` : ''}${s.year ? ` (${s.year})` : ''}${s.note ? html`. <span class="tp-muted">${s.note}</span>` : ''}</li>`;
 
 /** "Fri 10 May 1996", "10–11 May 1996" or "30 Apr – 2 May 1996". */
 const daySpan = (start, end) => {
@@ -53,6 +48,10 @@ export function renderTextTimeline(data, { rangeStart, rangeEnd }) {
   };
   const sourcesLine = (ids) =>
     ids?.length ? html`<p class="tp-sources">Sources: ${ids.map((id, i) => [i ? ' · ' : '', sourceLink(id)])}</p>` : null;
+  const differNotes = (item) =>
+    (item.accountsDiffer ?? []).map(
+      (a) => html`<p class="tp-differ"><strong>Where accounts differ:</strong> ${a.note} (${a.sources.map((id, i) => [i ? ' · ' : '', sourceLink(id)])})</p>`,
+    );
   const shape = (team) => html`<span class="shape shape--${team.shape}" style="--team:${team.color}" aria-hidden="true"></span>`;
 
   // ----- Events, chapter by chapter -------------------------------------------
@@ -80,9 +79,7 @@ export function renderTextTimeline(data, { rangeStart, rangeEnd }) {
                 html`<a href="#person-${c.id}">${shape(teamById[c.team])}${c.name}</a>`,
               ])}</p>`
             : null}
-          ${(e.accountsDiffer ?? []).map(
-            (a) => html`<p class="tp-differ"><strong>Where accounts differ:</strong> ${a.note} (${a.sources.map((id, i) => [i ? ' · ' : '', sourceLink(id)])})</p>`,
-          )}
+          ${differNotes(e)}
           <div class="tp-event__foot">
             ${sourcesLine(e.sources)}
             ${place ? html`<a class="tp-maplink" href="./#event=${e.id}">See it on the 3D map</a>` : null}
@@ -114,6 +111,7 @@ export function renderTextTimeline(data, { rangeStart, rangeEnd }) {
         <p class="tp-person__facts">${factsLine(c)}${c.expedition ? ` · ${c.expedition}` : ''}</p>
         <p class="tp-person__outcome${c.fate === 'died' ? ' is-died' : ''}">${outcomeLine(c)}</p>
         <p>${c.bio}</p>
+        ${differNotes(c)}
         <div class="tp-event__foot">
           ${sourcesLine(c.sources)}
           <a class="tp-maplink" href="./#climber=${c.id}">${tracked.has(c.id) ? 'Follow on the 3D map' : 'Open on the 3D map'}</a>
@@ -162,8 +160,6 @@ export function renderTextTimeline(data, { rangeStart, rangeEnd }) {
   // ----- Sources --------------------------------------------------------------
   const consulted = data.sources.filter((s) => s.consulted);
   const toCheck = data.sources.filter((s) => !s.consulted);
-  const sourceItem = (s) =>
-    html`<li>${s.author ? `${s.author}. ` : ''}${s.url ? html`<a href="${s.url}">${s.title}</a>` : html`<cite>${s.title}</cite>`}${s.publisher ? ` (${s.publisher})` : ''}${s.year ? ` (${s.year})` : ''}${s.note ? html`. <span class="tp-muted">${s.note}</span>` : ''}</li>`;
   const sourcesSection = html`
     <section class="tp-chapter" id="sources" aria-labelledby="sources-title">
       <header class="tp-chapter__head">
@@ -175,6 +171,7 @@ export function renderTextTimeline(data, { rangeStart, rangeEnd }) {
       <ul class="tp-list">${consulted.map(sourceItem)}</ul>
       <h3 class="tp-subhead">Books and films cited by those sources, still to be checked directly</h3>
       <ul class="tp-list">${toCheck.map(sourceItem)}</ul>
+      <p class="tp-more">How this account was put together, and credits for the photographs, terrain data, software and fonts: <a href="./credits.html">Sources and credits</a>.</p>
     </section>`;
 
   const toc = html`

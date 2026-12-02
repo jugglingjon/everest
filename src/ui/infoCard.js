@@ -84,6 +84,11 @@ export function initInfoCard({ data, geo, baseUrl = '', getUnits, getTime, track
         )
       : null;
 
+  const differNotes = (item) =>
+    (item.accountsDiffer ?? []).map((a) =>
+      h('div', { class: 'info-card__differ' }, h('strong', {}, 'Where accounts differ: '), a.note, ` (${a.sources.map(sourceName).join(' · ')})`),
+    );
+
   const teamChip = (team) =>
     h('span', { class: `team-chip team-chip--${team.shape}`, style: `--team:${team.color}` }, h('span', { class: 'team-chip__shape' }), team.name);
 
@@ -227,6 +232,7 @@ export function initInfoCard({ data, geo, baseUrl = '', getUnits, getTime, track
       h('p', { class: `info-card__outcome${c.fate === 'died' ? ' is-died' : ''}` }, outcomeLine(c)),
       h('p', { class: 'info-card__now', 'data-now': c.id }, whereNow(c.id)),
       h('p', { class: 'info-card__body' }, c.bio),
+      ...differNotes(c),
       renderMoments(c),
       sourcesLine(c.sources),
       shareButton('climber', c),
@@ -280,9 +286,7 @@ export function initInfoCard({ data, geo, baseUrl = '', getUnits, getTime, track
             }),
           )
         : null,
-      ...(e.accountsDiffer ?? []).map((a) =>
-        h('div', { class: 'info-card__differ' }, h('strong', {}, 'Where accounts differ: '), a.note, ` (${a.sources.map(sourceName).join(' · ')})`),
-      ),
+      ...differNotes(e),
       sourcesLine(e.sources),
       shareButton('event', e),
       nav?.el,

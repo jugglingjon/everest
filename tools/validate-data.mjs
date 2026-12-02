@@ -58,6 +58,8 @@ for (const c of climbers) {
     if (!placeIds.has(c.stoppedAt.where)) errors.push(`${w}: unknown place "${c.stoppedAt.where}"`);
   }
   checkSources(w, c.sources);
+  for (const a of c.accountsDiffer ?? []) checkSources(`${w} accountsDiffer`, a.sources);
+  if (c.born != null && !(c.born > 1900 && c.born < 1990)) errors.push(`${w}: "born" should be a year`);
   if (c.verify?.length) warnings.push(`${w}: to verify — ${c.verify.join('; ')}`);
 }
 

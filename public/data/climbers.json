@@ -187,9 +187,8 @@
     "role": "Base camp manager",
     "summit": null,
     "fate": "survived",
-    "bio": "Adventure Consultants' base camp manager. She took the radio calls from the mountain, including Hall's 2:30 p.m. report from the summit that it was cold and windy but all was fine.",
-    "verify": ["Nationality not stated in the sources consulted"],
-    "sources": ["wp-timeline"]
+    "bio": "Adventure Consultants' base camp manager. She had first gone to Everest Base Camp in 1989 after winning a trip in a radio competition, and returned to run Hall's base camp for several seasons. She took the radio calls from the mountain, including Hall's 2:30 p.m. report from the summit that it was cold and windy but all was fine.",
+    "sources": ["wp-timeline", "stuff-2015"]
   },
 
   {
@@ -278,8 +277,8 @@
     "fateNote": "Reached Camp IV around midnight",
     "bio": "Danish climber who became the first Scandinavian woman to reach the summit of Everest, at about 2:30 p.m. on 10 May. She had hoped to climb without bottled oxygen, but Fischer insisted she use it. She was with the group lost on the South Col and reached camp with Beidleman near midnight. Her book Climbing High tells her story.",
     "wiki": "Lene_Gammelgaard",
-    "verify": ["Listed as 35 in the disaster article; her birth date (18 Dec 1961) makes her 34"],
-    "sources": ["wp-disaster", "wp-timeline", "wp-bios"]
+    "sources": ["wp-disaster", "wp-timeline", "wp-bios"],
+    "accountsDiffer": [{ "note": "The disaster article lists her as 35. Her published birth date, 18 December 1961, makes her 34 in May 1996, which is the age shown here.", "sources": ["wp-disaster", "wp-bios"] }]
   },
   {
     "id": "dale-kruse",
@@ -366,8 +365,8 @@
     "fateNote": "Killed in an avalanche on Everest, 25 September 1996",
     "bio": "Climbing sirdar for Mountain Madness, who had already summited Everest four times. On summit morning he short-roped Sandy Pittman for part of the ascent, which may explain why he was not ahead fixing ropes; how long he did so is disputed. On the way down he stayed with the failing Scott Fischer until Fischer persuaded him to go for help. He was killed in an avalanche on Everest in September 1996.",
     "wiki": "Lopsang_Jangbu_Sherpa",
-    "verify": ["Listed as 23 in the disaster article; his Wikipedia birth date (5 May 1971) makes him 25"],
-    "sources": ["wp-disaster", "wp-timeline", "wp-bios"]
+    "sources": ["wp-disaster", "wp-timeline", "wp-bios"],
+    "accountsDiffer": [{ "note": "He said he was 23 at the time, in a letter to Outside quoted in his Wikipedia biography, and the disaster article agrees. The birth date his biography gives, 5 May 1971, would make him 25.", "sources": ["wp-bios", "wp-disaster"] }]
   },
   {
     "id": "ngawang-topche",
@@ -396,9 +395,8 @@
     "role": "Base camp doctor",
     "summit": null,
     "fate": "survived",
-    "bio": "Mountain Madness base camp doctor. She followed events by radio and, at about 3:45 p.m. on 10 May, told an exhausted Fischer to get down the mountain.",
-    "verify": ["The timeline names her only as 'Dr. Hunt'; full name and nationality to confirm"],
-    "sources": ["wp-timeline"]
+    "bio": "Mountain Madness base camp doctor. She followed events by radio: Fischer called her from the summit, and at about 3:45 p.m. on 10 May she told an exhausted Fischer to get down the mountain.",
+    "sources": ["wp-timeline", "krakauer-medium"]
   },
 
   {
@@ -409,13 +407,14 @@
     "roleGroup": "other",
     "role": "Expedition leader",
     "nationality": "Taiwan",
+    "born": 1949,
     "summit": { "time": "1996-05-10T15:30+05:45", "approx": true },
     "fate": "survived",
     "fateNote": "Survived a night in the open; evacuated by helicopter on 13 May",
     "bio": "Leader of the Taiwanese expedition, nicknamed after the peak Makalu. He reached the summit late on 10 May and collapsed on the descent near Scott Fischer, where he spent the night in the open. Sherpas brought him down on 11 May. On 13 May he was flown out first, after Beck Weathers gave up his place. He lost his fingers, toes and nose to frostbite.",
     "wiki": "Gau_Ming-ho",
-    "verify": ["Born 1949 (age 46 or 47); summit time 'about an hour after 2 p.m.' per his Wikipedia page, later per the disaster article"],
-    "sources": ["wp-disaster", "wp-timeline", "wp-bios"]
+    "sources": ["wp-disaster", "wp-timeline", "wp-bios"],
+    "accountsDiffer": [{ "note": "His biography says he reached the summit about an hour after the 2 p.m. turnaround time; the disaster article says only that he and Hansen arrived even later than the others. The map shows about 3:30 p.m.", "sources": ["wp-bios", "wp-disaster"] }]
   },
   {
     "id": "chen-yu-nan",
@@ -467,26 +466,26 @@
     "team": "others",
     "expedition": "Nepalese Army",
     "roleGroup": "other",
-    "role": "Helicopter pilot",
+    "role": "Helicopter pilot (Lieutenant Colonel)",
     "nationality": "Nepal",
     "summit": null,
     "fate": "survived",
-    "bio": "Nepali army helicopter pilot who on 13 May landed in the Western Cwm at about 6,000 m, then the highest helicopter landing in the world. He flew Makalu Gau and Beck Weathers out to hospital.",
-    "verify": ["Rank given as Colonel (timeline); often cited as Lieutenant Colonel"],
-    "sources": ["wp-disaster", "wp-timeline"]
+    "bio": "Nepalese Army helicopter pilot, often called Madan K.C. On 13 May he landed in the Western Cwm at about 6,000 m, then the highest helicopter landing in the world, and flew Makalu Gau and Beck Weathers out to hospital.",
+    "sources": ["wp-disaster", "wp-timeline", "cnn-1996"],
+    "accountsDiffer": [{ "note": "CNN's report on the day of the rescue calls him Lieutenant Colonel. The timeline article and a 1997 NOVA report call him Colonel, which may reflect a later promotion.", "sources": ["cnn-1996", "wp-timeline", "nova-1997"] }]
   },
   {
     "id": "guy-cotter",
     "name": "Guy Cotter",
     "team": "others",
-    "expedition": "Adventure Consultants (at Base Camp)",
+    "expedition": "Adventure Consultants (Pumori expedition)",
     "roleGroup": "other",
     "role": "Guide",
+    "nationality": "New Zealand",
     "summit": null,
     "fate": "survived",
-    "bio": "Guide who talked to Hall by radio from Base Camp on the afternoon of 10 May. As the calls went on and Hall did not move, Cotter suggested that he might have to leave Hansen and descend. After Hall's death Cotter took over Adventure Consultants.",
-    "verify": ["Nationality and his own 1996 expedition to confirm"],
-    "sources": ["wp-timeline"]
+    "bio": "New Zealand guide who had guided on Hall's Everest expeditions in 1992, 1993 and 1995. In 1996 he was leading a separate, shorter Adventure Consultants expedition on Pumori, close to Everest. When Hall's team ran into trouble he came to Everest Base Camp to help. He talked to Hall by radio on the afternoon of 10 May, and as the calls went on and Hall did not move, he suggested that Hall might have to leave Hansen and descend. In June 1996 he bought Adventure Consultants from Hall's widow, Jan Arnold.",
+    "sources": ["wp-timeline", "ac-cotter", "odt-2026"]
   },
   {
     "id": "tsewang-samanla",

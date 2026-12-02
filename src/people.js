@@ -12,5 +12,6 @@ export function outcomeLine(c) {
 
 /** "Expedition leader and guide · New Zealand · 35 in 1996" */
 export function factsLine(c) {
-  return [c.role, c.nationality, c.ageIn1996 ? `${c.ageIn1996} in 1996` : null].filter(Boolean).join(' · ');
+  const age = c.ageIn1996 ? `${c.ageIn1996} in 1996` : c.born ? `born ${c.born}` : null;
+  return [c.role, c.nationality, age].filter(Boolean).join(' · ');
 }

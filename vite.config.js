@@ -2,27 +2,36 @@ import { defineConfig } from 'vite';
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { renderTextTimeline } from './src/textTimeline.js';
+import { renderCredits } from './src/creditsPage.js';
 import { TIME_START, TIME_END } from './src/ui/timeline.js';
 
 const root = fileURLToPath(new URL('.', import.meta.url));
 const DATA_FILES = ['events', 'chapters', 'climbers', 'teams', 'landmarks', 'sources', 'tracks'];
+const ISSUES_URL = 'https://github.com/jugglingjon/everest/issues';
+
+// Pages whose content is rendered from the data files when the site is built.
+const PAGES = {
+  'timeline.html': { slot: 'text-timeline', render: (data) => renderTextTimeline(data, { rangeStart: TIME_START, rangeEnd: TIME_END }) },
+  'credits.html': { slot: 'credits', render: (data) => renderCredits(data, { issuesUrl: ISSUES_URL }) },
+};
 
 /**
- * Renders the text timeline (timeline.html) from the data files as static
- * HTML, so it works without WebGL or JavaScript and can be printed.
+ * Renders the text pages (text timeline, sources and credits) from the data
+ * files as static HTML, so they work without WebGL or JavaScript and print.
  */
-function textTimeline() {
+function textPages() {
   return {
-    name: 'text-timeline',
+    name: 'text-pages',
     transformIndexHtml: {
       order: 'pre',
       handler(html, ctx) {
-        if (!ctx.filename.endsWith('timeline.html')) return html;
+        const page = PAGES[ctx.filename.split(/[\\/]/).pop()];
+        if (!page) return html;
         const data = Object.fromEntries(
           DATA_FILES.map((f) => [f, JSON.parse(readFileSync(`${root}public/data/${f}.json`, 'utf8'))]),
         );
-        const { toc, main } = renderTextTimeline(data, { rangeStart: TIME_START, rangeEnd: TIME_END });
-        return html.replace('<!-- text-timeline:toc -->', toc).replace('<!-- text-timeline:main -->', main);
+        const { toc, main } = page.render(data);
+        return html.replace(`<!-- ${page.slot}:toc -->`, toc).replace(`<!-- ${page.slot}:main -->`, main);
       },
     },
     // Reload the page in development when the data changes.
@@ -37,7 +46,7 @@ function textTimeline() {
 export default defineConfig({
   // Relative base so the build works from any sub-path (e.g. GitHub Pages /everest/).
   base: './',
-  plugins: [textTimeline()],
+  plugins: [textPages()],
   build: {
     target: 'es2022',
     chunkSizeWarningLimit: 1200,
@@ -45,6 +54,7 @@ export default defineConfig({
       input: {
         main: `${root}index.html`,
         timeline: `${root}timeline.html`,
+        credits: `${root}credits.html`,
       },
       output: {
         // three.js and its helpers in their own file: it rarely changes, so
