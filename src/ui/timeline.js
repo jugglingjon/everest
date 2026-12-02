@@ -85,6 +85,7 @@ export function initTimeline({ clock, events, onEventSelect, onStep }) {
     const b = document.createElement('button');
     b.type = 'button';
     b.className = 'timeline__tick';
+    b.tabIndex = -1; // for the pointer: the keyboard steps with Previous / Next and the slider
     b.style.left = `${timeToU(e.ms) * 100}%`;
     b.title = `${formatTime(e.ms)} ${formatDay(e.ms)} · ${e.title}`;
     b.setAttribute('aria-label', `${e.title}, ${formatTime(e.ms)} ${formatDay(e.ms)}`);
@@ -126,13 +127,14 @@ export function initTimeline({ clock, events, onEventSelect, onStep }) {
   const step = (dir) => onStep?.(dir);
   for (const b of stepButtons) b.addEventListener('click', () => step(Number(b.dataset.step)));
 
-  // Keyboard: ← / → step between events, Space plays or pauses — only when
-  // nothing else that uses those keys has focus.
+  // Keyboard: ← / → step between events, Space plays or pauses — except in
+  // controls that use those keys themselves (sliders and fields; Space also
+  // presses buttons and links).
   document.addEventListener('keydown', (e) => {
-    if (e.altKey || e.ctrlKey || e.metaKey || document.querySelector('dialog[open]')) return;
-    const t = e.target;
-    const free = t === document.body || t.tagName === 'CANVAS';
-    if (!free) return;
+    if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey || document.querySelector('dialog[open]')) return;
+    const t = e.target instanceof Element ? e.target : document.body;
+    if (t.closest('input, textarea, select, [contenteditable]')) return;
+    if (e.key === ' ' && t.closest('button, a, summary')) return;
     if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
       e.preventDefault();
       step(e.key === 'ArrowLeft' ? -1 : 1);
@@ -213,8 +215,11 @@ export function initTimeline({ clock, events, onEventSelect, onStep }) {
     /** Name the events the step buttons go to (null disables a button). */
     setSteps(prev, next) {
       const [back, fwd] = stepButtons;
+      const focused = document.activeElement;
       back.disabled = !prev;
       fwd.disabled = !next;
+      // A disabled button drops keyboard focus: hand it to its neighbour.
+      if ((focused === fwd && fwd.disabled) || (focused === back && back.disabled)) play.focus();
       back.title = prev ? `Previous event: ${prev.title}` : 'No earlier event';
       fwd.title = next ? `Next event: ${next.title}` : 'No later event';
       back.setAttribute('aria-label', prev ? `Previous event: ${prev.title}` : 'Previous event');

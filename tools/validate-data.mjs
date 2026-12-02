@@ -72,6 +72,9 @@ for (const e of events) {
   if (!chapterIds.has(e.chapter)) errors.push(`${w}: unknown chapter "${e.chapter}"`);
   if (!placeIds.has(e.place)) errors.push(`${w}: unknown place "${e.place}"`);
   checkTime(w, e.time);
+  // Events outside the timeline (e.g. April, 1997) have a placeholder time and a
+  // label saying when they happened, shown instead of the time.
+  if (e.when != null && (typeof e.when !== 'string' || !e.when)) errors.push(`${w}: "when" must be a short label`);
   for (const c of e.climbers ?? []) if (!climberIds.has(c)) errors.push(`${w}: unknown climber "${c}"`);
   checkSources(w, e.sources);
   for (const a of e.accountsDiffer ?? []) checkSources(`${w} accountsDiffer`, a.sources);

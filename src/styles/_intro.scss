@@ -103,6 +103,11 @@
   }
 }
 
+.intro a {
+  color: inherit;
+  text-underline-offset: 2px;
+}
+
 .credits__about {
   padding: 0;
   border: 0;

@@ -1,6 +1,6 @@
 import * as THREE from 'three';
+import { storyShots } from '../story.js';
 
-const TIE_GAP = 15 * 60000; // events closer than this are presented one after another
 const MOVE_FROM = 0.45; // fraction of an interval spent holding on the current shot…
 const MOVE_TO = 0.92; // …before gliding to arrive at the next one just before it happens
 
@@ -28,18 +28,8 @@ export function createNarrativeCamera({ geo, events, landmarks, chapters, rangeS
 
   // Events in the timeline's range that have a shot, in story order. The
   // epilogue (e.g. the north side) is told separately, not by the camera.
-  const list = events
-    .filter((e) => e.camera && e.chapter !== 'epilogue')
-    .map((e) => ({ event: e, time: Date.parse(e.time) }))
-    .filter((s) => s.time >= rangeStart && s.time <= rangeEnd)
-    .sort((a, b) => a.time - b.time);
-  // Simultaneous events are presented one after another.
-  let prev = -Infinity;
-  for (const s of list) {
-    s.at = Math.max(s.time, prev + TIE_GAP);
-    prev = s.at;
-    s.chapter = chapterById[s.event.chapter];
-  }
+  const list = storyShots(events, rangeStart, rangeEnd);
+  for (const s of list) s.chapter = chapterById[s.event.chapter];
 
   // Scene-space pose for each shot; recomputed when exaggeration changes or
   // when line-of-sight correction becomes possible.

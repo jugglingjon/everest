@@ -18,10 +18,9 @@
   </head>
   <body data-style="relief">
     <div class="app">
+      <a class="skip-link" href="./timeline.html">Read the story as text instead</a>
       <div class="sky sky--night" aria-hidden="true"></div>
       <div class="sky sky--storm" aria-hidden="true"></div>
-      <div class="viewport" id="viewport" aria-label="3D view of Mount Everest" role="img"></div>
-      <div class="cluster-layer" id="cluster-layer"></div>
 
       <header class="masthead">
         <h1 class="masthead__title">Everest <span>1996</span></h1>
@@ -119,14 +118,14 @@
 
       <!-- Story and detail cards: a reading column beside the centre of the view. -->
       <div class="reading" id="reading">
-        <section class="panel info-card" id="info-card" hidden aria-live="polite" tabindex="-1">
+        <section class="panel info-card" id="info-card" hidden tabindex="-1" aria-labelledby="info-card-title">
           <button type="button" class="info-card__close" aria-label="Close">×</button>
           <div class="info-card__content"></div>
         </section>
 
-        <section class="panel story-card" id="story-card" aria-live="polite" hidden>
+        <section class="panel story-card" id="story-card" hidden aria-labelledby="story-card-title">
           <p class="story-card__kicker"></p>
-          <h2 class="story-card__title"></h2>
+          <h2 class="story-card__title" id="story-card-title"></h2>
           <p class="story-card__summary"></p>
           <div class="story-card__footer">
             <button type="button" class="story-card__more">Read more</button>
@@ -172,10 +171,22 @@
         </div>
       </section>
 
+      <!-- The 3D map. After the controls in the page (and in the tab order), drawn underneath them. -->
+      <div class="viewport" id="viewport" role="region" aria-label="3D map: places, event markers and climbers">
+        <p class="visually-hidden" id="map-keys">
+          With the map focused in Free Look or Follow, the arrow keys rotate the view, Shift and the arrow keys move
+          it (Free Look), and plus and minus zoom in and out. In Narrative, the arrow keys step through the events.
+        </p>
+      </div>
+      <div class="cluster-layer" id="cluster-layer"></div>
+
       <p class="hint" id="hint">Drag to rotate · Scroll or pinch to zoom · Right-drag or two fingers to pan · Press play to follow the climb</p>
+
+      <div class="visually-hidden" id="announcer" role="status" aria-live="polite" aria-atomic="true"></div>
 
       <footer class="credits">
         <button type="button" class="credits__about" data-open-intro>About this map</button> ·
+        <a class="credits__about" href="./timeline.html">Text timeline</a> ·
         <span class="credits__long">
           Terrain: Copernicus GLO-30 DEM © DLR e.V. 2010–2014 and © Airbus Defence and Space GmbH 2014–2018, provided under
           COPERNICUS by the European Union and ESA. Summit heights calibrated to published surveys.
@@ -204,6 +215,8 @@
             <li><strong>Press play.</strong> The narrative camera follows the story event by event; the arrows beside play step through it.</li>
             <li><strong>Teams</strong> lists everyone. Choose a name to follow that person.</li>
             <li><strong>Free Look</strong> lets you explore yourself. Click camps, landmarks and numbered event markers to learn more.</li>
+            <li><strong>Keyboard:</strong> ← and → step through the events, and Space plays or pauses.</li>
+            <li><strong>Prefer reading?</strong> The <a href="./timeline.html">text timeline</a> has the whole story on one page.</li>
           </ul>
           <div class="intro__actions">
             <button type="submit" class="intro__begin" value="begin" autofocus>Begin</button>
@@ -218,7 +231,8 @@
       <div class="loader" id="loader" role="status" aria-live="polite">
         <div class="loader__inner">
           <div class="loader__peak" aria-hidden="true"></div>
-          <p class="loader__text" id="loader-text">Loading terrain…</p>
+          <p class="loader__text" id="loader-text">Loading the mountain…</p>
+          <a class="loader__alt" href="./timeline.html">Or read the story as text</a>
         </div>
       </div>
     </div>

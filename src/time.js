@@ -29,6 +29,14 @@ export function formatWhen(ms, approx = true) {
   return `${approx ? 'about ' : ''}${formatTime(ms)}, ${formatDay(ms)}`;
 }
 
+/**
+ * When an event happened, for display: "about 14:32, 10 May", or the event's
+ * own label (e.g. "Mid-April 1996") when it is outside the timeline's week.
+ */
+export function formatEventWhen(event) {
+  return event.when ?? formatWhen(Date.parse(event.time), event.timeApprox !== false);
+}
+
 /** Midnight (Nepal time) at or before `ms`. */
 export function nptMidnight(ms) {
   const d = npt(ms);

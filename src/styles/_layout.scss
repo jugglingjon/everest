@@ -7,6 +7,7 @@
 .sky {
   position: absolute;
   inset: 0;
+  z-index: -2;
   pointer-events: none;
   opacity: 0;
   transition: opacity 0.35s linear;
@@ -34,15 +35,28 @@
   }
 }
 
+// The map comes after the controls in the page (so they come first in the tab
+// order) but is drawn underneath them.
 .viewport {
   position: absolute;
   inset: 0;
+  z-index: -1;
   touch-action: none;
   isolation: isolate; // keep 3D labels/markers below the UI panels
 
   canvas {
     display: block;
     outline: none;
+
+    &:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: -4px;
+    }
+  }
+
+  // Focusing a marker must never scroll the layer (as it could with overflow: hidden).
+  .labels-layer {
+    overflow: clip !important;
   }
 }
 
@@ -148,7 +162,8 @@
 .cluster-layer {
   position: absolute;
   inset: 0;
+  z-index: -1;
   isolation: isolate;
-  overflow: hidden;
+  overflow: clip;
   pointer-events: none;
 }

@@ -1,31 +1,5 @@
 // Teams panel content: filters, team sections, roster rows and outcome badges.
 
-// Team shape in the team colour: circle (AC), diamond (MM), square (others).
-.shape {
-  display: inline-block;
-  width: 9px;
-  height: 9px;
-  flex: none;
-  background: var(--team);
-
-  &--circle {
-    border-radius: 50%;
-  }
-
-  &--diamond {
-    transform: rotate(45deg) scale(0.85);
-  }
-
-  &--square {
-    border-radius: 2px;
-  }
-
-  &--lg {
-    width: 11px;
-    height: 11px;
-  }
-}
-
 // Chevron for the collapsible team sections.
 @mixin chevron {
   content: '';

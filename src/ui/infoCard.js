@@ -1,5 +1,6 @@
 import { formatAltitude, formatPlaceAltitude } from '../units.js';
-import { formatWhen, formatTime, formatDay } from '../time.js';
+import { formatTime, formatDay, formatEventWhen } from '../time.js';
+import { outcomeLine, factsLine } from '../people.js';
 import { createStepNav } from './stepNav.js';
 
 const POSITION_TEXT = {
@@ -140,7 +141,7 @@ export function initInfoCard({ data, geo, baseUrl = '', getUnits, getTime, track
     return [
       p.photo ? renderPhoto(p.photo) : null,
       h('p', { class: 'info-card__kicker' }, p.type === 'camp' ? 'Camp' : 'Place'),
-      h('h2', { class: 'info-card__title' }, p.name),
+      h('h2', { class: 'info-card__title', id: 'info-card-title' }, p.name),
       h('p', { class: 'info-card__alt' }, formatPlaceAltitude(p, units)),
       p.description ? h('p', { class: 'info-card__body' }, p.description) : null,
       meta.length ? h('ul', { class: 'info-card__meta' }, meta) : null,
@@ -174,15 +175,6 @@ export function initInfoCard({ data, geo, baseUrl = '', getUnits, getTime, track
     return `${formatTime(time)} ${formatDay(time)}: ${doing} ${where}, ${alt}${uncertain}.`;
   };
 
-  const outcomeLine = (c) => {
-    const parts = [];
-    if (c.summit) parts.push(`Reached the summit ${c.summit.approx ? 'about ' : 'at '}${formatTime(Date.parse(c.summit.time))} on 10 May`);
-    else if (c.turnedBack) parts.push(`Turned back ${formatWhen(Date.parse(c.turnedBack.time))}, ${c.turnedBack.where.toLowerCase()}`);
-    else if (c.stoppedAt) parts.push(c.stoppedAt.reason);
-    parts.push(c.fate === 'died' ? c.fateNote ?? 'Died' : c.fateNote ?? 'Survived');
-    return parts.join(' · ');
-  };
-
   // Events this person was part of, in time order; clicking one jumps the clock there.
   const momentsOf = (id) =>
     data.events.filter((e) => e.climbers?.includes(id)).sort((a, b) => Date.parse(a.time) - Date.parse(b.time));
@@ -198,7 +190,7 @@ export function initInfoCard({ data, geo, baseUrl = '', getUnits, getTime, track
         {},
         moments.map((e) => {
           const ms = Date.parse(e.time);
-          const time = h('span', { class: 'moment__time' }, `${formatDay(ms)} · ${formatTime(ms)}`);
+          const time = h('span', { class: 'moment__time' }, e.when ?? `${formatDay(ms)} · ${formatTime(ms)}`);
           // Moments outside the timeline (e.g. arriving in April) are listed but can't be jumped to.
           const outside = ms < timeRange[0] ? 'before the timeline' : ms > timeRange[1] ? 'after the timeline' : null;
           if (outside) {
@@ -228,11 +220,10 @@ export function initInfoCard({ data, geo, baseUrl = '', getUnits, getTime, track
 
   const renderClimber = (c) => {
     const team = teamById[c.team];
-    const facts = [c.role, c.nationality, c.ageIn1996 ? `${c.ageIn1996} in 1996` : null].filter(Boolean).join(' · ');
     return [
       h('p', { class: 'info-card__kicker' }, teamChip(team), c.expedition ? ` · ${c.expedition}` : null),
-      h('h2', { class: 'info-card__title' }, c.name),
-      h('p', { class: 'info-card__facts' }, facts),
+      h('h2', { class: 'info-card__title', id: 'info-card-title' }, c.name),
+      h('p', { class: 'info-card__facts' }, factsLine(c)),
       h('p', { class: `info-card__outcome${c.fate === 'died' ? ' is-died' : ''}` }, outcomeLine(c)),
       h('p', { class: 'info-card__now', 'data-now': c.id }, whereNow(c.id)),
       h('p', { class: 'info-card__body' }, c.bio),
@@ -264,8 +255,8 @@ export function initInfoCard({ data, geo, baseUrl = '', getUnits, getTime, track
         n ? h('span', { class: 'event-num' }, String(n)) : null,
         [n && eventCount ? `Event ${n} of ${eventCount}` : null, chapter ? `Chapter ${chapter.number} · ${chapter.title}` : null].filter(Boolean).join(' · '),
       ),
-      h('h2', { class: 'info-card__title' }, e.title),
-      h('p', { class: 'info-card__facts' }, `${formatWhen(ms, e.timeApprox !== false)} · `, placeNode, `${alt}${conf}`),
+      h('h2', { class: 'info-card__title', id: 'info-card-title' }, e.title),
+      h('p', { class: 'info-card__facts' }, `${formatEventWhen(e)} · `, placeNode, `${alt}${conf}`),
       h('p', { class: 'info-card__body' }, e.body),
       e.climbers?.length ? h('h3', { class: 'info-card__subhead' }, 'People involved') : null,
       e.climbers?.length
@@ -301,16 +292,37 @@ export function initInfoCard({ data, geo, baseUrl = '', getUnits, getTime, track
   const render = () => {
     if (!current) return;
     const { type, item } = current;
+    // Re-rendering removes the Previous / Next buttons for a moment, which
+    // would drop keyboard focus: put it back where it was.
+    const navFocus = nav?.focusedDir() ?? 0;
     const nodes = type === 'place' ? renderPlace(item) : type === 'climber' ? renderClimber(item) : renderEvent(item);
     content.replaceChildren(...nodes.filter(Boolean));
     el.dataset.type = type;
     if (type === 'climber') markCurrentMoment();
     nav?.update(...steps);
+    if (navFocus && nav.el.isConnected) nav.focus(navFocus);
+  };
+
+  // Where keyboard focus was before the card took it, to return it on close.
+  let returnFocus = null;
+  const restoreFocus = () => {
+    const target = returnFocus;
+    returnFocus = null;
+    if (!target?.isConnected) return;
+    if (target.offsetParent !== null && target.tabIndex >= 0 && !target.disabled) {
+      target.focus({ preventScroll: true });
+      return;
+    }
+    // Chosen from a panel that has since closed (e.g. Teams): its toolbar button.
+    const panel = target.closest('.drop-panel');
+    if (panel) document.querySelector(`[aria-controls="${panel.id}"]`)?.focus();
   };
 
   close.addEventListener('click', () => {
+    const hadFocus = el.contains(document.activeElement);
     hide();
     onClose?.();
+    if (hadFocus) restoreFocus();
   });
   el.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') close.click();
@@ -321,17 +333,23 @@ export function initInfoCard({ data, geo, baseUrl = '', getUnits, getTime, track
     el.hidden = true;
   }
 
-  const show = (type, item) => {
+  /** `focus`: move keyboard focus to the card (when the user opened it). */
+  const show = (type, item, { focus = false } = {}) => {
     current = { type, item };
     render();
     el.hidden = false;
     el.scrollTop = 0;
+    if (focus) {
+      const from = document.activeElement;
+      if (from && from !== document.body && !el.contains(from)) returnFocus = from;
+      el.focus({ preventScroll: true });
+    }
   };
 
   return {
-    showPlace: (p) => show('place', p),
-    showClimber: (id) => show('climber', climberById[id]),
-    showEvent: (e) => show('event', e),
+    showPlace: (p, opts) => show('place', p, opts),
+    showClimber: (id, opts) => show('climber', climberById[id], opts),
+    showEvent: (e, opts) => show('event', e, opts),
     hide,
     render,
     /** Cheap refresh of the live "where now" line while time moves. */

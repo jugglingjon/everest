@@ -45,6 +45,7 @@
   --control-bg-active: #1b2433;
   --control-ink-active: #fff;
   --accent: #b5482b;
+  --on-accent: #fff; // text on an accent background
 }
 
 @mixin theme-dark {
@@ -58,6 +59,7 @@
   --control-bg-active: #e8eef7;
   --control-ink-active: #101626;
   --accent: #7fd4ff;
+  --on-accent: #0b1222;
 }
 
 body[data-style='relief'] {

@@ -58,7 +58,13 @@ See [PLAN.md](PLAN.md) for the full development plan.
 
 **Intro and content note.** First-time visitors see a short introduction with a content note (this covers the deaths of real people), how to use the map, and where the information comes from. It can be reopened from *About this map* in the footer or the view settings.
 
-**Next:** Phase 7 (polish: keyboard and screen-reader pass, text-only timeline, faster loading), then Phase 8 (fact-check, credits page, automated tests).
+**Phase 7 (polish): done.**
+- *Text timeline* (`timeline.html`): the whole story on one page, with every event by chapter (time, place and altitude, what happened, the people involved, where accounts differ, sources), then the people by team, the places and the sources. Each event, person and place links to the same moment on the 3D map. It is built as static HTML from the data files when the site is built, so it needs no WebGL or JavaScript and prints cleanly. It is linked from the footer, the intro, a "Read the story as text instead" skip link, and the loading screen. It is also the fallback when a device can't show the 3D map.
+- *Keyboard and screen readers*: the controls come first in the tab order and the map's places and markers after them. Hidden or clustered markers are skipped. Opening a card moves focus to it, and closing it (× or Escape) returns focus to where it was. Previous / Next keep focus while the card changes. Each step is announced ("Event 12 of 39, about 07:30, 10 May: …"), and so is each new event while playing. With the map focused, the arrow keys rotate the view, Shift and the arrows move it, and + and − zoom (Free Look and Follow). Animations are turned off for visitors who prefer reduced motion.
+- *Faster loading*: the first script is about 5 kB. The intro and content note appear at once while the 3D engine (three.js, about 175 kB compressed, cached separately so updates don't re-download it), the app and the data load in parallel. Without WebGL the 3D engine is never downloaded.
+- Events before or after the timeline's week show when they happened ("Mid-April 1996", "1997 and after") instead of a placeholder time.
+
+**Next:** Phase 8 (fact-check, credits page, automated tests).
 
 ## Develop
 
@@ -88,7 +94,12 @@ This downloads two Copernicus GLO-30 tiles (about 80 MB, cached in `tools/.cache
 
 ```
 index.html              app shell
-src/main.js             bootstraps renderer, scene, state and UI
+timeline.html           text timeline page (content rendered at build time)
+src/main.js             entry: intro, loading, data fetch; loads the 3D app
+src/app.js              builds the renderer, scene, state and UI
+src/story.js            the story's running order and event numbers
+src/textTimeline.js     renders the text timeline (used by vite.config.js)
+src/people.js           outcome and facts lines for people
 src/geo.js              terrain loading, lat/lon ↔ scene coordinates, elevation sampling
 src/mapStyles.js        map style presets (terrain palette, lighting)
 src/units.js            metres / feet formatting
@@ -99,9 +110,11 @@ src/scene/              terrain, lights, camera rig, narrative camera, route, ma
                         picking (BVH), climber paths, climber markers, event markers,
                         weather effects
 src/ui/                 settings, elevation readout, info card, timeline,
-                        story card, camera toggle, teams panel, toolbar panels, intro
+                        story card, camera toggle, teams panel, toolbar panels, intro,
+                        screen-reader announcements
 src/author/             authoring mode (?author=1)
-src/styles/             SCSS (tokens, layout, panels, labels, readout, place card)
+src/styles/             SCSS (tokens, layout, panels, labels, readout, place card);
+                        text.scss for the text timeline
 public/images/places/   place photos (Wikimedia Commons, see Credits)
 public/data/            terrain grid + content data:
   teams.json, climbers.json, events.json, chapters.json,

@@ -130,7 +130,13 @@ export function createClimberMarkers(geo, trackSet, { overlay, onSelect, onClust
         }
       }
     }
-    for (const it of items) setFlag(it, 'is-clustered', used.has(it));
+    const onScreen = new Set(visible);
+    for (const it of items) {
+      setFlag(it, 'is-clustered', used.has(it));
+      // Only markers you can see are in the tab order (clustered ones are reached through their badge).
+      const tab = it.obj.visible && onScreen.has(it) && !used.has(it) ? 0 : -1;
+      if (it.el.tabIndex !== tab) it.el.tabIndex = tab;
+    }
 
     clusters.forEach((members, i) => {
       const b = getBadge(i);

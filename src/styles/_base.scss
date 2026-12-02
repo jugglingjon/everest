@@ -42,3 +42,33 @@ input {
   clip: rect(0 0 0 0);
   white-space: nowrap;
 }
+
+// "Read the story as text instead": the first thing in the tab order.
+.skip-link {
+  position: absolute;
+  top: -100px;
+  left: var(--gutter);
+  z-index: 20;
+  padding: 8px 14px;
+  border-radius: var(--radius-s);
+  background: var(--control-bg-active);
+  color: var(--control-ink-active);
+  font-weight: 600;
+  text-decoration: none;
+
+  &:focus {
+    top: var(--gutter);
+  }
+}
+
+// Respect "reduce motion": no pulsing, fading or sliding.
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

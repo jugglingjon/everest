@@ -33,7 +33,7 @@
     border-radius: 50%;
     border: 2px solid var(--label-bg);
     background: var(--accent);
-    color: #fff;
+    color: var(--on-accent);
     font-size: 11px;
     font-weight: 700;
     font-variant-numeric: tabular-nums;
@@ -151,22 +151,4 @@
 
 .pins-hidden .event-pin {
   display: none;
-}
-
-// Number badge shared by the story card and event card, matching the pins.
-.event-num {
-  display: inline-grid;
-  place-items: center;
-  min-width: 18px;
-  height: 18px;
-  margin-right: 6px;
-  padding: 0 4px;
-  border-radius: 999px;
-  background: var(--accent);
-  color: #fff;
-  font-size: 10px;
-  font-weight: 700;
-  font-variant-numeric: tabular-nums;
-  vertical-align: 1px;
-  letter-spacing: 0;
 }

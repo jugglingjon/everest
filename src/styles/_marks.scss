@@ -1,0 +1,45 @@
+// Small marks shared by the 3D map and the text timeline.
+
+// Team shape in the team colour: circle (AC), diamond (MM), square (others).
+.shape {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  flex: none;
+  background: var(--team);
+
+  &--circle {
+    border-radius: 50%;
+  }
+
+  &--diamond {
+    transform: rotate(45deg) scale(0.85);
+  }
+
+  &--square {
+    border-radius: 2px;
+  }
+
+  &--lg {
+    width: 11px;
+    height: 11px;
+  }
+}
+
+// Event number, matching the numbered markers on the mountain.
+.event-num {
+  display: inline-grid;
+  place-items: center;
+  min-width: 18px;
+  height: 18px;
+  margin-right: 6px;
+  padding: 0 4px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--on-accent);
+  font-size: 10px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  vertical-align: 1px;
+  letter-spacing: 0;
+}

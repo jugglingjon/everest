@@ -28,8 +28,39 @@
 
   &__text {
     margin: 0;
+    max-width: 34em;
+    padding: 0 var(--gutter);
     color: var(--ink-muted);
     font-size: 13px;
+    text-align: center;
+  }
+
+  &__alt {
+    color: var(--ink-muted);
+    font-size: 12px;
+  }
+
+  // The map can't run (no WebGL, or loading failed): the text timeline instead.
+  &.is-failed {
+    .loader__peak {
+      animation: none;
+      opacity: 0.35;
+    }
+
+    .loader__text {
+      color: var(--ink);
+      font-size: 15px;
+    }
+
+    .loader__alt {
+      padding: 10px 18px;
+      border-radius: 999px;
+      background: var(--control-bg-active);
+      color: var(--control-ink-active);
+      font-size: 14px;
+      font-weight: 600;
+      text-decoration: none;
+    }
   }
 }
 
